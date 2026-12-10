@@ -12,8 +12,9 @@ Actualizat: 10.12.2026.
 |---|---|
 | `AGENTS.md` | Regulile permanente de lucru pentru orice agent AI și contribuitor (formatul deschis AGENTS.md, D50): proiectul, modul de lucru, issues, Git, datele, sub-agenții |
 | `CLAUDE.md` | Ce ține doar de Claude Code: importă `AGENTS.md` (`@AGENTS.md`), apoi mediul, hook-urile, skill-urile, modelele (citit automat de Claude Code) |
-| `.claude/settings.json` | Setările Claude Code ale proiectului (D44, D47): fără atribuire în commit-uri, comenzile de test, ale bazei de date și Git permise (merge și push forțat interzise), hook-ul de protecție |
-| `.claude/hooks/guard.ts` | Hook-ul de protecție (D47): blochează merge-ul PR-urilor, commit-ul și push-ul pe `main`, push-ul forțat, semnăturile lui Claude, accesul la datele reale originale |
+| `.claude/settings.json` | Setările Claude Code ale proiectului (D44, D47, D52): fără atribuire în commit-uri, comenzile de test, ale bazei de date, Git și `gh issue` permise (merge, push forțat și ștergerea issue-urilor interzise), cele două hook-uri |
+| `.claude/hooks/guard.ts` | Hook-ul de protecție (D47, D52): blochează merge-ul PR-urilor, commit-ul și push-ul pe `main`, push-ul forțat, semnăturile lui Claude, accesul la datele reale originale, căile datelor reale și ale documentelor personale în issues și PR-uri, `git add -f`, ștergerea issue-urilor |
+| `.claude/hooks/session-context.ts` | Hook-ul `SessionStart` (D52): adaugă în context ramura (cu avertisment pe `main` sau pe o ramură deja intrată), modificările necomise, PR-urile și issue-urile deschise, pasul următor din `handoff.md` |
 | `.claude/skills/` | Skill-urile proiectului (D48, D52): `/incepe`, `/issue`, `/verifica`, `/inchide-etapa`, `/sesiune-tematica`, `/rezultate` |
 | `.github/workflows/ci.yml` | CI pe GitHub Actions (D48): testele, tipurile, testele pe PostgreSQL 18.7 și cele de interfață, la fiecare PR și push pe `main` |
 | `.github/ISSUE_TEMPLATE/` | Formularele issue-urilor (D51): sarcină, bug, idee; fiecare cere confirmarea că textul nu conține date reale sau personale |
@@ -156,7 +157,8 @@ Actualizat: 10.12.2026.
 | `demo/controller.test.ts` | Logica demo-ului |
 | `docs/project-map.test.ts` | Că această hartă este la zi: fiecare fișier din `src/`, `tests/`, `scripts/` și din `info_pack/docs/` apare aici, iar fiecare fișier numit aici există |
 | `docs/docs-coherence.test.ts` | Coerența documentației (D48): deciziile citate există, deciziile înlocuite nu sunt citate ca valabile, „cazurile 1–N” din reguli corespunde cazurilor din `src/scenarios/` |
-| `tools/guard.test.ts` | Hook-ul de protecție `.claude/hooks/guard.ts` (D47): ce blochează (merge, push pe `main` sau forțat, semnăturile lui Claude, datele reale) și ce permite |
+| `tools/guard.test.ts` | Hook-ul de protecție `.claude/hooks/guard.ts` (D47, D52): ce blochează (merge, push pe `main` sau forțat, semnăturile lui Claude, datele reale, textele publice, `git add -f`) și ce permite |
+| `tools/session-context.test.ts` | Hook-ul `SessionStart` (D52): pasul următor din `handoff.md`, avertismentele, limitarea textului, rularea ca proces fără rețea |
 | `oracle/bruteforce.ts` | Oracolul (căutarea exhaustivă), folosit de teste; și pentru cererile cu interval, cu ferestrele calculate independent |
 | `support/random.ts` | Generatorul de instanțe mici aleatoare pentru oracol (cu oră fixă și cu interval) |
 

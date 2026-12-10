@@ -102,4 +102,4 @@ Reguli: cine introduce un termen nou îl adaugă aici în aceeași etapă (`docs
 - **AGENTS.md** — fișierul cu regulile pentru orice agent AI și contribuitor (format deschis, citit de mai multe instrumente); `CLAUDE.md` îl importă. *Unde:* D50.
 - **Issue** — o sarcină, un bug sau o idee pe GitHub, cu etichete în engleză; nu conține decizii (acelea sunt în `decisions.md`). *Unde:* D51, `AGENTS.md`.
 - **Skill** — o procedură reutilizabilă pentru agent (instrucțiuni într-un `SKILL.md`), pornită cu `/nume`. *Unde:* D48, `.claude/skills/`.
-- **Hook** — o comandă rulată automat de Claude Code înaintea unei acțiuni a agentului, care o poate bloca; o garanție, spre deosebire de o regulă scrisă. *Unde:* D47, `.claude/hooks/guard.ts`.
+- **Hook** — o comandă rulată automat de Claude Code la un anumit moment: înaintea unei acțiuni a agentului, pe care o poate bloca (o garanție, spre deosebire de o regulă scrisă), sau la pornirea sesiunii, când adaugă context. *Unde:* D47, D52, `.claude/hooks/`.
