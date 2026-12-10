@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-10 — Regulile pe subfoldere (#2)
+
+- Context / autorizare: issue #2 (D48, D50), pornit cu `/incepe #2`; autorul a autorizat planul.
+- Decizii: niciuna nouă; aplică D48 și D50.
+- Implementat: `src/engine/AGENTS.md` (independența, determinismul, comportamentul verificat, verificatorul separat, testele, escaladarea), `src/db/AGENTS.md` (o operație = o tranzacție, blocarea pe zi, constrângerile de excludere, migrațiile, `test:db`), `app/AGENTS.md` (rutele subțiri spre `src/api/`, D42, româna, CSS Modules, Playwright, D49), fiecare cu `CLAUDE.md` = `@AGENTS.md`; `tests/docs/docs-coherence.test.ts` include aceste `AGENTS.md` în documentele active (ID-urile Dnn și numărul cazurilor verificate și acolo); `project-map.md`, `docs-guide.md` (nivelul 2 și §3), `README.md`.
+- Verificat (Mac, Claude Code): `npm run verify` — `npm test` 174, `typecheck` fără erori, `test:db` 49, `test:e2e` 5. Testul de coerență verificat prin mutație: pică fără `@AGENTS.md` în `src/db/CLAUDE.md`, cu un ID inexistent și cu „cazurile 1–9” în `src/engine/AGENTS.md`. În sesiune, Claude Code a încărcat `src/engine/CLAUDE.md` la lucrul în folder.
+- Limite: testele verifică forma și ID-urile, nu corectitudinea regulilor față de cod (aceea la recitire, `docs-guide.md` §4); alte foldere (`src/api/`, `src/sim/`, `scripts/`) nu au reguli proprii.
+- Commit: `0561197` și commit-ul documentelor de încheiere, pe `docs/2-agents-subfoldere`.
+- Pasul următor: merge-ul PR-ului de către autor; apoi #3–#6, cu `/incepe <#n>`.
+
+---
+
 ## 2026-12-10 — Mediul de lucru cu AI, pasul 2: AGENTS.md, GitHub Issues, hook-ul SessionStart
 
 - Context / autorizare: autorul a cerut o analiză (skill-uri și hook-uri, issues pentru sarcini, mutarea regulilor pentru agenți lângă `CLAUDE.md`), cu research: AGENTS.md e formatul deschis al Agentic AI Foundation, citit nativ de Claude Code de la v2.1.277 doar în lipsa unui `CLAUDE.md`, de unde importul `@AGENTS.md`. Autorul a acceptat propunerile, a cerut etichetele în engleză și a autorizat setările GitHub și PR-ul.
