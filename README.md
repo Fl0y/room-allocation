@@ -58,7 +58,8 @@ Portul 3000 e folosit atât de `npm run dev`, cât și de containerul `web`: rul
 
 - Regulile pentru orice agent AI sau contribuitor: `AGENTS.md`; ce ține doar de Claude Code: `CLAUDE.md` (îl importă pe primul).
 - Fiecare sarcină pe o ramură proprie, cu PR spre `main`; merge-ul îl face doar autorul („Rebase and merge”). CI-ul (`.github/workflows/ci.yml`) rulează testele, tipurile, testele pe PostgreSQL și cele de interfață la fiecare PR.
-- Skill-urile proiectului (`.claude/skills/`): `/verifica`, `/inchide-etapa`, `/sesiune-tematica <tema>`, `/rezultate`.
+- Sarcinile concrete, bug-urile și ideile sunt în GitHub Issues (D51), cu etichete în engleză; ramura poartă numărul issue-ului, iar PR-ul conține `Closes #n`.
+- Skill-urile proiectului (`.claude/skills/`): `/incepe <#issue>`, `/issue`, `/verifica`, `/inchide-etapa`, `/sesiune-tematica <tema>`, `/rezultate`.
 - Hook-ul `.claude/hooks/guard.ts` blochează merge-ul, commit-ul și push-ul pe `main`, push-ul forțat, semnăturile lui Claude în commit-uri și accesul la datele reale originale.
 
 ## API (Lotul 6a, D38)

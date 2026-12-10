@@ -1,0 +1,30 @@
+# Bug (D51): ce nu funcționează cum e descris în documente sau teste.
+name: Bug
+description: Un comportament greșit, cu pașii de reproducere
+labels: [bug, needs-triage]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Ce se întâmplă și ce era de așteptat
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Pașii de reproducere
+      description: Comanda, pagina sau testul; seed-ul, dacă e cazul; commit-ul.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Ieșirea sau captura
+      render: text
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Repository public
+      options:
+        - label: Textul nu conține date reale, pseudonime sau conținut din documentele personale (D34, D53).
+          required: true

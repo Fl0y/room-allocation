@@ -1,0 +1,38 @@
+# Sarcină concretă (D51). Pentru o sarcină mică, corpul ține loc de specificație.
+name: Sarcină
+description: O sarcină concretă, cu criterii de acceptare
+labels: [task, needs-triage]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: De ce e nevoie de sarcină; de unde a apărut (etapă, PR, discuție).
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Ce se face și ce nu intră
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterii de acceptare
+      description: Verificabile, de preferat prin teste sau comenzi.
+      placeholder: "- [ ] …"
+    validations:
+      required: true
+  - type: input
+    id: decisions
+    attributes:
+      label: Decizii legate
+      description: ID-uri din decisions.md (de exemplu D41, P04) sau secțiuni din plan.md.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Repository public
+      options:
+        - label: Textul nu conține date reale, pseudonime sau conținut din documentele personale (D34, D53).
+          required: true
