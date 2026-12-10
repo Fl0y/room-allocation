@@ -5,13 +5,13 @@ Fișierul descrie doar starea de acum; se rescrie la fiecare etapă încheiată 
 ## Ce există și ce e verificat
 
 - **V0 și V1 încheiate**, cu excepția părții 3B (datele reale), care așteaptă datele de la decanat (#7). Componentele: motorul (`src/engine/`), formatul intern și setul sintetic, cererea cu interval, PostgreSQL 18.7 în Docker cu serviciul tranzacțional, aplicația Next.js (paginile profesorului, studenților, administratorului), exportul .ics. Detaliile: `README.md`, `project-map.md`; rezultatele: `results.md`.
-- **Verificat pe Mac:** `npm test` 174 și `typecheck` (10.12.2026); `test:db` 49 și `test:e2e` 5 (25.11.2026, cod neschimbat de atunci; rulate și de CI pe fiecare PR).
-- **Mediul de lucru cu AI, pașii 1–2 (D47–D53):** `AGENTS.md` (regulile comune) + `CLAUDE.md` (doar Claude Code); fluxul Git cu PR-uri, `main` protejat pe GitHub (doar „Rebase and merge”, CI obligatoriu, ramurile șterse automat); hook-urile `guard.ts` (garanții) și `session-context.ts` (starea la pornire); skill-urile `/incepe`, `/issue`, `/verifica`, `/inchide-etapa`, `/sesiune-tematica`, `/rezultate`; issues cu etichete în engleză și două milestone-uri. Pasul 2 e pe ramura `docs/mediu-ai-2`, în PR.
+- **Verificat pe Mac (10.12.2026, `npm run verify`):** `npm test` 174, `typecheck` fără erori, `test:db` 49, `test:e2e` 5; rulate și de CI pe fiecare PR.
+- **Mediul de lucru cu AI, pașii 1–2 (D47–D53):** `AGENTS.md` (regulile comune) + `CLAUDE.md` (doar Claude Code); fluxul Git cu PR-uri, `main` protejat pe GitHub (doar „Rebase and merge”, CI obligatoriu, ramurile șterse automat); hook-urile `guard.ts` (garanții) și `session-context.ts` (starea la pornire); skill-urile `/incepe`, `/issue`, `/verifica`, `/inchide-etapa`, `/sesiune-tematica`, `/rezultate`; issues cu etichete în engleză și două milestone-uri. Regulile pe subfoldere (#2): `AGENTS.md` + `CLAUDE.md` în `src/engine/`, `src/db/`, `app/`, pe ramura `docs/2-agents-subfoldere`, în PR.
 
 ## Pasul următor
 
-1. Autorul face merge PR-ului `docs/mediu-ai-2` („Rebase and merge”), după ce CI-ul trece.
-2. Restul D48, din milestone-ul „Mediul de lucru cu AI”, fiecare pornit cu `/incepe <#n>`: #2 (AGENTS.md în subfoldere), #3 (rezumatul deciziilor active), #4 (`recenzent-motor`), #5 (specificațiile și ADR-urile), #6 (documente mai ușoare).
+1. Autorul face merge PR-ului `docs/2-agents-subfoldere` („Rebase and merge”), după ce CI-ul trece.
+2. Restul D48, din milestone-ul „Mediul de lucru cu AI”, fiecare pornit cu `/incepe <#n>`: #3 (rezumatul deciziilor active), #4 (`recenzent-motor`), #5 (specificațiile și ADR-urile), #6 (documente mai ușoare).
 3. Apoi: 3B, când vin datele reale (#7), sau etapele de după V1 din `plan.md`, fiecare autorizată separat.
 
 ## De știut înainte de lucru

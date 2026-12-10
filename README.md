@@ -56,7 +56,7 @@ Portul 3000 e folosit atât de `npm run dev`, cât și de containerul `web`: rul
 
 ## Lucrul cu agenții AI (D44, D47, D48, D50)
 
-- Regulile pentru orice agent AI sau contribuitor: `AGENTS.md`; ce ține doar de Claude Code: `CLAUDE.md` (îl importă pe primul).
+- Regulile pentru orice agent AI sau contribuitor: `AGENTS.md`; ce ține doar de Claude Code: `CLAUDE.md` (îl importă pe primul). Regulile specifice sunt în `AGENTS.md` din `src/engine/`, `src/db/` și `app/`, fiecare cu un `CLAUDE.md` de un rând alături.
 - Fiecare sarcină pe o ramură proprie, cu PR spre `main`; merge-ul îl face doar autorul („Rebase and merge”). CI-ul (`.github/workflows/ci.yml`) rulează testele, tipurile, testele pe PostgreSQL și cele de interfață la fiecare PR.
 - Sarcinile concrete, bug-urile și ideile sunt în GitHub Issues (D51), cu etichete în engleză; ramura poartă numărul issue-ului, iar PR-ul conține `Closes #n`.
 - Skill-urile proiectului (`.claude/skills/`): `/incepe <#issue>`, `/issue`, `/verifica`, `/inchide-etapa`, `/sesiune-tematica <tema>`, `/rezultate`.
