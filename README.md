@@ -60,7 +60,7 @@ Portul 3000 e folosit atât de `npm run dev`, cât și de containerul `web`: rul
 - Fiecare sarcină pe o ramură proprie, cu PR spre `main`; merge-ul îl face doar autorul („Rebase and merge”). CI-ul (`.github/workflows/ci.yml`) rulează testele, tipurile, testele pe PostgreSQL și cele de interfață la fiecare PR.
 - Sarcinile concrete, bug-urile și ideile sunt în GitHub Issues (D51), cu etichete în engleză; ramura poartă numărul issue-ului, iar PR-ul conține `Closes #n`.
 - Skill-urile proiectului (`.claude/skills/`): `/incepe <#issue>`, `/issue`, `/verifica`, `/inchide-etapa`, `/sesiune-tematica <tema>`, `/rezultate`.
-- Hook-ul `.claude/hooks/guard.ts` blochează merge-ul, commit-ul și push-ul pe `main`, push-ul forțat, semnăturile lui Claude în commit-uri și accesul la datele reale originale.
+- Hook-ul `.claude/hooks/guard.ts` blochează merge-ul, commit-ul și push-ul pe `main`, push-ul forțat, semnăturile lui Claude în commit-uri, accesul la datele reale originale, căile lor și ale documentelor personale în issues și PR-uri, `git add -f`. Hook-ul `.claude/hooks/session-context.ts` adaugă la pornirea sesiunii starea Git, PR-urile, issue-urile și pasul următor (D52).
 
 ## API (Lotul 6a, D38)
 
