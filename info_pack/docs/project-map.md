@@ -59,6 +59,7 @@ Actualizat: 10.12.2026.
 | `checker.ts` | Verificatorul independent al regulilor H1–H8 |
 | `windows.ts` | Ferestrele din orarul studenților (D29): calculul pe subgrupă și zi și variația lor pentru o pereche propusă |
 | `index.ts` | Exportul comun al modulelor motorului |
+| `AGENTS.md`, `CLAUDE.md` | Regulile pentru cine lucrează în motor (independența, determinismul, verificarea, escaladarea); `CLAUDE.md` doar îl importă (D50) |
 
 ### `src/data/` — datele în formatul intern (Lotul 3, D33)
 
@@ -78,6 +79,7 @@ Actualizat: 10.12.2026.
 | `store.ts` | Conversia între rândurile din baza de date și modelul motorului; încărcarea unei instanțe cu starea ei |
 | `service.ts` | **Serviciul tranzacțional**: blocarea zilei → idempotența → citirea stării → decizia motorului → scrierea mutărilor și a rezervării, totul într-o singură tranzacție |
 | `operations.ts` | Celelalte operații tranzacționale (Lotul 6a): aplicarea unei alternative (inclusiv ruperea blocului), anularea, închiderea sălii cu repararea automată; scrierea diferenței dintre două stări |
+| `AGENTS.md`, `CLAUDE.md` | Regulile pentru cine lucrează în baza de date (tranzacțiile, blocarea pe zi, constrângerile, migrațiile, `test:db`); `CLAUDE.md` doar îl importă (D50) |
 
 ### `src/api/` — API-ul HTTP (Lotul 6a, D38)
 
@@ -127,6 +129,7 @@ Actualizat: 10.12.2026.
 | `lib/client.ts` | Apelurile API din pagini și etichetele în română |
 | `api/` | Rutele API (Lotul 6a); doar apelează `src/api/handlers.ts` |
 | `env.d.ts` | Tipurile Next.js (inclusiv modulele CSS) |
+| `AGENTS.md`, `CLAUDE.md` | Regulile pentru cine lucrează în aplicație (rutele subțiri, paginile, româna, Playwright, verificarea vizuală); `CLAUDE.md` doar îl importă (D50) |
 
 ## 3. Testele — `tests/`
 

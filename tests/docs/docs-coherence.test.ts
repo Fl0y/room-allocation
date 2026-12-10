@@ -15,13 +15,17 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const DOCS = 'info_pack/docs';
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
 
-/** Documentele active: regulile, README, skill-urile și tot ce e în info_pack/docs/. */
+/** Documentele active: regulile (și cele din subfoldere), README, skill-urile și tot ce e în info_pack/docs/. */
 function activeFiles(): string[] {
   const docs = readdirSync(join(ROOT, DOCS)).filter((f) => f.endsWith('.md')).map((f) => `${DOCS}/${f}`);
   const skills = readdirSync(join(ROOT, '.claude/skills'))
     .map((s) => `.claude/skills/${s}/SKILL.md`)
     .filter((f) => existsSync(join(ROOT, f)));
-  return ['AGENTS.md', 'CLAUDE.md', 'README.md', ...skills, ...docs];
+  const nested = claudeFiles()
+    .filter((f) => f !== 'CLAUDE.md')
+    .map((f) => f.replace(/CLAUDE\.md$/, 'AGENTS.md'))
+    .filter((f) => existsSync(join(ROOT, f)));
+  return ['AGENTS.md', 'CLAUDE.md', 'README.md', ...nested, ...skills, ...docs];
 }
 
 /** Toate fișierele `CLAUDE.md` din repository (fără folderele generate sau ascunse). */
