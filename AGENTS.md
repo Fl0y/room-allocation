@@ -27,7 +27,7 @@ Ordinea de citire, ce document se modifică și cum: **`info_pack/docs/docs-guid
 ## Sarcinile: GitHub Issues (D51)
 
 - **Issues** conțin sarcinile concrete, bug-urile, ideile și problemele apărute în timpul lucrului. Etapele și criteriile lor rămân în `plan.md`, deciziile și întrebările deschise în `decisions.md` (un issue nu decide nimic), starea curentă în `handoff.md`, care trimite la issues (`#n`) în loc să le copieze.
-- Etichetele (în engleză): tipul — `bug`, `task`, `idea`, `docs`, `research`; zona — `engine`, `db`, `ui`, `data`, `ai-workflow`; triajul — `needs-triage`. Etapele mari au câte un milestone.
+- Etichetele (în engleză): tipul — `bug`, `task`, `idea`, `docs`, `research`; zona — `engine`, `db`, `ui`, `data`, `ai-workflow`; triajul — `needs-triage`; la închiderea fără rezolvare — `duplicate`, `wontfix`. Etapele mari au câte un milestone.
 - O problemă din afara sarcinii curente nu se rezolvă pe loc: în timpul unei sarcini autorizate, agentul deschide un issue cu eticheta `needs-triage` și îl listează în raportul final; în afara unei sarcini autorizate, issue-ul se deschide doar cu acordul autorului. Triajul (etichetele, prioritatea, închiderea fără rezolvare) îl face autorul.
 - Pentru o sarcină mică, corpul issue-ului ține loc de specificație (context, criterii de acceptare, decizii legate); o etapă mare are specificația în `info_pack/specs/` și un issue care o urmărește.
 - Ramura poartă numărul issue-ului (`fix/12-capacitate-bd`), iar descrierea PR-ului conține `Closes #12`, ca issue-ul să se închidă la merge.

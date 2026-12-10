@@ -1,0 +1,23 @@
+# Idee (D51): o îmbunătățire sau o direcție de cercetare, încă nedecisă; decizia se ia în decisions.md.
+name: Idee
+description: O îmbunătățire sau o întrebare de cercetare, de discutat
+labels: [idea, needs-triage]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Ideea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: De ce ar conta
+      description: Ce câștig aduce; cum s-ar măsura (fără cifre nemăsurate).
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Repository public
+      options:
+        - label: Textul nu conține date reale, pseudonime sau conținut din documentele personale (D34, D53).
+          required: true

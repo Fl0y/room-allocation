@@ -99,5 +99,7 @@ Reguli: cine introduce un termen nou îl adaugă aici în aceeași etapă (`docs
 - **Agent / sub-agent** — modelul AI care lucrează în discuție / un model lansat de el pentru o sarcină delimitată. *Unde:* `AGENTS.md`, `CLAUDE.md` (modelele).
 - **Ramură / PR** (*pull request*) — copia de lucru a unei sarcini în Git / cererea de a o aduce în `main`, pe care autorul o acceptă (merge). *Unde:* D47.
 - **CI** (*continuous integration*) — rularea automată a testelor pe GitHub la fiecare PR; `main` primește doar PR-uri cu CI trecut. *Unde:* D47, `.github/workflows/ci.yml`.
+- **AGENTS.md** — fișierul cu regulile pentru orice agent AI și contribuitor (format deschis, citit de mai multe instrumente); `CLAUDE.md` îl importă. *Unde:* D50.
+- **Issue** — o sarcină, un bug sau o idee pe GitHub, cu etichete în engleză; nu conține decizii (acelea sunt în `decisions.md`). *Unde:* D51, `AGENTS.md`.
 - **Skill** — o procedură reutilizabilă pentru agent (instrucțiuni într-un `SKILL.md`), pornită cu `/nume`. *Unde:* D48, `.claude/skills/`.
 - **Hook** — o comandă rulată automat de Claude Code înaintea unei acțiuni a agentului, care o poate bloca; o garanție, spre deosebire de o regulă scrisă. *Unde:* D47, `.claude/hooks/guard.ts`.
