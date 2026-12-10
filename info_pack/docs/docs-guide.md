@@ -23,6 +23,7 @@ Pentru agenții AI și pentru autor: în ce ordine se citesc documentele ca să 
 | Lucrezi pe un issue sau deschizi unul | `AGENTS.md` („Sarcinile: GitHub Issues”); issue-ul (`gh issue view <n>`) |
 | Interpretezi, prezinți sau compari rezultate | `results.md` |
 | Formulezi contribuția, compari cu alte lucrări, alegi metode | `literature.md` |
+| Lucrezi în `src/engine/`, `src/db/` sau `app/` | `AGENTS.md` din folderul respectiv (Claude Code îl încarcă automat prin `CLAUDE.md` de alături, D50) |
 | Lucrezi pe algoritm, constrângeri sau cazuri | `concept.md` — **doar secțiunile relevante** (§3 model și constrângeri, §5 algoritm, §6 cazuri, §7 cercetare) |
 | Pregătești materiale pentru coordonator | `coordinator-feedback.md` |
 | Configurezi mediul, Docker, PostgreSQL | `AGENTS.md` și `CLAUDE.md` (secțiunile „Mediul”), `README.md` (comenzile), `docker-compose.yml` |
@@ -64,6 +65,7 @@ Tipuri: **viu** — se actualizează odată cu proiectul; **regulă** — se sch
 |---|---|---|---|
 | `AGENTS.md` | regulă | Doar la cererea autorului | Editare punctuală; fără reguli specifice unui singur instrument |
 | `CLAUDE.md` | regulă | Doar la cererea autorului; tabelul modelelor când apar modele noi | Editare punctuală; începe cu `@AGENTS.md` (verificat de test); rămâne scurt |
+| `AGENTS.md` + `CLAUDE.md` din `src/engine/`, `src/db/`, `app/` | regulă | La cererea autorului sau când se schimbă regulile, comenzile sau structura folderului | Editare punctuală; sub o pagină, doar ce ține de folder, cu trimiteri la `AGENTS.md` din rădăcină; `CLAUDE.md` are un singur rând, `@AGENTS.md` (verificat de test) |
 | `docs-guide.md` | regulă | La cererea autorului sau când se adaugă/elimină un document | Editare punctuală |
 | `handoff.md` | viu | La încheierea fiecărei etape | **Se rescrie**; maximum o pagină |
 | `journal.md` | viu | La încheierea fiecărei etape sau a unui grup de decizii | **Se adaugă sus**; intrările vechi nu se rescriu |
