@@ -10,7 +10,8 @@ Actualizat: 25.11.2026.
 
 | Fișier / folder | Rol |
 |---|---|
-| `CLAUDE.md` | Regulile permanente de lucru pentru agenții AI (citit automat de Claude Code; în Git din 24.11.2026) |
+| `AGENTS.md` | Regulile permanente de lucru pentru orice agent AI și contribuitor (formatul deschis AGENTS.md, D50): proiectul, modul de lucru, issues, Git, datele, sub-agenții |
+| `CLAUDE.md` | Ce ține doar de Claude Code: importă `AGENTS.md` (`@AGENTS.md`), apoi mediul, hook-urile, skill-urile, modelele (citit automat de Claude Code) |
 | `.claude/settings.json` | Setările Claude Code ale proiectului (D44, D47): fără atribuire în commit-uri, comenzile de test, ale bazei de date și Git permise (merge și push forțat interzise), hook-ul de protecție |
 | `.claude/hooks/guard.ts` | Hook-ul de protecție (D47): blochează merge-ul PR-urilor, commit-ul și push-ul pe `main`, push-ul forțat, semnăturile lui Claude, accesul la datele reale originale |
 | `.claude/skills/` | Skill-urile proiectului (D48): `/verifica`, `/inchide-etapa`, `/sesiune-tematica`, `/rezultate` |
@@ -36,7 +37,7 @@ Actualizat: 25.11.2026.
 | `info_pack/references/` | Loc pentru materiale de referință (gol) |
 | `out/` | Rezultatele generate de comenzi (rapoarte, demo); nu intră în Git |
 | `Claude outputs/` | Copii ale rapoartelor HTML livrate; nu se actualizează automat |
-| `Claude outputs/personal/` | Documente de uz personal (descrierea temei, materialele pentru decanat și coordonator); în `.gitignore`, nu intră în Git |
+| `Claude outputs/personal/` | Documente de uz personal (descrierea temei, materialele pentru decanat și coordonator); în `.gitignore`, nu intră în Git; Claude scrie aici doar la cererea autorului (D53) |
 
 ## 2. Codul aplicației — `src/`
 
@@ -178,7 +179,7 @@ Actualizat: 25.11.2026.
 
 Rolul fiecărui document și regulile de modificare: `docs-guide.md`.
 
-Lista: `docs-guide.md`, `handoff.md`, `decisions.md`, `journal.md`, `plan.md`, `results.md`, `literature.md`, `glossary.md`, `project-map.md`, `agent-rules.md`, `concept.md`, `coordinator-feedback.md`, `topic-discussions.md`, `data-format.md`.
+Lista: `docs-guide.md`, `handoff.md`, `decisions.md`, `journal.md`, `plan.md`, `results.md`, `literature.md`, `glossary.md`, `project-map.md`, `concept.md`, `coordinator-feedback.md`, `topic-discussions.md`, `data-format.md`.
 
 ## 6. Ordinea de citire a codului pentru code review
 

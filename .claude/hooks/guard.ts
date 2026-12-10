@@ -48,7 +48,7 @@ export function check(input: HookInput, branch: string): string | null {
 
   const command = ti.command ?? '';
   if (RAW_DATA.test(command))
-    return 'Fișierele originale (real/raw/) și corespondența pseudonimelor nu se citesc (CLAUDE.md, D33).';
+    return 'Fișierele originale (real/raw/) și corespondența pseudonimelor nu se citesc (AGENTS.md, D33).';
 
   for (const seg of segments(command)) {
     if (/^(?:\w+=\S*\s+)*gh\s+pr\s+merge\b/.test(seg)) return 'Merge-ul PR-urilor îl face doar autorul (D47).';
