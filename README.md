@@ -54,8 +54,9 @@ Paginile: `/profesor` (cereri, decizii, alternative, rezervările proprii, expor
 
 Portul 3000 e folosit atât de `npm run dev`, cât și de containerul `web`: rulează doar unul odată. Serverul de dezvoltare se oprește cu Ctrl+C (Ctrl+Z doar îl suspendă și ține portul ocupat; atunci `http://localhost:3000` nu mai răspunde).
 
-## Lucrul cu Claude Code (D44, D47, D48)
+## Lucrul cu agenții AI (D44, D47, D48, D50)
 
+- Regulile pentru orice agent AI sau contribuitor: `AGENTS.md`; ce ține doar de Claude Code: `CLAUDE.md` (îl importă pe primul).
 - Fiecare sarcină pe o ramură proprie, cu PR spre `main`; merge-ul îl face doar autorul („Rebase and merge”). CI-ul (`.github/workflows/ci.yml`) rulează testele, tipurile, testele pe PostgreSQL și cele de interfață la fiecare PR.
 - Skill-urile proiectului (`.claude/skills/`): `/verifica`, `/inchide-etapa`, `/sesiune-tematica <tema>`, `/rezultate`.
 - Hook-ul `.claude/hooks/guard.ts` blochează merge-ul, commit-ul și push-ul pe `main`, push-ul forțat, semnăturile lui Claude în commit-uri și accesul la datele reale originale.

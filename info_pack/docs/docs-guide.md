@@ -1,6 +1,6 @@
 # Ghidul documentației — RoomAllocation
 
-Pentru agenții AI și pentru autor: în ce ordine se citesc documentele ca să intri în context, unde se scrie fiecare tip de informație și cine modifică fiecare fișier. Este **singura** sursă pentru ordinea de citire; `CLAUDE.md` doar trimite aici.
+Pentru agenții AI și pentru autor: în ce ordine se citesc documentele ca să intri în context, unde se scrie fiecare tip de informație și cine modifică fiecare fișier. Este **singura** sursă pentru ordinea de citire; `AGENTS.md` și `CLAUDE.md` doar trimit aici.
 
 ## 1. Ordinea de citire
 
@@ -8,7 +8,7 @@ Pentru agenții AI și pentru autor: în ce ordine se citesc documentele ca să 
 
 | # | Fișier | De ce |
 |---|---|---|
-| 1 | `CLAUDE.md` (rădăcină) | Regulile permanente de lucru. Se încarcă automat în Claude Code. |
+| 1 | `AGENTS.md` și `CLAUDE.md` (rădăcină) | Regulile permanente de lucru: comune tuturor agenților și contribuitorilor (`AGENTS.md`), plus ce ține de Claude Code (`CLAUDE.md`, care îl importă pe primul; se încarcă automat, D50). |
 | 2 | `info_pack/docs/docs-guide.md` | Acest ghid: ce urmează să citești și ce ai voie să modifici. |
 | 3 | `info_pack/docs/handoff.md` | Starea curentă: ce există, ce e verificat, pasul următor, puncte deschise. |
 | 4 | `info_pack/docs/decisions.md` | Ce e confirmat (D), propus (P), deschis (O). Prevalează asupra oricărui alt document. |
@@ -19,12 +19,13 @@ Pentru agenții AI și pentru autor: în ce ordine se citesc documentele ca să 
 | Când | Citește |
 |---|---|
 | Planifici, implementezi sau bifezi o sarcină | `plan.md` (etapa curentă și criteriile ei de acceptare) |
-| Delegi la sub-agenți sau alegi modelul | `agent-rules.md` |
+| Delegi la sub-agenți sau alegi modelul | `AGENTS.md` („Sesiuni și delegare”), `CLAUDE.md` („Modelele și sub-agenții”) |
+| Lucrezi pe un issue sau deschizi unul | `AGENTS.md` („Sarcinile: GitHub Issues”); issue-ul (`gh issue view <n>`) |
 | Interpretezi, prezinți sau compari rezultate | `results.md` |
 | Formulezi contribuția, compari cu alte lucrări, alegi metode | `literature.md` |
 | Lucrezi pe algoritm, constrângeri sau cazuri | `concept.md` — **doar secțiunile relevante** (§3 model și constrângeri, §5 algoritm, §6 cazuri, §7 cercetare) |
 | Pregătești materiale pentru coordonator | `coordinator-feedback.md` |
-| Configurezi mediul, Docker, PostgreSQL | `CLAUDE.md` (secțiunea „Mediul”), `README.md` (comenzile), `docker-compose.yml` |
+| Configurezi mediul, Docker, PostgreSQL | `AGENTS.md` și `CLAUDE.md` (secțiunile „Mediul”), `README.md` (comenzile), `docker-compose.yml` |
 | Pornești o sesiune tematică | `topic-discussions.md` |
 | Rulezi comenzi sau cauți în cod | `README.md` (rădăcină): comenzile; `project-map.md`: rolul fiecărui fișier și ordinea de citire a codului |
 | Întâlnești un termen neclar sau introduci unul nou | `glossary.md` |
@@ -47,8 +48,9 @@ Fiecare informație are **un singur loc**. În celelalte documente se pune o tri
 | Starea curentă și pasul următor | `handoff.md` |
 | Etapele, sarcinile, criteriile de acceptare, bifele | `plan.md` |
 | Cifre, tabele, observații din teste și simulări | `results.md` |
-| Regulile permanente de lucru | `CLAUDE.md` |
-| Regulile pentru agenți, sub-agenți și modele | `agent-rules.md` |
+| Regulile permanente de lucru, comune tuturor agenților și contribuitorilor (inclusiv sub-agenții și issues) | `AGENTS.md` |
+| Ce ține doar de Claude Code (mediul, hook-urile, skill-urile, modelele) | `CLAUDE.md` |
+| Sarcinile concrete, bug-urile, ideile, problemele apărute în timpul lucrului | GitHub Issues (D51); `handoff.md` și `plan.md` trimit la ele (`#n`) |
 | Ordinea de citire și regulile de modificare a documentelor | `docs-guide.md` |
 | Definițiile termenilor | `glossary.md` |
 | Rolul fiecărui fișier de cod, test, script | `project-map.md` |
@@ -60,9 +62,9 @@ Tipuri: **viu** — se actualizează odată cu proiectul; **regulă** — se sch
 
 | Fișier | Tip | Când se modifică | Cum |
 |---|---|---|---|
-| `CLAUDE.md` | regulă | Doar la cererea autorului | Editare punctuală; rămâne scurt |
+| `AGENTS.md` | regulă | Doar la cererea autorului | Editare punctuală; fără reguli specifice unui singur instrument |
+| `CLAUDE.md` | regulă | Doar la cererea autorului; tabelul modelelor când apar modele noi | Editare punctuală; începe cu `@AGENTS.md` (verificat de test); rămâne scurt |
 | `docs-guide.md` | regulă | La cererea autorului sau când se adaugă/elimină un document | Editare punctuală |
-| `agent-rules.md` | regulă | La cererea autorului; tabelul modelelor când apar modele noi | Editare punctuală |
 | `handoff.md` | viu | La încheierea fiecărei etape | **Se rescrie**; maximum o pagină |
 | `journal.md` | viu | La încheierea fiecărei etape sau a unui grup de decizii | **Se adaugă sus**; intrările vechi nu se rescriu |
 | `decisions.md` | viu | Când autorul confirmă, schimbă sau respinge ceva | Editare punctuală; ID-urile nu se refolosesc și nu se șterg (ce e înlocuit se marchează) |
@@ -81,7 +83,7 @@ Reguli comune:
 - Sesiunile care doar pun întrebări nu modifică fișiere.
 - La un moment dat, o singură sesiune sau un singur agent modifică același fișier.
 - O sesiune tematică modifică doar fișierele din tema ei; o decizie din afara temei se semnalează.
-- Folderul `Claude outputs` (rădăcină) se păstrează: copii ale rapoartelor HTML livrate; subfolderul `Claude outputs/personal/` conține documentele de uz personal ale autorului (`descriere-tema.md`, materialele pentru decanat și coordonator) și **nu intră în Git**. Nu fac parte din documentația activă și nu se actualizează automat.
+- Folderul `Claude outputs` (rădăcină) se păstrează: copii ale rapoartelor HTML livrate; subfolderul `Claude outputs/personal/` conține documentele de uz personal ale autorului (`descriere-tema.md`, materialele pentru decanat și coordonator) și **nu intră în Git**; agentul le citește și creează fișiere acolo doar la cererea autorului, iar conținutul lor nu ajunge în Git, issues sau PR-uri (D53). Nu fac parte din documentația activă și nu se actualizează automat.
 
 ## 4. Lista de verificare la încheierea unei etape
 

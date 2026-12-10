@@ -1,6 +1,6 @@
 # Sesiuni tematice (Claude Code)
 
-O sesiune Claude Code coordonează o etapă (planul, autorizarea, implementarea, verificarea). O sesiune tematică tratează în detaliu o componentă sau o întrebare. Sesiunile nu își văd reciproc istoria; legătura dintre ele sunt documentele din `info_pack/docs/` (vezi secțiunea „Sesiuni” din `CLAUDE.md`). Până la 23.11.2026, același rol îl aveau discuțiile din proiectul claude.ai (D44).
+O sesiune Claude Code coordonează o etapă (planul, autorizarea, implementarea, verificarea). O sesiune tematică tratează în detaliu o componentă sau o întrebare. Sesiunile nu își văd reciproc istoria; legătura dintre ele sunt documentele din `info_pack/docs/` (vezi secțiunea „Sesiuni și delegare” din `AGENTS.md`). Până la 23.11.2026, același rol îl aveau discuțiile din proiectul claude.ai (D44).
 
 Practic, în VS Code: o sesiune nouă pentru fiecare temă sau etapă (istoricul vechi nu se încarcă automat); la un moment dat, o singură sesiune modifică fișiere.
 

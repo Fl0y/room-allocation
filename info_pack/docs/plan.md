@@ -132,7 +132,7 @@ Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor
 4. Scoaterea oricărei constrângeri face cel puțin un test să pice.
 
 **Lotul 6**
-1. Fiecare funcție din interfață este verificată printr-un test sau o verificare în browser documentată; o pagină existentă nu înseamnă funcție verificată (`CLAUDE.md`).
+1. Fiecare funcție din interfață este verificată printr-un test sau o verificare în browser documentată; o pagină existentă nu înseamnă funcție verificată (`AGENTS.md`).
 2. Fișierul .ics generat se importă corect în Google Calendar (verificat de autor).
 
 ## 5. Indicatori (V0, preliminari)
