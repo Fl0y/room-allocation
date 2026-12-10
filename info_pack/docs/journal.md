@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-10 — Mediul de lucru cu AI, pasul 2: AGENTS.md, GitHub Issues, hook-ul SessionStart
+
+- Context / autorizare: autorul a cerut o analiză (skill-uri și hook-uri, issues pentru sarcini, mutarea regulilor pentru agenți lângă `CLAUDE.md`), cu research: AGENTS.md e formatul deschis al Agentic AI Foundation, citit nativ de Claude Code de la v2.1.277 doar în lipsa unui `CLAUDE.md`, de unde importul `@AGENTS.md`. Autorul a acceptat propunerile, a cerut etichetele în engleză și a autorizat setările GitHub și PR-ul.
+- Decizii: D50 (AGENTS.md + CLAUDE.md, `agent-rules.md` eliminat), D51 (issues), D52 (hook-ul SessionStart, `guard.ts` extins, `/incepe`, `/issue`), D53 (Claude are acces la documentele personale, la cerere).
+- Implementat: setările GitHub — doar „Rebase and merge”, ștergerea automată a ramurilor, `main` protejat (PR, CI-ul `teste` și `bd-interfata`, istoric liniar, regulile valabile și pentru administrator); ramura veche `docs/mediu-ai-1` ștearsă. `AGENTS.md`, `CLAUDE.md` rescris, `agent-rules.md` șters, trimiterile actualizate; testul de coerență verifică importul și include `AGENTS.md` și skill-urile. Etichetele în engleză, milestone-urile „Mediul de lucru cu AI” și „3B — datele reale”, formularele `.github/ISSUE_TEMPLATE/`, șablonul PR; skill-urile `/issue`, `/incepe`, `/inchide-etapa` actualizat; permisiunile `gh issue`. Primele issues: #2–#6 (restul D48), #7 (3B), #8–#10 (punctele deschise din handoff). `.claude/hooks/session-context.ts` + teste; `guard.ts`: căile datelor reale și ale documentelor personale în issues și PR-uri (inclusiv `--body-file`), `git add -f`, `gh issue delete`, iar ramura se urmărește prin `git switch -c` în aceeași comandă.
+- Verificat (Mac, Claude Code): `npm run verify` — `npm test` 174 (145 + 29 pentru hook-uri), `typecheck` fără erori; `test:db` și `test:e2e` nerulate local (Docker Desktop oprit; codul bazei de date și al interfeței neschimbat), rulate de CI pe PR. Hook-ul SessionStart rulat manual pe repository (≈ 0,7 s, issues citite din GitHub); testul nou de coerență verificat prin mutație (pică fără `@AGENTS.md`); hook-ul de protecție a blocat corect două comenzi ale agentului care conțineau calea datelor originale.
+- Limite: PR #1 intrase cu un commit de merge (înainte de restricția „Rebase and merge”); hook-ul SessionStart se verifică în Claude Code abia la sesiunea următoare; verificarea textelor publice prinde doar căile cunoscute, nu conținutul personal reformulat; blocarea căii datelor originale se aplică oricărei comenzi shell, deci textele care o conțin se scriu cu editorul de fișiere.
+- Commit: `6c93fdc`, `208983e`, `614c82f` pe `docs/mediu-ai-2`.
+- Pasul următor: merge-ul PR-ului de către autor; apoi issues din milestone-ul „Mediul de lucru cu AI” (#2–#6), cu `/incepe <#n>`.
+
+---
+
 ## 2026-11-25 — Mediul de lucru cu AI, pasul 1; prima verificare completă în Claude Code
 
 - Context / autorizare: prima sesiune Claude Code a verificat mediul și documentele; autorul a cerut o analiză a lucrului cu AI (păstrată în documentele lui personale), a acceptat propunerile cu precizări și a autorizat implementarea.
