@@ -14,9 +14,10 @@ Generarea orarului pentru întregul semestru din datele facultății, apoi adapt
 
 ## Pasul următor
 
-1. Autorul face merge PR-ului `docs/obiectiv-orar-semestrial` („Rebase and merge”) și discută noul obiectiv cu coordonatorul (recomandat: schimbă tema acceptată la 14.11.2026).
-2. Clarificarea O23 (facultatea fictivă și formatul de intrare) și O24 (etapele spre orarul semestrului), apoi specificația primei etape, pentru aprobare. Implementarea nu este autorizată.
-3. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
+1. Autorul face merge PR-ului #13 (D54), apoi celui de pe `docs/format-facultate-fictiva` (D55), și discută noul obiectiv cu coordonatorul (recomandat: schimbă tema acceptată la 14.11.2026).
+2. Autorul răspunde la întrebările despre facultatea fictivă (O23); din răspunsuri se completează treptat fișierul Excel (`data-format.md` §6).
+3. Etapele spre orarul semestrului (O24) și specificația primei etape, pentru aprobare. Implementarea convertorului și a planificatorului nu este autorizată.
+4. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
 
 ## De știut înainte de lucru
 
