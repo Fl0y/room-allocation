@@ -1,7 +1,7 @@
 # RoomAllocation — alocarea sălilor universitare: fundamentarea ideii de proiect
 
 **Statut:** conceptul de pornire al proiectului RoomAllocation, derivat din TableFlow. Document de lucru: afirmațiile din el sunt **propuneri**, cu excepția celor marcate ca decizii în `decisions.md`.
-**Data:** 8 noiembrie 2026 (versiunea 1.3: nume RoomAllocation; deplasarea și preferințele profesorilor excluse — D10–D12; grila și recurența — D15, D16; „cea mai bună variantă”, fixarea și blocurile — D18–D20; fluxuri, grupe, subgrupe — D21)
+**Data:** 26 decembrie 2026 (versiunea 1.4: orarul semestrului intră în scop — D54, în §1, §2, §8). Versiunea anterioară: 8 noiembrie 2026 (1.3: nume RoomAllocation; deplasarea și preferințele profesorilor excluse — D10–D12; grila și recurența — D15, D16; „cea mai bună variantă”, fixarea și blocurile — D18–D20; fluxuri, grupe, subgrupe — D21)
 
 ---
 
@@ -26,7 +26,7 @@ Schimbarea de mediu față de TableFlow este bine motivată:
 - **Literatura e bogată.** *University course timetabling* este una dintre cele mai studiate probleme din cercetarea operațională [1, 2, 3]. Asta e un avantaj (repere solide de comparație), dar și o obligație: contribuția trebuie delimitată precis.
 - **Mult se poate refolosi din TableFlow:** motorul pur, constrângerile din baza de date împotriva suprapunerilor, tranzacțiile concurente, simulatorul determinist, testele și mediul Docker.
 
-**Riscul principal este volumul.** „Orarul complet al universității” este o problemă foarte mare. Proiectul se concentrează pe **algoritmul de alocare** și pe **rezervările profesorilor**; orarul afișat rezultă din rezervări, nu se construiește automat de la zero (secțiunea 2).
+**Riscul principal este volumul.** „Orarul complet al universității” este o problemă foarte mare. Din 26.12.2026 (D54), generarea orarului semestrial face parte din obiectivul principal, împreună cu adaptarea lui online; volumul se limitează folosind un solver existent și păstrând contribuția pe adaptare (secțiunea 2).
 
 ---
 
@@ -44,9 +44,9 @@ Sub numele de „orar” se ascund trei probleme diferite; proiectul le trateaz�
 
 | Nivel | Ce se decide | Dificultate | În proiect |
 |---|---|---|---|
-| **A. Orarul complet** (*timetabling*) | Ziua, perechea **și** sala pentru toate cursurile tuturor grupelor, automat | Foarte mare, NP-dificilă [4] | **Nu.** Cel mult, ca extensie: sugerarea altei perechi când nu există sală liberă |
+| **A. Orarul complet** (*timetabling*) | Ziua, perechea **și** sala pentru toate cursurile tuturor grupelor, automat | Foarte mare, NP-dificilă [4] | **Da, din 26.12.2026 (D54):** generarea orarului semestrial, cu un solver existent; încă neimplementată |
 | **B. Alocarea sălilor pentru un lot de cereri cu ore stabilite** (*classroom assignment*) | Doar sala, pentru mai multe cereri cunoscute simultan (de exemplu, cererile recurente de la începutul semestrului) | Mijlocie; ușoară în unele cazuri, dificilă în altele [5] | **Propus**, ca mod „lot”, după modul online |
-| **C. Rezervări individuale** (cereri care sosesc pe rând din dashboard) | Sala și, eventual, perechea, pentru fiecare cerere nouă, peste rezervările existente | Problemă *online*, ca în TableFlow | **Nucleul proiectului** |
+| **C. Rezervări individuale** (cereri care sosesc pe rând din dashboard) | Sala și, eventual, perechea, pentru fiecare cerere nouă, peste rezervările existente | Problemă *online*, ca în TableFlow | **Implementat (V0, V1);** adaptarea online a orarului, unde se caută contribuția (D54) |
 
 Modul de **reparare** (secțiunea 5.4) se aplică peste B și C. „Orarul” pentru studenți este o **vizualizare** a rezervărilor: rezervările recurente (de exemplu, un laborator în fiecare marți) pot reprezenta activitățile regulate.
 
@@ -309,7 +309,7 @@ Sosesc pe rând: prof. B cere un laborator pentru 14 studenți, apoi prof. A pen
 
 ## 8. Remarci și recomandări
 
-1. **Nu construi automat orarul complet.** Orarul afișat rezultă din rezervări; alegerea automată a orelor pentru toate cursurile rămâne în afara scopului (secțiunea 2). E diferența dintre un proiect fezabil și unul fără sfârșit.
+1. **Limitează generarea orarului complet.** Recomandarea inițială era ca orarul să nu fie construit automat; D54 l-a adus în scop. Ca proiectul să rămână fezabil: solver existent, început pe câteva fluxuri, fără pretenția unui algoritm nou de orar.
 2. **Coeziunea blocului e „ideea-semnătură”.** E ușor de explicat, utilă practic și exact elementul care face problema teoretic dificilă (secțiunea 4.2). Merită pusă în centrul prezentării.
 3. **Mutările au nevoie de reguli sociale, nu doar matematice.** Cine are dreptul să fie mutat, cu cât timp înainte, cine aprobă? Merită discutate, la un moment dat, cu cei care fac astăzi aceste alocări manual (de exemplu, secretariatul sau decanatul).
 4. **Prioritățile trebuie să fie explicite și egale pentru toți.** Exemplu: „activitatea cu mai puține alternative are prioritate”, nu „profesorul cu funcție mai mare”. Altfel algoritmul pare arbitrar.

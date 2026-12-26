@@ -33,6 +33,8 @@ Reguli: cine introduce un termen nou îl adaugă aici în aceeași etapă (`docs
 - **Motor de alocare** (*allocation engine*) — codul care ia decizia, independent de interfață și de baza de date. *Unde:* `src/engine/`.
 - **Online / offline** — online: cererile sosesc pe rând și fiecare se decide imediat, fără să știm ce urmează; offline: toate cererile sunt cunoscute dinainte și se decid împreună. *Unde:* concept §2, §4.2.
 - **Mod lot** (*batch mode*) — alocarea sălilor pentru un set de cereri cunoscute simultan (offline). *Unde:* P01, D22.
+- **Planificarea semestrului** (*course timetabling*) — alegerea zilei, a perechii și a sălii pentru toate activitățile semestrului, din datele facultății (offline). *Unde:* D54, D29 varianta (b); neimplementată. *Nu confunda cu:* mod lot (orele sunt deja stabilite, se alege doar sala).
+- **Adaptare online** — modificarea orarului existent pe parcursul semestrului (cereri noi, săli închise), cu cât mai puține mutări. *Unde:* D54, `allocate.ts`, `repair.ts`.
 - **Algoritm greedy** (*greedy algorithm*) — ia la fiecare pas cea mai bună decizie de moment, fără să revină asupra ei. Modul online este greedy în privința orelor. *Unde:* `src/engine/allocate.ts`.
 - **Euristică** (*heuristic*) — o regulă practică ce dă de obicei soluții bune, fără garanția că sunt optime (de exemplu best-fit, raritatea, „cele mai constrânse întâi”).
 - **First-fit / best-fit** — euristici greedy: prima sală compatibilă din listă / sala cu cele mai puține locuri goale. Strategiile A și B din simulare. *Unde:* `src/engine/score.ts`.

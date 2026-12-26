@@ -1,17 +1,19 @@
 # Planul proiectului — RoomAllocation
 
-**Versiune:** 2.1 (18.11.2026; Lotul 3 împărțit după D33). **Statut:** V0 încheiat; V1 cu ordinea aprobată; partea 3A și Lotul 4 încheiate (18.11.2026); Loturile 5 și 6 (6a–6c) încheiate (21.11.2026): V1 încheiat, cu excepția părții 3B (datele reale). Bazat pe deciziile D01–D46 și P01–P17 din `decisions.md`. Singura copie activă a planului.
+**Versiune:** 2.2 (26.12.2026; obiectivul principal schimbat prin D54). **Statut:** V0 încheiat; V1 cu ordinea aprobată; partea 3A și Lotul 4 încheiate (18.11.2026); Loturile 5 și 6 (6a–6c) încheiate (21.11.2026): V1 încheiat, cu excepția părții 3B (datele reale). Bazat pe deciziile D01–D54 și P01–P17 din `decisions.md`. Singura copie activă a planului.
 Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor se poate ajusta pe parcurs (P10).
 
 ---
 
 ## 1. Obiectiv și limite
 
-**Obiectiv general:** un algoritm de alocare a sălilor universitare, evaluat reproductibil, cu un sistem minim care îl face vizibil (dashboard, panou). Prioritatea este valoarea științifică (D14).
+**Obiectiv general (D54):** generarea orarului pentru întregul semestru din datele facultății și adaptarea lui online, cu cât mai puține modificări (recuperări, evenimente, săli închise), evaluate reproductibil, cu un sistem minim care le face vizibile (dashboard, panou). Prioritatea este valoarea științifică (D14), căutată în primul rând în adaptare.
+
+**Stadiul față de obiectiv:** adaptarea online este implementată în V0 și V1; generarea orarului semestrial nu este începută, iar orarul folosit acum vine din setul de date.
 
 **Strategia (D23):** întâi **V0**, o versiune simplă cu algoritmul funcțional, pe care se văd decizia, explicația și comparația strategiilor; apoi **V1**, versiunea matură (bază de date, concurență, interfețe, extensii).
 
-**Nu intră în proiect:** orarul complet construit automat (P01); deplasarea între clădiri (D11); preferințele personale ale profesorilor (D12); sincronizarea bidirecțională cu Google Calendar (P12); utilizarea comercială (D14).
+**Nu intră în proiect:** deplasarea între clădiri (D11); preferințele personale ale profesorilor (D12); sincronizarea bidirecțională cu Google Calendar (P12); utilizarea comercială (D14).
 
 **Nu intră în V0:** baza de date, concurența, autentificarea, recurența (D16), modul lot și solverul exact (P08), intervalele libere ale profesorilor (P11), exportul .ics și importul CSV (P12, P15), datele ITC 2019 (D24).
 
@@ -90,7 +92,9 @@ Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor
 - [x] 6b. *(verificată în mediul lui Claude și pe Mac de autor, 21.11.2026)* Dashboard-ul profesorului, panoul studenților (orar pe flux/grupă/subgrupă), pagina de administrare (grila săli × perechi, închideri); roluri fără autentificare, fără aprobare (D37); detaliile în D42; teste Playwright (D40; inițial doar în mediul lui Claude, D43; acum și pe Mac, D45)
 - [x] 6c. *(verificată în mediul lui Claude, pe Mac și prin importul în Google Calendar de autor, 21.11.2026)* Export .ics pe grupă / subgrupă / profesor (D39); importul rămâne `npm run db:load`
 
-**După V1 (versiuni ulterioare):** recurența (D16); planificarea semestrului — varianta (b) — cu un solver existent (CP-SAT; tehnologia de integrare se alege atunci), comparată cu varianta online (Î3); reoptimizarea periodică vs. mutările la fiecare cerere; validarea pe ITC 2019 (D24); experimentele finale (seed-uri separate pentru calibrare, intervale de încredere); aprofundarea literaturii (`literature.md` §9).
+**După V1 — spre obiectivul principal (D54):** facultatea fictivă și formatul de intrare (O23); recurența și calendarul semestrului (D16); planificarea semestrului — varianta (b) din D29 — cu un solver existent (CP-SAT; tehnologia de integrare se alege atunci), comparată cu varianta online (Î3). Împărțirea în etape și criteriile de acceptare sunt deschise (O24); fiecare etapă se autorizează separat.
+
+**Tot după V1:** reoptimizarea periodică vs. mutările la fiecare cerere; validarea pe ITC 2019 (D24); experimentele finale (seed-uri separate pentru calibrare, intervale de încredere); aprofundarea literaturii (`literature.md` §9).
 
 ## 4. Criterii de acceptare — Lotul 1
 
@@ -162,7 +166,7 @@ Cereri acceptate; perechi acceptate (D22); mutări per cerere acceptată; locuri
 | Generatorul sintetic favorizează scorul calibrat pe aceeași distribuție | Seed-uri separate pentru calibrare și evaluare; validare ulterioară pe ITC 2019 |
 | Oracolele din cazurile 1–5 sunt scrise de mână | Verificator și oracol exhaustiv independente de motor |
 | Disponibilitate instabilă (D17) | Loturi mici, fiecare încheiat cu verificare și intrare în `journal.md` |
-| Scopul crește (orar complet, P11) | P11 și modul lot doar în V1, după evaluarea V0 |
+| Scopul crește: orarul complet este NP-dificil și mult studiat (D54) | Planificator cu solver existent, întâi pe 2–3 fluxuri; contribuția rămâne pe adaptare; etape mici, autorizate separat |
 
 ## 9. Evidență
 
