@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-26 — Facultatea fictivă: fișierul Excel și regulile calendarului (D55)
+
+- Context / autorizare: autorul a acceptat structura propusă pentru fișierul de intrare, a adăugat regulile calendarului și a cerut actualizarea documentației, apoi întrebările pentru crearea datelor.
+- Decizii: D55 (închide parțial O23).
+- Implementat (doar documentație): `decisions.md`, `data-format.md` §6, `plan.md`, `glossary.md`, `handoff.md`.
+- Verificat (Mac, Claude Code): testele, tipurile, testele pe PostgreSQL și Playwright — 174, fără erori, 49, 5.
+- Limite: fișierul Excel și convertorul nu există încă; coloanele sunt o propunere.
+- Commit: pe ramura `docs/format-facultate-fictiva`.
+- Pasul următor: răspunsurile autorului despre facultate, apoi completarea treptată a fișierului.
+
+---
+
 ## 2026-12-26 — Obiectivul principal: orarul semestrului și adaptarea lui online (D54)
 
 - Context / autorizare: la reluarea lucrului, autorul a propus o facultate fictivă și un proces complet, de la datele facultății la orarul semestrului, și a întrebat care e obiectivul principal. Documentele arătau rezervările online (P01, D29), cu planificarea semestrului ca versiune ulterioară. Din trei opțiuni (doar online; doar generarea orarului; generare + adaptare), autorul a confirmat-o pe a treia și a cerut înregistrarea ei.

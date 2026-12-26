@@ -136,3 +136,25 @@ Generatorul (`src/sim/faculty.ts`) produce o facultate inventată, cu structură
 Orarul devine rezervări existente; peste el se generează cereri suplimentare cu seed (recuperări, consultații, evenimente fixe) până la o fracțiune din perechile-sală libere. Fiecare strategie primește aceleași cereri, în aceeași ordine. Raportul (`reports/week.html` și `.json`) conține măsurătorile de bază ale orarului și comparația strategiilor. Alegerile generatorului de cereri (fără conflicte de persoane, zi și pereche uniforme, orarul mutabil) sunt propuneri, de revăzut cu datele reale.
 
 Lotul 4 (`npm run interval -- <secțiune>`): aceleași cereri, dar fiecare acceptă și 1–3 perechi după prima (40% / 40% / 20%, propunere; un generator separat, ca cererile să rămână aceleași). Persoanele sunt garantate libere doar la prima pereche.
+
+## 6. Fișierul de intrare al facultății (D55) — neimplementat
+
+Un fișier Excel, completat manual, din care un convertor (încă nescris) va produce formatul intern. Foile și regulile calendarului sunt confirmate (D55); **coloanele sunt o propunere**, care se definitivează odată cu datele facultății fictive (O23). Formatul intern de la §2 rămâne cel citit de cod; ce trebuie adăugat în el pentru semestru se stabilește în specificația etapei (O24).
+
+| Foaia | Coloanele propuse |
+|---|---|
+| Săli | denumire, tip, locuri, calculatoare, proiector, tablă |
+| Grupe | specialitate, an, grupă, subgrupă, număr de studenți |
+| Profesori | cod fictiv, catedră, normă, eventual zile indisponibile (indisponibilitate, nu preferință: D12) |
+| Plan de învățământ | specialitate, an, semestru, disciplină, ore de curs, de seminar și de laborator pe semestru |
+| Repartizare | disciplină, tipul activității, profesor, grupele |
+| Calendar | anul de învățământ, sărbătorile și zilele libere; pe specialitate, an și semestru: numărul de săptămâni de studii, sesiunea, practica |
+
+Regulile calendarului:
+
+- **Începutul:** 1 septembrie; dacă e weekend sau sărbătoare, prima zi lucrătoare de după. Pentru 2026, 1 septembrie este marți.
+- **Zilele fără activități:** weekendurile și sărbătorile din foaia Calendar.
+- **Paritatea:** săptămâna 1 este impară, săptămâna 2 pară și așa mai departe.
+- **Orele:** planul dă ore academice pe semestru; o pereche are 2 ore academice (90 de minute, D04). De exemplu, la 15 săptămâni: 30 de ore = o pereche pe săptămână; 15 ore ≈ o pereche la două săptămâni; 45 de ore ≈ ambele împreună.
+
+Propunere tehnică: anul de învățământ este o valoare din fișier, nu data calculatorului, iar zilele de studii se calculează înaintea motorului. Astfel motorul rămâne determinist: același fișier dă același orar.

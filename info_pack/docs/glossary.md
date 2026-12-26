@@ -76,6 +76,8 @@ Reguli: cine introduce un termen nou îl adaugă aici în aceeași etapă (`docs
 - **Format intern** (*canonical format*) — forma comună a datelor (sintetice și reale) pe care o citește codul: 7 fișiere (săli, unități, profesori, discipline, repartizări, orar, descrierea setului). *Unde:* `data-format.md`, D33.
 - **Set sintetic** — date inventate în formatul intern, produse de un script cu seed, care imită aproximativ o facultate. *Unde:* `src/sim/faculty.ts`, `data-format.md` §4.
 - **Repartizare** — cine predă ce disciplină, la ce unități, cu ce cerințe de sală și de câte ori pe săptămână. *Unde:* `assignments.csv`.
+- **Calendar academic** — pentru fiecare specialitate: câte săptămâni are semestrul, ce discipline se studiază și câte ore primește fiecare activitate. *Unde:* D55, `data-format.md` §6.
+- **Săptămână impară / pară** — după numărul săptămânii de studii: săptămâna 1 este impară. *Unde:* D55.
 - **Săptămâna-tip** — o săptămână concretă (luni–vineri) în care se pune orarul; recurența nu este încă modelată. *Unde:* `dataset.json`.
 - **Cerere suplimentară** — o cerere generată peste orar în simulare: recuperare, consultație sau eveniment. *Unde:* `src/sim/week.ts`.
 - **Pseudonim** — identificatorul fictiv al unui profesor (`P-001`); numele reale nu intră în formatul intern (D28). Corespondența stă doar în `room-allocation-data/real/`.
