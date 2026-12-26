@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-26 — Obiectivul principal: orarul semestrului și adaptarea lui online (D54)
+
+- Context / autorizare: la reluarea lucrului, autorul a propus o facultate fictivă și un proces complet, de la datele facultății la orarul semestrului, și a întrebat care e obiectivul principal. Documentele arătau rezervările online (P01, D29), cu planificarea semestrului ca versiune ulterioară. Din trei opțiuni (doar online; doar generarea orarului; generare + adaptare), autorul a confirmat-o pe a treia și a cerut înregistrarea ei.
+- Decizii: D54 (precizează P01, D16, D29). Deschise: O23 (facultatea fictivă și formatul de intrare), O24 (etapele spre orarul semestrului).
+- Implementat (doar documentație): `decisions.md`, `plan.md` (2.2), `concept.md` (1.4), `glossary.md`, `handoff.md`, `README.md`, `AGENTS.md` (secțiunea „Proiectul”).
+- Verificat (Mac, Claude Code): `npm run verify` — `npm test` 174, `typecheck` fără erori, `test:db` 49, `test:e2e` 5.
+- Limite: generarea orarului nu este începută, iar implementarea nu este autorizată; noul obiectiv nu a fost discutat încă cu coordonatorul.
+- Commit: pe ramura `docs/obiectiv-orar-semestrial`.
+- Pasul următor: merge-ul PR-ului de către autor; clarificarea O23 și O24, apoi specificația primei etape.
+
+---
+
 ## 2026-12-10 — Regulile pe subfoldere (#2)
 
 - Context / autorizare: issue #2 (D48, D50), pornit cu `/incepe #2`; autorul a autorizat planul.

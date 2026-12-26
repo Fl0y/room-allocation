@@ -4,7 +4,9 @@ Regulile permanente de lucru, valabile pentru orice agent AI (Claude Code, Codex
 
 ## Proiectul
 
-Proiect academic centrat pe un **algoritm de alocare a sălilor universitare**. Profesorii cer săli (dată, pereche sau interval de perechi, grupe, tip de sală, echipamente); algoritmul alege sala (și, la interval, perechea), păstrează blocurile de perechi în aceeași sală, poate muta câteva rezervări existente și, când nu există o variantă fără conflicte, refuză motivat și propune alternative. Un panou afișează orarul (grupă, sală, dată, pereche, oră, profesor). Prioritatea este valoarea științifică a algoritmului (D14). Nu intră în scop deplasarea între clădiri și preferințele personale ale profesorilor (D11, D12).
+Proiect academic. **Obiectivul principal (D54):** generarea orarului pentru întregul semestru din datele facultății și **adaptarea lui online**, cu cât mai puține modificări. Generarea nu este încă implementată; există partea de adaptare, **algoritmul de alocare a sălilor**, descris mai jos.
+
+Profesorii cer săli (dată, pereche sau interval de perechi, grupe, tip de sală, echipamente); algoritmul alege sala (și, la interval, perechea), păstrează blocurile de perechi în aceeași sală, poate muta câteva rezervări existente și, când nu există o variantă fără conflicte, refuză motivat și propune alternative. Un panou afișează orarul (grupă, sală, dată, pereche, oră, profesor). Prioritatea este valoarea științifică a algoritmului (D14), căutată în primul rând în adaptare (D54). Nu intră în scop deplasarea între clădiri și preferințele personale ale profesorilor (D11, D12).
 
 Sistemul V1 din jurul motorului: date în format intern, PostgreSQL în Docker, API și pagini Next.js, export .ics. Starea exactă: `info_pack/docs/handoff.md`.
 

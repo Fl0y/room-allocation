@@ -1,6 +1,8 @@
 # RoomAllocation
 
-Algoritmul de alocare a sălilor universitare (proiect academic). Documentația și deciziile sunt în `info_pack/docs/`; planul activ este `info_pack/docs/plan.md`. Ordinea de citire și regulile de modificare a documentelor: `info_pack/docs/docs-guide.md`; rolul fiecărui fișier: `project-map.md`; termenii: `glossary.md`; starea curentă: `handoff.md`; istoricul: `journal.md`; rezultatele: `results.md`.
+Orarul universitar pe semestru și adaptarea lui online (proiect academic). Obiectivul (D54): generarea orarului semestrial din datele facultății, apoi adaptarea lui cu cât mai puține modificări. Implementată acum este adaptarea: algoritmul de alocare a sălilor; generarea orarului nu este începută.
+
+Documentația și deciziile sunt în `info_pack/docs/`; planul activ este `info_pack/docs/plan.md`. Ordinea de citire și regulile de modificare a documentelor: `info_pack/docs/docs-guide.md`; rolul fiecărui fișier: `project-map.md`; termenii: `glossary.md`; starea curentă: `handoff.md`; istoricul: `journal.md`; rezultatele: `results.md`.
 
 ## Stadiul
 
