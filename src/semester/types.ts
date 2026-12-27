@@ -1,0 +1,78 @@
+// Tipurile etapei 1 (info_pack/specs/01-date-semestru.md): ce se citește din fișierul Excel al facultății
+// și formatul semestrului (`room-allocation/semester`), folosit mai târziu de planificator.
+// Formatul săptămânii-tip din src/data/format.ts rămâne separat și neschimbat.
+
+export type RoomKind = 'auditorium' | 'seminar' | 'lab' | 'sport';
+export type SemesterActivity = 'lecture' | 'seminar' | 'lab' | 'sport';
+/** 1 = luni … 5 = vineri. */
+export type Weekday = 1 | 2 | 3 | 4 | 5;
+export const WEEKDAYS = ['luni', 'marți', 'miercuri', 'joi', 'vineri'] as const;
+
+export interface Options {
+  /** Prima zi a anului de învățământ (ISO), D55. */
+  start: string;
+  semester: number;
+  saturday: 'nu' | 'recuperări' | 'da';
+  recoverHolidays: boolean;
+  recoverFirstWeek: boolean;
+  firstPeriod: number;
+  lastPeriod: number;
+  maxPairsPerDay: number;
+}
+
+/** `row` = numărul rândului din foaia Excel (antetul este rândul 1). */
+export interface ProgramIn { row: number; id: string; name: string; years: number; groupsPerYear: number }
+export interface GroupIn { row: number; id: string; program: string; year: number; startYear: number; number: number; language: string; students: number; subgroups: number }
+export interface RoomIn { row: number; id: string; type: RoomKind; capacity: number; computers: number; projector: boolean; board: boolean }
+export interface TeacherIn { row: number; id: string; department: string; unavailable: Weekday[]; foreign: boolean }
+export interface CalendarIn {
+  row: number; program: string; year: number; weeks: number; practiceWeeks: number;
+  /** Valorile calculate de Excel, comparate cu cele ale convertorului. */
+  monday: string; first: string; last: string;
+}
+export interface HolidayIn { row: number; date: string; name: string }
+export interface PlanIn {
+  row: number; program: string; year: number; semester: number; course: string; optionalGroup: string; chosen: boolean;
+  hours: { lecture: number; seminar: number; lab: number };
+}
+export interface AssignmentIn {
+  row: number; course: string; activity: SemesterActivity; teachers: string[]; units: string[];
+  students: number; roomTypes: RoomKind[]; hours: number; weeks: number; perWeek: number;
+}
+
+export interface FacultyInput {
+  options: Options;
+  programs: ProgramIn[];
+  groups: GroupIn[];
+  rooms: RoomIn[];
+  teachers: TeacherIn[];
+  calendar: CalendarIn[];
+  holidays: HolidayIn[];
+  plan: PlanIn[];
+  assignments: AssignmentIn[];
+}
+
+export interface CalendarDay { date: string; week: number; parity: 'odd' | 'even'; weekday: Weekday; study: boolean; reason: string }
+export interface ProgramSpan { unit: string; weeks: number; first: string; last: string; days: number }
+export interface SemesterUnit { id: string; kind: 'flux' | 'group' | 'subgroup'; parent?: string; size?: number; name: string }
+export interface SemesterAssignment {
+  id: string; course: string; activity: SemesterActivity; teachers: string[]; units: string[]; roomTypes: RoomKind[];
+  /** Laboratorul cere câte un calculator pentru fiecare student. */
+  minComputers: 'students' | null;
+  /** Totalul de perechi pe semestru; împărțirea pe săptămâni este treaba etapei 2. */
+  pairs: number;
+  weeks: number;
+  students: number;
+}
+
+export interface SemesterData {
+  academicYear: string;
+  options: Options;
+  rooms: Omit<RoomIn, 'row'>[];
+  units: SemesterUnit[];
+  teachers: { id: string; unavailable: Weekday[] }[];
+  courses: { id: string; name: string }[];
+  assignments: SemesterAssignment[];
+  programs: ProgramSpan[];
+  calendar: CalendarDay[];
+}

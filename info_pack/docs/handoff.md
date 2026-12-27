@@ -4,19 +4,20 @@ Fișierul descrie doar starea de acum; se rescrie la fiecare etapă încheiată 
 
 ## Obiectivul principal (D54, 26.12.2026)
 
-Generarea orarului pentru întregul semestru din datele facultății, apoi adaptarea lui online cu cât mai puține modificări. **Adaptarea există** (motorul V0/V1); **generarea nu este începută**, iar orarul folosit acum vine din setul de date.
+Generarea orarului pentru întregul semestru din datele facultății, apoi adaptarea lui online cu cât mai puține modificări. **Adaptarea există** (motorul V0/V1); din generare există **etapa 1**: datele semestrului, citite din Excel și verificate. Planificatorul nu este început, iar orarul folosit acum vine din setul de date.
 
 ## Ce există și ce e verificat
 
 - **V0 și V1 încheiate**, cu excepția părții 3B (datele reale), care așteaptă datele de la decanat (#7). Componentele: motorul (`src/engine/`), formatul intern și setul sintetic, cererea cu interval, PostgreSQL 18.7 în Docker cu serviciul tranzacțional, aplicația Next.js (paginile profesorului, studenților, administratorului), exportul .ics. Detaliile: `README.md`, `project-map.md`; rezultatele: `results.md`.
-- **Verificat pe Mac (27.12.2026, aceleași verificări ca `npm run verify`):** `npm test` 174, `typecheck` fără erori, `test:db` 49, `test:e2e` 5; rulate și de CI pe fiecare PR.
+- **Etapa 1 spre orarul semestrului (D59):** `npm run semester:import` citește `room-allocation-data/synthetic/input/facultate-fictiva.xlsx` (toamna 2026, valori confirmate prin D58) și scrie `synthetic/semester/`: 16 grupe, 187 de activități, 2797 de perechi; 0 erori. Codul: `src/semester/`; formatul: `data-format.md` §7.
+- **Verificat pe Mac (27.12.2026, aceleași verificări ca `npm run verify`):** `npm test` 225, `typecheck` fără erori, `test:db` 49, `test:e2e` 5; rulate și de CI pe fiecare PR.
 - **Mediul de lucru cu AI, pașii 1–2 (D47–D53):** `AGENTS.md` (regulile comune) + `CLAUDE.md` (doar Claude Code); fluxul Git cu PR-uri, `main` protejat pe GitHub (doar „Rebase and merge”, CI obligatoriu, ramurile șterse automat); hook-urile `guard.ts` (garanții) și `session-context.ts` (starea la pornire); skill-urile `/incepe`, `/issue`, `/verifica`, `/inchide-etapa`, `/sesiune-tematica`, `/rezultate`; issues cu etichete în engleză și două milestone-uri. Regulile pe subfoldere (#2): `AGENTS.md` + `CLAUDE.md` în `src/engine/`, `src/db/`, `app/`.
 
 ## Pasul următor
 
-1. Autorul face merge PR-ului `docs/specificatie-etapa-1` (D58, specificația etapei 1) și discută noul obiectiv (D54) cu coordonatorul.
-2. Facultatea fictivă (O23): toate foile din `room-allocation-data/synthetic/input/facultate-fictiva.xlsx` sunt completate și confirmate pentru **toamna 2026** (D58). Repartizările de primăvară, după ce primul orar funcționează.
-3. **Autorul aprobă sau corectează specificația etapei 1**, `info_pack/specs/01-date-semestru.md` (de la Excel la datele semestrului). Până atunci implementarea nu este autorizată. Etapele următoare: O24, P18, P19.
+1. Autorul face merge PR-urilor și discută noul obiectiv (D54) cu coordonatorul.
+2. **Specificația etapei 2** (semestrul cu săptămâni pare și impare: cum se împart perechile pe săptămâni), pentru aprobare. Până atunci implementarea ei nu este autorizată. Apoi etapele 3–4 (O24, P18, P19).
+3. După etapa 4: discuția cu autorul despre partea vizuală (D59).
 4. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
 
 ## De știut înainte de lucru
@@ -28,6 +29,7 @@ Generarea orarului pentru întregul semestru din datele facultății, apoi adapt
 
 ## Puncte deschise (neblocante)
 
+- #18 — actualizarea lui `vite` (vulnerabilitate raportată de `npm audit`; dependență indirectă a testelor).
 - #8 — H4–H7 verificate și de baza de date?
 - #9 — trecerea la PostgreSQL 19 (proiectul rămâne pe 18, P07, D27).
 - #10 — reformularea prudentă a concept §4.2 (`literature.md` §2).
