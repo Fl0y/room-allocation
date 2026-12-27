@@ -137,11 +137,11 @@ Orarul devine rezervări existente; peste el se generează cereri suplimentare c
 
 Lotul 4 (`npm run interval -- <secțiune>`): aceleași cereri, dar fiecare acceptă și 1–3 perechi după prima (40% / 40% / 20%, propunere; un generator separat, ca cererile să rămână aceleași). Persoanele sunt garantate libere doar la prima pereche.
 
-## 6. Fișierul de intrare al facultății (D55) — neimplementat
+## 6. Fișierul de intrare al facultății (D55)
 
-Un fișier Excel, `room-allocation-data/synthetic/input/facultate-fictiva.xlsx`, completat treptat (D56, D57), din care un convertor (încă nescris) va produce formatul intern. Foile și regulile calendarului sunt confirmate (D55); **coloanele sunt o propunere**, care se definitivează odată cu datele facultății fictive (O23). Formatul intern de la §2 rămâne cel citit de cod; ce trebuie adăugat în el pentru semestru se stabilește în specificația etapei (O24).
+Un fișier Excel, `room-allocation-data/synthetic/input/facultate-fictiva.xlsx`, completat treptat (D56, D57), din care `npm run semester:import` produce datele semestrului (§7). Formatul de la §2 rămâne neschimbat și este cel citit de motor, simulator și baza de date.
 
-| Foaia | Coloanele propuse |
+| Foaia | Coloanele |
 |---|---|
 | Săli | denumire, tip (amfiteatru, seminar, laborator, sală de sport), locuri, calculatoare, proiector, tablă |
 | Specialități | abreviere, denumire, durata, grupe pe an |
@@ -154,7 +154,7 @@ Un fișier Excel, `room-allocation-data/synthetic/input/facultate-fictiva.xlsx`,
 
 Foile „Încărcare”, „Cursuri comune” și „Încărcare săli” sunt calcule de control, nu date de intrare.
 
-Ce nu încape încă în formatul intern de la §2 și se stabilește în specificația etapei (O24): al doilea profesor al unei activități, tipul „sală de sport”, zilele indisponibile ale profesorului, numărul de ore pe semestru în locul ședințelor pe săptămână.
+Coloanele se caută după antet, deci ordinea lor nu contează; un antet redenumit este o eroare. Formulele nu se evaluează: se citește valoarea salvată de Excel și se compară cu cea calculată de convertor.
 
 Regulile calendarului:
 
@@ -164,4 +164,21 @@ Regulile calendarului:
 - **Orele inegale:** planurile folosesc des 16 și 14 ore: la 15 săptămâni sunt 8 săptămâni impare și 7 pare, deci 16 ore = o pereche în săptămânile impare, 14 ore = una în cele pare. Ultimul an are 10 săptămâni de studii toamna.
 - **Orele:** planul dă ore academice pe semestru; o pereche are 2 ore academice (90 de minute, D04). De exemplu, la 15 săptămâni: 30 de ore = o pereche pe săptămână; 15 ore ≈ o pereche la două săptămâni; 45 de ore ≈ ambele împreună.
 
-Propunere tehnică: anul de învățământ este o valoare din fișier, nu data calculatorului, iar zilele de studii se calculează înaintea motorului. Astfel motorul rămâne determinist: același fișier dă același orar.
+Anul de învățământ este o valoare din fișier, nu data calculatorului, iar zilele de studii se calculează înaintea motorului. Astfel motorul rămâne determinist: același fișier dă același orar.
+
+## 7. Formatul semestrului (`npm run semester:import`, D59)
+
+`room-allocation/semester`, versiunea 1, în `room-allocation-data/synthetic/semester/`. Codul: `src/semester/`; specificația și verificările: `info_pack/specs/01-date-semestru.md`. Fișierele se generează din Excel și nu se modifică de mână. Listele se separă cu `;`.
+
+| Fișier | Coloane |
+|---|---|
+| `semester.json` | `format`, `version`, `academicYear`, `semester`, `options`, `source` (numele și SHA-256 ale fișierului Excel) |
+| `rooms.csv` | `id`, `type` (`auditorium`, `seminar`, `lab`, `sport`), `capacity`, `computers`, `projector`, `board` |
+| `units.csv` | `id`, `kind` (`flux`, `group`, `subgroup`), `parent`, `size` (doar pe unitatea cea mai mică, D21), `name` |
+| `teachers.csv` | `id`, `unavailable_days` (1 = luni … 5 = vineri) |
+| `courses.csv` | `id`, `name` |
+| `assignments.csv` | `id`, `course`, `activity` (`lecture`, `seminar`, `lab`, `sport`), `teachers`, `units`, `room_types`, `min_computers` (`students` la laborator), `pairs` (pe semestru), `weeks` |
+| `programs.csv` | `unit` (fluxul), `weeks`, `first_day`, `last_day`, `study_days` |
+| `calendar.csv` | `date`, `week`, `parity` (`odd`, `even`), `weekday`, `study`, `reason` (motivul, dacă nu e zi de studii) |
+
+Raportul (`reports/semester.html` și `.json`) se scrie la fiecare rulare; datele semestrului, doar dacă nu există nicio eroare.

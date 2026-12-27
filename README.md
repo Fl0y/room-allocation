@@ -36,6 +36,7 @@ npm run demo        # construiește out/demo.html (deschide-l direct în browser
 # datele (în afara repository-ului, implicit ../room-allocation-data; vezi info_pack/docs/data-format.md)
 npm run data:synthetic          # generează setul sintetic (seed 1) în synthetic/canonical/
 npm run data:check -- synthetic # raportul de validare (sau: real)
+npm run semester:import         # Excelul facultății → datele semestrului (synthetic/semester/) și raportul
 npm run week -- synthetic       # orarul + cereri suplimentare, comparația strategiilor (sau: real)
 npm run interval -- synthetic   # Lotul 4: ora fixă vs. interval fără / cu criteriul ferestrelor (sau: real)
 
@@ -85,6 +86,7 @@ Fără autentificare (D37); răspunsuri JSON; erorile au forma `{ "error": { "co
 src/engine/      motorul de alocare (independent de interfață și BD)
 src/scenarios/   scenariile demonstrative (date sintetice) și rularea lor
 src/data/        formatul intern al datelor: citire, validare, construirea săptămânii (Lotul 3)
+src/semester/    de la Excelul facultății la datele semestrului (etapa 1, D59)
 src/db/          baza de date: conexiunea, migrațiile, citirea/scrierea, serviciul și operațiile tranzacționale (Loturile 5–6)
 src/api/         API-ul: validarea și logica rutelor, independentă de Next.js (Lotul 6a)
 app/             aplicația Next.js: paginile (profesor, studenți, administrator) și rutele API (Lotul 6)
@@ -97,6 +99,7 @@ tests/oracle/    oracolul exhaustiv (independent de căutarea motorului)
 tests/support/   generatorul de instanțe mici aleatoare, cu seed
 tests/sim/       generatoarele, simulatorul, săptămâna
 tests/data/      formatul intern
+tests/semester/  datele semestrului: calendarul, verificările, conversia
 tests/fixtures/  exemplul mic fictiv în formatul intern (testele nu depind de folderul extern)
 tests/db/        testele pe baza de date reală (npm run test:db)
 tests/demo/      logica demo-ului
