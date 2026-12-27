@@ -1,26 +1,42 @@
-// Formatul semestrului pe disc (`room-allocation/semester`, versiunea 1): semester.json și 7 fișiere CSV.
+// Formatul semestrului pe disc (`room-allocation/semester`, versiunea 2): semester.json și 8 fișiere CSV,
+// plus orarul, timetable.csv, produs de planificator (etapa 3). Citirea lor este în read.ts.
 // Specificația pentru oameni: info_pack/docs/data-format.md §7. Pur; scrierea este în io.ts.
 
 import { toCsv } from '../data/csv.ts';
-import type { SemesterData } from './types.ts';
+import type { Placement, SemesterData } from './types.ts';
 
 export const SEMESTER_FORMAT = 'room-allocation/semester';
-export const SEMESTER_VERSION = 1;
+export const SEMESTER_VERSION = 2;
+
+/** Coloanele fiecărui fișier CSV; `timetable.csv` nu se scrie la import. */
+export const SEMESTER_COLUMNS = {
+  'rooms.csv': ['id', 'type', 'capacity', 'computers', 'projector', 'board'],
+  'units.csv': ['id', 'kind', 'parent', 'size', 'name'],
+  'teachers.csv': ['id', 'unavailable_days'],
+  'courses.csv': ['id', 'name'],
+  'assignments.csv': ['id', 'course', 'activity', 'teachers', 'units', 'room_types', 'min_computers', 'pairs', 'weeks'],
+  'series.csv': ['id', 'assignment', 'pairs', 'parities'],
+  'programs.csv': ['unit', 'weeks', 'first_day', 'last_day', 'study_days'],
+  'calendar.csv': ['date', 'week', 'parity', 'weekday', 'study', 'reason'],
+} as const;
+export const TIMETABLE_FILE = 'timetable.csv';
+export const TIMETABLE_COLUMNS = ['series', 'weekday', 'period', 'parity', 'room'] as const;
 
 /** Fișierele, în ordinea scrierii; `semester.json` este ultimul. */
 export function serializeSemester(d: SemesterData, source: { file: string; sha256: string }): [name: string, content: string][] {
   const manifest = { format: SEMESTER_FORMAT, version: SEMESTER_VERSION, academicYear: d.academicYear, semester: d.options.semester, options: d.options, source };
   return [
-    ['rooms.csv', toCsv(['id', 'type', 'capacity', 'computers', 'projector', 'board'], d.rooms.map((r) => [r.id, r.type, r.capacity, r.computers, r.projector, r.board]))],
-    ['units.csv', toCsv(['id', 'kind', 'parent', 'size', 'name'], d.units.map((u) => [u.id, u.kind, u.parent, u.size, u.name]))],
-    ['teachers.csv', toCsv(['id', 'unavailable_days'], d.teachers.map((t) => [t.id, t.unavailable.join(';')]))],
-    ['courses.csv', toCsv(['id', 'name'], d.courses.map((c) => [c.id, c.name]))],
-    ['assignments.csv', toCsv(
-      ['id', 'course', 'activity', 'teachers', 'units', 'room_types', 'min_computers', 'pairs', 'weeks'],
-      d.assignments.map((a) => [a.id, a.course, a.activity, a.teachers.join(';'), a.units.join(';'), a.roomTypes.join(';'), a.minComputers ?? undefined, a.pairs, a.weeks]),
-    )],
-    ['programs.csv', toCsv(['unit', 'weeks', 'first_day', 'last_day', 'study_days'], d.programs.map((p) => [p.unit, p.weeks, p.first, p.last, p.days]))],
-    ['calendar.csv', toCsv(['date', 'week', 'parity', 'weekday', 'study', 'reason'], d.calendar.map((c) => [c.date, c.week, c.parity, c.weekday, c.study, c.reason]))],
+    ['rooms.csv', toCsv(SEMESTER_COLUMNS['rooms.csv'], d.rooms.map((r) => [r.id, r.type, r.capacity, r.computers, r.projector, r.board]))],
+    ['units.csv', toCsv(SEMESTER_COLUMNS['units.csv'], d.units.map((u) => [u.id, u.kind, u.parent, u.size, u.name]))],
+    ['teachers.csv', toCsv(SEMESTER_COLUMNS['teachers.csv'], d.teachers.map((t) => [t.id, t.unavailable.join(';')]))],
+    ['courses.csv', toCsv(SEMESTER_COLUMNS['courses.csv'], d.courses.map((c) => [c.id, c.name]))],
+    ['assignments.csv', toCsv(SEMESTER_COLUMNS['assignments.csv'], d.assignments.map((a) => [a.id, a.course, a.activity, a.teachers.join(';'), a.units.join(';'), a.roomTypes.join(';'), a.minComputers ?? undefined, a.pairs, a.weeks]))],
+    ['series.csv', toCsv(SEMESTER_COLUMNS['series.csv'], d.series.map((x) => [x.id, x.assignment, x.pairs, x.parities.join(';')]))],
+    ['programs.csv', toCsv(SEMESTER_COLUMNS['programs.csv'], d.programs.map((p) => [p.unit, p.weeks, p.first, p.last, p.days]))],
+    ['calendar.csv', toCsv(SEMESTER_COLUMNS['calendar.csv'], d.calendar.map((c) => [c.date, c.week, c.parity, c.weekday, c.study, c.reason]))],
     ['semester.json', `${JSON.stringify(manifest, null, 2)}\n`],
   ];
 }
+
+export const serializeTimetable = (list: readonly Omit<Placement, 'line'>[]): string =>
+  toCsv(TIMETABLE_COLUMNS, list.map((p) => [p.series, p.weekday, p.period, p.parity, p.room]));

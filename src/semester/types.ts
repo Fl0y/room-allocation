@@ -1,5 +1,5 @@
-// Tipurile etapei 1 (info_pack/specs/01-date-semestru.md): ce se citește din fișierul Excel al facultății
-// și formatul semestrului (`room-allocation/semester`), folosit mai târziu de planificator.
+// Tipurile semestrului (info_pack/specs/01-date-semestru.md, 02-saptamani-pare-impare.md): ce se citește din
+// fișierul Excel al facultății, formatul semestrului (`room-allocation/semester`) și orarul semestrial.
 // Formatul săptămânii-tip din src/data/format.ts rămâne separat și neschimbat.
 
 export type RoomKind = 'auditorium' | 'seminar' | 'lab' | 'sport';
@@ -59,11 +59,18 @@ export interface SemesterAssignment {
   id: string; course: string; activity: SemesterActivity; teachers: string[]; units: string[]; roomTypes: RoomKind[];
   /** Laboratorul cere câte un calculator pentru fiecare student. */
   minComputers: 'students' | null;
-  /** Totalul de perechi pe semestru; împărțirea pe săptămâni este treaba etapei 2. */
+  /** Totalul de perechi pe semestru; împărțirea lor pe săptămâni este în `Series`. */
   pairs: number;
   weeks: number;
   students: number;
 }
+
+/** Săptămânile în care se repetă o serie: toate, doar cele impare sau doar cele pare. */
+export type Parity = 'all' | 'odd' | 'even';
+/** O pereche care se repetă în același loc din orar: aceeași zi, aceeași pereche, aceeași sală (etapa 2, §2). */
+export interface Series { id: string; assignment: string; pairs: number; parities: Parity[] }
+/** Locul unei serii în orar; `line` = linia din timetable.csv. */
+export interface Placement { line: number; series: string; weekday: number; period: number; parity: Parity; room: string }
 
 export interface SemesterData {
   academicYear: string;
@@ -73,6 +80,7 @@ export interface SemesterData {
   teachers: { id: string; unavailable: Weekday[] }[];
   courses: { id: string; name: string }[];
   assignments: SemesterAssignment[];
+  series: Series[];
   programs: ProgramSpan[];
   calendar: CalendarDay[];
 }

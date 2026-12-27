@@ -2,7 +2,8 @@
 
 import { buildCalendar, firstStudyDay } from './calendar.ts';
 import { unitSizes } from './load.ts';
-import type { FacultyInput, ProgramSpan, SemesterData, SemesterUnit } from './types.ts';
+import { buildSeries } from './series.ts';
+import type { FacultyInput, ProgramSpan, SemesterAssignment, SemesterData, SemesterUnit } from './types.ts';
 
 const code = (prefix: string, n: number) => `${prefix}-${String(n).padStart(3, '0')}`;
 
@@ -29,6 +30,10 @@ export function convertFaculty(f: FacultyInput): SemesterData {
 
   const courses = new Map<string, string>();
   for (const a of f.assignments) if (!courses.has(a.course)) courses.set(a.course, code('D', courses.size + 1));
+  const assignments = f.assignments.map((a, i): SemesterAssignment => ({
+    id: code('A', i + 1), course: courses.get(a.course)!, activity: a.activity, teachers: a.teachers, units: a.units, roomTypes: a.roomTypes,
+    minComputers: a.activity === 'lab' ? 'students' : null, pairs: a.hours / 2, weeks: a.weeks, students: a.students,
+  }));
   const year = Number(f.options.start.slice(0, 4));
   return {
     academicYear: `${year}-${year + 1}`,
@@ -37,10 +42,8 @@ export function convertFaculty(f: FacultyInput): SemesterData {
     units,
     teachers: f.teachers.map((t) => ({ id: t.id, unavailable: t.unavailable })),
     courses: [...courses].map(([name, id]) => ({ id, name })),
-    assignments: f.assignments.map((a, i) => ({
-      id: code('A', i + 1), course: courses.get(a.course)!, activity: a.activity, teachers: a.teachers, units: a.units, roomTypes: a.roomTypes,
-      minComputers: a.activity === 'lab' ? 'students' : null, pairs: a.hours / 2, weeks: a.weeks, students: a.students,
-    })),
+    assignments,
+    series: buildSeries(assignments),
     programs,
     calendar,
   };

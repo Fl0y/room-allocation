@@ -80,6 +80,7 @@ Reguli: cine introduce un termen nou îl adaugă aici în aceeași etapă (`docs
 - **Săptămână impară / pară** — după numărul săptămânii de studii: săptămâna 1 este impară. *Unde:* D55.
 - **Curs comun** — un curs ținut simultan, în aceeași sală, pentru grupe de la specialități diferite. *Unde:* P18. *Nu confunda cu:* flux (grupele aceleiași specialități și aceluiași an).
 - **Recuperare** — ținerea în altă zi a unei perechi pierdute (sărbătoare, săptămână incompletă). *Unde:* D56, P19.
+- **Serie** — o pereche a unei activități care se repetă în același loc din orar (zi, pereche, sală): în fiecare săptămână, doar în cele impare sau doar în cele pare. *Unde:* D60, `series.csv`. *Nu confunda cu:* bloc (perechi consecutive în aceeași zi).
 - **Datele semestrului** — rezultatul verificat al citirii Excelului: activitățile de planificat, unitățile, sălile și calendarul; nu conține orarul. *Unde:* `src/semester/`, `data-format.md` §7. *Nu confunda cu:* formatul intern (săptămâna-tip).
 - **Săptămâna-tip** — o săptămână concretă (luni–vineri) în care se pune orarul; recurența nu este încă modelată. *Unde:* `dataset.json`.
 - **Cerere suplimentară** — o cerere generată peste orar în simulare: recuperare, consultație sau eveniment. *Unde:* `src/sim/week.ts`.

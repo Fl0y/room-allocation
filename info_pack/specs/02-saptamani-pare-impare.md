@@ -1,7 +1,7 @@
 # Etapa 2 — Semestrul cu săptămâni pare și impare
 
-**Statut:** propusă la 27.12.2026, neaprobată. Implementarea începe doar după aprobarea explicită a autorului (D48, D54).
-**Decizii legate:** D06, D16, D21, D54–D59, P19. Contribuie la O24.
+**Statut:** aprobată de autor și implementată la 27.12.2026 (D60).
+**Decizii legate:** D06, D16, D21, D54–D60, P19. Contribuie la O24.
 
 ## 1. Obiectivul
 
@@ -94,9 +94,9 @@ Separat, fără să respingă orarul: perechile de recuperat și ferestrele grup
 3. Verificatorul și comanda lui.
 4. Raportul, rularea pe facultatea fictivă, documentația și PR-ul.
 
-## 9. De confirmat de autor
+## 9. Confirmat de autor (D60)
 
-| # | Întrebarea | Propunerea |
+| # | Întrebarea | Răspunsul |
 |---|---|---|
 | 1 | O disciplină cu mai puține perechi decât săptămâni (de exemplu 10 în 15) se termină mai devreme sau are pauze pe parcurs? | Se termină mai devreme |
 | 2 | Cele 14 ore stau obligatoriu în săptămânile pare? | Nu: pare sau impare, cum iese orarul mai bun |

@@ -166,9 +166,9 @@ Regulile calendarului:
 
 Anul de învățământ este o valoare din fișier, nu data calculatorului, iar zilele de studii se calculează înaintea motorului. Astfel motorul rămâne determinist: același fișier dă același orar.
 
-## 7. Formatul semestrului (`npm run semester:import`, D59)
+## 7. Formatul semestrului (`npm run semester:import`, D59, D60)
 
-`room-allocation/semester`, versiunea 1, în `room-allocation-data/synthetic/semester/`. Codul: `src/semester/`; specificația și verificările: `info_pack/specs/01-date-semestru.md`. Fișierele se generează din Excel și nu se modifică de mână. Listele se separă cu `;`.
+`room-allocation/semester`, versiunea 2 (2 = seriile și orarul), în `room-allocation-data/synthetic/semester/`. Codul: `src/semester/`; specificațiile: `info_pack/specs/01-date-semestru.md` și `02-saptamani-pare-impare.md`. Fișierele se generează din Excel și nu se modifică de mână. Listele se separă cu `;`.
 
 | Fișier | Coloane |
 |---|---|
@@ -178,7 +178,12 @@ Anul de învățământ este o valoare din fișier, nu data calculatorului, iar 
 | `teachers.csv` | `id`, `unavailable_days` (1 = luni … 5 = vineri) |
 | `courses.csv` | `id`, `name` |
 | `assignments.csv` | `id`, `course`, `activity` (`lecture`, `seminar`, `lab`, `sport`), `teachers`, `units`, `room_types`, `min_computers` (`students` la laborator), `pairs` (pe semestru), `weeks` |
+| `series.csv` | `id`, `assignment`, `pairs`, `parities` (paritățile permise: `all`, `odd` sau `odd;even`) |
 | `programs.csv` | `unit` (fluxul), `weeks`, `first_day`, `last_day`, `study_days` |
 | `calendar.csv` | `date`, `week`, `parity` (`odd`, `even`), `weekday`, `study`, `reason` (motivul, dacă nu e zi de studii) |
 
-Raportul (`reports/semester.html` și `.json`) se scrie la fiecare rulare; datele semestrului, doar dacă nu există nicio eroare.
+**Orarul**, `timetable.csv`, stă în același folder, dar nu se scrie la import: îl va produce planificatorul (etapa 3). Coloanele: `series`, `weekday` (1–5), `period`, `parity` (`all`, `odd`, `even`), `room`; fiecare serie apare o singură dată. O serie primește primele zile de studii potrivite din calendar; ce nu mai încape este de recuperat.
+
+`npm run semester:check` verifică orarul (sau alt fișier, dat ca argument) față de datele semestrului și scrie `reports/timetable.html` și `.json`. Codurile problemelor: `MISSING`, `DUPLICATE`, `SERIES`, `PARITY`, `WEEKDAY`, `PERIOD`, `ROOM`, `ROOM_TYPE`, `CAPACITY`, `COMPUTERS`, `UNAVAILABLE`, `ROOM_CLASH`, `TEACHER_CLASH`, `UNIT_CLASH`, `DAY_LIMIT`, `BLOCK_SPLIT`, `BLOCK_ROOM`, plus `COLUMNS` și `VALUE` la citire.
+
+Raportul importului (`reports/semester.html` și `.json`) se scrie la fiecare rulare; datele semestrului, doar dacă nu există nicio eroare.

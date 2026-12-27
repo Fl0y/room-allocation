@@ -17,6 +17,7 @@
     "data:synthetic": "node scripts/data-synthetic.ts",
     "data:check": "node scripts/data-check.ts",
     "semester:import": "node scripts/semester-import.ts",
+    "semester:check": "node scripts/semester-check.ts",
     "week": "node scripts/week.ts",
     "interval": "node scripts/interval.ts",
     "db:up": "docker compose up -d --wait db",
