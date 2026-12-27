@@ -139,22 +139,27 @@ Lotul 4 (`npm run interval -- <secțiune>`): aceleași cereri, dar fiecare accep
 
 ## 6. Fișierul de intrare al facultății (D55) — neimplementat
 
-Un fișier Excel, completat manual, din care un convertor (încă nescris) va produce formatul intern. Foile și regulile calendarului sunt confirmate (D55); **coloanele sunt o propunere**, care se definitivează odată cu datele facultății fictive (O23). Formatul intern de la §2 rămâne cel citit de cod; ce trebuie adăugat în el pentru semestru se stabilește în specificația etapei (O24).
+Un fișier Excel, `room-allocation-data/synthetic/input/facultate-fictiva.xlsx`, completat treptat (D56), din care un convertor (încă nescris) va produce formatul intern. Foile și regulile calendarului sunt confirmate (D55); **coloanele sunt o propunere**, care se definitivează odată cu datele facultății fictive (O23). Formatul intern de la §2 rămâne cel citit de cod; ce trebuie adăugat în el pentru semestru se stabilește în specificația etapei (O24).
 
 | Foaia | Coloanele propuse |
 |---|---|
 | Săli | denumire, tip, locuri, calculatoare, proiector, tablă |
-| Grupe | specialitate, an, grupă, subgrupă, număr de studenți |
+| Specialități | abreviere, denumire, durata, grupe pe an |
+| Grupe | grupa, specialitate, an, anul de început, limba, număr de studenți, subgrupe |
 | Profesori | cod fictiv, catedră, normă, eventual zile indisponibile (indisponibilitate, nu preferință: D12) |
-| Plan de învățământ | specialitate, an, semestru, disciplină, ore de curs, de seminar și de laborator pe semestru |
+| Plan de învățământ | specialitate, an, semestru, disciplină, tip, grup opțional, aleasă, ore de curs, de seminar, de laborator și de practică pe semestru, evaluare |
 | Repartizare | disciplină, tipul activității, profesor, grupele |
-| Calendar | anul de învățământ, sărbătorile și zilele libere; pe specialitate, an și semestru: numărul de săptămâni de studii, sesiunea, practica |
+| Calendar | anul de învățământ, sărbătorile și zilele libere; pe specialitate, an și semestru: numărul de săptămâni de studii, sesiunea, practica, vacanțele. Sărbătorile au foaia lor |
+| Opțiuni | data de început, semestrul, sâmbăta, prima și ultima pereche, limita pe zi, ferestrele, recuperările, cursurile comune |
+
+Foile „Încărcare” și „Cursuri comune” sunt calcule de control, nu date de intrare.
 
 Regulile calendarului:
 
 - **Începutul:** 1 septembrie; dacă e weekend sau sărbătoare, prima zi lucrătoare de după. Pentru 2026, 1 septembrie este marți.
 - **Zilele fără activități:** weekendurile și sărbătorile din foaia Calendar.
 - **Paritatea:** săptămâna 1 este impară, săptămâna 2 pară și așa mai departe.
+- **Orele inegale:** planurile folosesc des 16 și 14 ore: la 15 săptămâni sunt 8 săptămâni impare și 7 pare, deci 16 ore = o pereche în săptămânile impare, 14 ore = una în cele pare. Ultimul an are 10 săptămâni de studii toamna.
 - **Orele:** planul dă ore academice pe semestru; o pereche are 2 ore academice (90 de minute, D04). De exemplu, la 15 săptămâni: 30 de ore = o pereche pe săptămână; 15 ore ≈ o pereche la două săptămâni; 45 de ore ≈ ambele împreună.
 
 Propunere tehnică: anul de învățământ este o valoare din fișier, nu data calculatorului, iar zilele de studii se calculează înaintea motorului. Astfel motorul rămâne determinist: același fișier dă același orar.
