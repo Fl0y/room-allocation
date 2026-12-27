@@ -17,7 +17,7 @@ Generarea orarului pentru întregul semestru din datele facultății, apoi adapt
 ## Pasul următor
 
 1. Autorul discută noul obiectiv (D54) cu coordonatorul.
-2. **Specificația etapei 3 — planificatorul**, întâi pe 2–3 fluxuri: solverul și integrarea lui, criteriile de calitate (O24, P18). De folosit: seriile cu rezervă pot sta lunea și miercurea fără recuperări. Implementarea cere aprobarea autorului. Apoi etapa 4 (P19).
+2. **Autorul aprobă sau corectează specificația etapei 3**, `info_pack/specs/03-planificatorul.md` (criteriile unui orar bun, solverul CP-SAT în container), cu cele patru întrebări din §9. Până atunci implementarea ei nu este autorizată. Apoi etapa 4 (P19).
 3. După etapa 4: discuția cu autorul despre partea vizuală (D59).
 4. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
 
