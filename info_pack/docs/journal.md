@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-27 — Facultatea fictivă: sălile, profesorii și repartizarea de toamnă (D57)
+
+- Context / autorizare: răspunsurile autorului la runda 3 de întrebări.
+- Decizii: D57 (închide o parte din O23).
+- Implementat: fișierul Excel (în afara Git): foile Săli (10 săli și sala de sport), Profesori (26 de coduri fictive), Repartizare (187 de activități, toamna) și Încărcare săli; `decisions.md`, `data-format.md` §6, `plan.md`, `handoff.md`.
+- Verificat: orele din Repartizare coincid cu planurile pentru toate cele 224 de combinații grupă–disciplină–activitate; cele 1041 de formule, recalculate cu o bibliotecă independentă, dau aceleași valori; un solver temporar (în afara repo-ului) a găsit un orar fără conflicte pentru săptămânile 1–10, verificat separat, iar cu 2 laboratoare sau fără amfiteatrul mare a arătat corect că nu există soluție. Proiectul (Mac, Claude Code): `npm test` 174, `typecheck` fără erori, `test:db` 49, `test:e2e` 5.
+- Limite: solverul temporar a verificat doar că datele au soluție, nu și calitatea orarului; n-a inclus recuperările. Repartizările de primăvară lipsesc; valorile concrete sunt propuneri; convertorul nu există.
+- Commit: pe ramura `docs/facultate-sali-profesori`.
+- Pasul următor: confirmarea valorilor propuse, apoi specificația primei etape (O24).
+
+---
+
 ## 2026-12-27 — Facultatea fictivă: grupele, calendarul și planurile de învățământ (D56)
 
 - Context / autorizare: răspunsurile autorului la rundele 1 și 2 de întrebări, cu planurile celor patru specialități.
