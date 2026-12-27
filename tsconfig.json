@@ -37,6 +37,7 @@
     "next.config.ts",
     "vitest.config.ts",
     "vitest.db.config.ts",
+    "vitest.planner.config.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "playwright.config.ts"
