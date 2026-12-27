@@ -1,6 +1,6 @@
 # RoomAllocation
 
-Orarul universitar pe semestru și adaptarea lui online (proiect academic). Obiectivul (D54): generarea orarului semestrial din datele facultății, apoi adaptarea lui cu cât mai puține modificări. Implementată acum este adaptarea: algoritmul de alocare a sălilor; generarea orarului nu este începută.
+Orarul universitar pe semestru și adaptarea lui online (proiect academic). Obiectivul (D54): generarea orarului semestrial din datele facultății, apoi adaptarea lui cu cât mai puține modificări. Implementate acum: algoritmul online de alocare a sălilor și generarea orarului pentru o facultate fictivă; legătura dintre ele urmează.
 
 Documentația și deciziile sunt în `info_pack/docs/`; planul activ este `info_pack/docs/plan.md`. Ordinea de citire și regulile de modificare a documentelor: `info_pack/docs/docs-guide.md`; rolul fiecărui fișier: `project-map.md`; termenii: `glossary.md`; starea curentă: `handoff.md`; istoricul: `journal.md`; rezultatele: `results.md`.
 
@@ -28,7 +28,7 @@ Necesită Node 24 (vezi `.node-version`).
 npm ci              # instalează versiunile fixate în package-lock.json
 npm test            # toate testele (unitare, cazuri, oracol exhaustiv, determinism)
 npm run typecheck   # verificarea tipurilor TypeScript
-npm run verify      # verificarea completă: teste, tipuri, baza de date, interfața (pornește/oprește PostgreSQL; -- --no-db, -- --no-e2e)
+npm run verify      # verificarea completă: teste, tipuri, planificatorul, baza de date, interfața (pornește/oprește PostgreSQL; -- --no-db, -- --no-e2e)
 npm run report      # generează out/cases.html (cazurile 1–5, înainte/după)
 npm run simulate    # simularea (≈1 min): out/simulation.html + out/simulation.json
 npm run demo        # construiește out/demo.html (deschide-l direct în browser)
@@ -37,6 +37,7 @@ npm run demo        # construiește out/demo.html (deschide-l direct în browser
 npm run data:synthetic          # generează setul sintetic (seed 1) în synthetic/canonical/
 npm run data:check -- synthetic # raportul de validare (sau: real)
 npm run semester:import         # Excelul facultății → datele semestrului (synthetic/semester/) și raportul
+npm run semester:plan           # generează orarul semestrului (≈1 min; necesită Docker) și raportul plan.html
 npm run semester:check          # verifică orarul semestrului (timetable.csv sau alt fișier: -- <cale.csv>)
 npm run week -- synthetic       # orarul + cereri suplimentare, comparația strategiilor (sau: real)
 npm run interval -- synthetic   # Lotul 4: ora fixă vs. interval fără / cu criteriul ferestrelor (sau: real)
@@ -45,6 +46,7 @@ npm run interval -- synthetic   # Lotul 4: ora fixă vs. interval fără / cu cr
 npm run db:up                   # pornește PostgreSQL 18.7 în Docker (127.0.0.1:54320)
 npm run db:migrate              # aplică schema (db/migrations/)
 npm run db:load -- synthetic    # încarcă setul sintetic în baza de date
+npm run test:planner            # testele planificatorului (solverul în Docker; fără baza de date)
 npm run test:db                 # testele pe baza de date reală (constrângeri, concurență, tranzacții)
 npm run db:down                 # oprește containerele (datele rămân în volum; `docker compose down -v` le șterge)
 
@@ -87,7 +89,8 @@ Fără autentificare (D37); răspunsuri JSON; erorile au forma `{ "error": { "co
 src/engine/      motorul de alocare (independent de interfață și BD)
 src/scenarios/   scenariile demonstrative (date sintetice) și rularea lor
 src/data/        formatul intern al datelor: citire, validare, construirea săptămânii (Lotul 3)
-src/semester/    datele semestrului din Excel, seriile, verificatorul orarului (etapele 1–2, D59, D60)
+src/semester/    datele semestrului din Excel, seriile, verificatorul orarului (etapele 1–2, D59, D60), pornirea planificatorului (etapa 3, D61)
+planner/         solverul planificatorului: Python și OR-Tools CP-SAT, în container
 src/db/          baza de date: conexiunea, migrațiile, citirea/scrierea, serviciul și operațiile tranzacționale (Loturile 5–6)
 src/api/         API-ul: validarea și logica rutelor, independentă de Next.js (Lotul 6a)
 app/             aplicația Next.js: paginile (profesor, studenți, administrator) și rutele API (Lotul 6)

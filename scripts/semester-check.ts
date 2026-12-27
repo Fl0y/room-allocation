@@ -20,7 +20,7 @@ const stop = (message: string): never => {
   console.error(message);
   process.exit(1);
 };
-if (!existsSync(path)) stop(`Orarul nu există: ${path}\nÎl va produce planificatorul (etapa 3); un alt orar se dă ca argument.`);
+if (!existsSync(path)) stop(`Orarul nu există: ${path}\nÎl produce \`npm run semester:plan\`; un alt orar se dă ca argument.`);
 const data = (() => {
   try {
     return readSemester(dir);

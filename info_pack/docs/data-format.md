@@ -182,7 +182,7 @@ Anul de învățământ este o valoare din fișier, nu data calculatorului, iar 
 | `programs.csv` | `unit` (fluxul), `weeks`, `first_day`, `last_day`, `study_days` |
 | `calendar.csv` | `date`, `week`, `parity` (`odd`, `even`), `weekday`, `study`, `reason` (motivul, dacă nu e zi de studii) |
 
-**Orarul**, `timetable.csv`, stă în același folder, dar nu se scrie la import: îl va produce planificatorul (etapa 3). Coloanele: `series`, `weekday` (1–5), `period`, `parity` (`all`, `odd`, `even`), `room`; fiecare serie apare o singură dată. O serie primește primele zile de studii potrivite din calendar; ce nu mai încape este de recuperat.
+**Orarul**, `timetable.csv`, stă în același folder, dar nu se scrie la import: îl produce planificatorul (`npm run semester:plan`, D61), împreună cu `timetable.json`, urma rulării (datele folosite, solverul, timpul, seed-ul, valorile criteriilor). Coloanele: `series`, `weekday` (1–5), `period`, `parity` (`all`, `odd`, `even`), `room`; fiecare serie apare o singură dată. O serie primește primele zile de studii potrivite din calendar; ce nu mai încape este de recuperat.
 
 `npm run semester:check` verifică orarul (sau alt fișier, dat ca argument) față de datele semestrului și scrie `reports/timetable.html` și `.json`. Codurile problemelor: `MISSING`, `DUPLICATE`, `SERIES`, `PARITY`, `WEEKDAY`, `PERIOD`, `ROOM`, `ROOM_TYPE`, `CAPACITY`, `COMPUTERS`, `UNAVAILABLE`, `ROOM_CLASH`, `TEACHER_CLASH`, `UNIT_CLASH`, `DAY_LIMIT`, `BLOCK_SPLIT`, `BLOCK_ROOM`, plus `COLUMNS` și `VALUE` la citire.
 

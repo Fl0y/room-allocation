@@ -251,3 +251,24 @@ Sursa: 21.11.2026, mediul lui Claude: `npm test` (`tests/api/ics.test.ts`, 5 tes
 | Interfața | descărcarea din pagina studenților (`orar-G2_1.ics`) și din pagina profesorului (`orar-T9.ics`) |
 | Importul în Google Calendar (criteriul 2 al Lotului 6) | confirmat de autor la 21.11.2026: evenimentele apar corect, la orele perechilor |
 
+
+## 10. Planificatorul semestrului (etapa 3, D61)
+
+Sursa: 27.12.2026, Mac (Apple Silicon, 10 nuclee, solverul în Docker cu 8 fire), OR-Tools CP-SAT 9.15.6755, `npm run semester:plan -- --seed <n>` (60 de secunde), pe facultatea fictivă (D58): 187 de activități, 261 de serii, 2797 de perechi. Ramura `etapa/3-planificatorul`. **Preliminar:** o singură facultate, cu date inventate. Rezultatul depinde de calculator, din cauza limitei de timp.
+
+| Criteriul (în ordinea importanței) | Seed 1 | Seed 2 | Seed 3 |
+|---|---:|---:|---:|
+| Perechi de recuperat, pe semestru | 7 | 7 | 7 |
+| Ferestrele studenților ¹ | 0 | 0 | 0 |
+| Zile cu o singură pereche ¹ | 0 | 0 | 0 |
+| Ferestrele profesorilor ¹ | 4 | 22 | 15 |
+| Perechi târzii ale studenților, 6 și 7 ¹ | 102 | 134 | 92 |
+| *Ferestrele studenților pe tot semestrul* ² | 16 | 8 | 11 |
+
+¹ Adunate pe o săptămână impară și una pară. ² Pe date concrete: cele rămase apar în zilele libere și după ce unele serii se termină.
+
+- Primul orar corect apare după 2,2 secunde; verificatorul nu a găsit nicio problemă în niciun orar.
+- Ferestrele de 0 și zilele de 0 nu se pot îmbunătăți. Pentru cele 7 recuperări, optimul nu este dovedit.
+- Pe trei fluxuri de anul I (`infa-1`, `cie-1`, `ti-1`; 66 de serii): 4 recuperări și 0 la toate celelalte criterii, **optim dovedit** în 8,6 secunde.
+
+**Corectitudinea optimului (verificat):** `npm run test:planner` compară planificatorul cu o căutare exhaustivă scrisă separat, pe 8 cazuri foarte mici (toate cele cinci criterii) și pe facultatea mică (primele două). În plus, o probă unică pe 81 de cazuri aleatoare: 74 cu exact aceleași valori la toate criteriile, 7 fără soluție după ambele, nicio diferență.

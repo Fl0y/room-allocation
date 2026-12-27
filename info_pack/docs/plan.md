@@ -9,7 +9,7 @@ Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor
 
 **Obiectiv general (D54):** generarea orarului pentru întregul semestru din datele facultății și adaptarea lui online, cu cât mai puține modificări (recuperări, evenimente, săli închise), evaluate reproductibil, cu un sistem minim care le face vizibile (dashboard, panou). Prioritatea este valoarea științifică (D14), căutată în primul rând în adaptare.
 
-**Stadiul față de obiectiv:** adaptarea online este implementată în V0 și V1; generarea orarului semestrial nu este începută, iar orarul folosit acum vine din setul de date.
+**Stadiul față de obiectiv:** adaptarea online este implementată în V0 și V1; orarul semestrului se generează din datele facultății fictive (etapele 1–3), dar nu este încă legat de baza de date și de aplicație.
 
 **Strategia (D23):** întâi **V0**, o versiune simplă cu algoritmul funcțional, pe care se văd decizia, explicația și comparația strategiilor; apoi **V1**, versiunea matură (bază de date, concurență, interfețe, extensii).
 
@@ -96,7 +96,7 @@ Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor
 
 - [x] **Etapa 1 — de la Excel la datele semestrului** (D59; `info_pack/specs/01-date-semestru.md`): citirea, verificările, calendarul, formatul semestrului, raportul *(verificată pe Mac, 27.12.2026)*
 - [x] **Etapa 2 — semestrul cu săptămâni pare și impare** (D60; `info_pack/specs/02-saptamani-pare-impare.md`): seriile, datele concrete, formatul orarului și verificatorul lui *(verificată pe Mac, 27.12.2026)*
-- [ ] **Etapa 3** — planificatorul: primul orar, întâi pe 2–3 fluxuri *(specificație propusă: `info_pack/specs/03-planificatorul.md`)*
+- [x] **Etapa 3 — planificatorul** (D61; `info_pack/specs/03-planificatorul.md`): primul orar al semestrului, întâi pe trei fluxuri, apoi pe toată facultatea *(verificată pe Mac, 27.12.2026)*
 - [ ] **Etapa 4** — recuperările și adaptarea online peste orarul generat *(propunere)*
 - [ ] **După etapa 4: discuția despre partea vizuală** cu autorul (D59): un design mai potrivit, comod și simplu; abia apoi specificația interfeței
 

@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-27 — Etapa 3: primul orar al semestrului (D61)
+
+- Context / autorizare: autorul a aprobat specificația etapei 3 și cele patru propuneri din §9.
+- Decizii: D61.
+- Implementat: `planner/` (modelul CP-SAT, în container), `src/semester/plan.ts`, `solver.ts`, `scripts/semester-plan.ts`, `timetable-html.ts`; comenzile `npm run semester:plan` și `npm run test:planner` (și în `verify` și CI). Motorul, baza de date și interfața sunt neschimbate.
+- Verificat (Mac, Claude Code): pe toată facultatea, 7 perechi de recuperat și nicio fereastră a studenților în săptămânile-tip, cu 0 probleme la verificator; optimul coincide cu o căutare exhaustivă pe date mici (`results.md` §10). `npm test` 277, `typecheck` fără erori, `test:planner` 21, `test:db` 49, `test:e2e` 5.
+- Limite: două rulări pot da orare diferite, de calitate apropiată; optimul celor 7 recuperări nu este dovedit; o singură facultate, fictivă; orarul nu este încă legat de baza de date și de aplicație. Într-un grup de săli identice, o combinație rară de perechi legate, una impară și una pară în același loc, este exclusă, ca sala să se poată alege mereu.
+- Commit: pe ramura `etapa/3-planificatorul`.
+- Pasul următor: specificația etapei 4 (recuperările și adaptarea online).
+
+---
+
 ## 2026-12-27 — Specificația etapei 3: planificatorul
 
 - Context / autorizare: autorul a făcut merge etapei 2 și a cerut specificația etapei 3.
