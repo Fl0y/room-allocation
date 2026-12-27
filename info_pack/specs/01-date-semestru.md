@@ -1,7 +1,7 @@
 # Etapa 1 — De la fișierul Excel la datele semestrului
 
-**Statut:** propusă la 27.12.2026, neaprobată. Implementarea începe doar după aprobarea explicită a autorului (D48, D54).
-**Decizii legate:** D54–D58, D21, D28, D33. Contribuie la O24.
+**Statut:** aprobată de autor și implementată la 27.12.2026 (D59).
+**Decizii legate:** D54–D59, D21, D28, D33. Contribuie la O24.
 
 ## 1. Obiectivul
 
@@ -55,9 +55,10 @@ Laboratorul cere câte un calculator pentru fiecare student. Subgrupele unei gru
 - o grupă este împărțită deși încape la laborator, sau nu este împărțită deși nu încape;
 - pentru o activitate nu există nicio sală cu tipul, locurile și calculatoarele cerute;
 - un profesor sau o grupă are mai multe perechi pe săptămână decât permit zilele disponibile și limita pe zi;
-- un număr impar de ore (o pereche are 2 ore).
+- un număr impar de ore (o pereche are 2 ore);
+- *(adăugat la implementare)* sălile unui tip, sau cele peste o anumită capacitate, au mai puține perechi disponibile decât se cer.
 
-**Avertismente** (datele se pot folosi): sală sau tip de sală ocupat peste 85%; profesor cu peste 12 perechi pe săptămână; profesor sau sală nefolosită. Pragurile sunt propuneri.
+**Avertismente** (datele se pot folosi): sală sau tip de sală ocupat peste 85%; profesor cu peste 12 perechi pe săptămână; profesor sau sală nefolosită. Pragurile sunt propuneri. *Adăugate la implementare:* profesor nemarcat pentru grupele în limba străină; sâmbăta aleasă ca zi obișnuită (încă nefolosită).
 
 ## 6. Cum se construiește
 

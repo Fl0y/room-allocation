@@ -16,6 +16,7 @@
     "demo": "node scripts/build-demo.ts",
     "data:synthetic": "node scripts/data-synthetic.ts",
     "data:check": "node scripts/data-check.ts",
+    "semester:import": "node scripts/semester-import.ts",
     "week": "node scripts/week.ts",
     "interval": "node scripts/interval.ts",
     "db:up": "docker compose up -d --wait db",
@@ -36,6 +37,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "esbuild": "0.28.2",
+    "read-excel-file": "9.3.32",
     "typescript": "7.0.2",
     "vitest": "5.1.0"
   },

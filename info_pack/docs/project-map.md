@@ -70,6 +70,20 @@ Actualizat: 10.12.2026.
 | `io.ts` | Folderul datelor din afara repository-ului (`RA_DATA_DIR`, implicit `../room-allocation-data`); citirea și scrierea unui set |
 | `summary.ts` | Rezumatul unui set de date pentru raportul de validare |
 
+### `src/semester/` — de la Excel la datele semestrului (etapa 1, D59)
+
+| Fișier | Rol |
+|---|---|
+| `types.ts` | Tipurile: ce se citește din Excel și formatul semestrului |
+| `parse.ts` | Citirea foilor și a coloanelor, cu problemele raportate pe foaie și rând |
+| `calendar.ts` | Prima zi de studii, săptămânile, paritatea, zilele pierdute |
+| `check.ts` | Verificările dintre foi: planul față de repartizări, subgrupele, sălile, încărcările, formulele nerecalculate |
+| `load.ts` | Perechile pe săptămână ale profesorilor, grupelor și sălilor |
+| `convert.ts` | Conversia în formatul semestrului |
+| `format.ts` | Fișierele formatului `room-allocation/semester` |
+| `import.ts` | Fluxul complet, fără disc: foi → verificare → date |
+| `io.ts` | Citirea fișierului Excel și scrierea rezultatului fără a strica versiunea anterioară |
+
 ### `src/db/` — baza de date și serviciul tranzacțional (Lotul 5)
 
 | Fișier | Rol |
@@ -150,6 +164,9 @@ Actualizat: 10.12.2026.
 | `data/format.test.ts` | Formatul intern pe exemplul mic; fiecare tip de greșeală raportat cu fișierul și linia |
 | `data/io.test.ts` | Calea folderului de date, scrierea și recitirea unui set |
 | `fixtures/mini/dataset.json`, `fixtures/mini/rooms.csv`, `fixtures/mini/units.csv`, `fixtures/mini/teachers.csv`, `fixtures/mini/courses.csv`, `fixtures/mini/assignments.csv`, `fixtures/mini/timetable.csv` | **Exemplul mic fictiv** în formatul intern: datele pe care rulează testele fără folderul extern; servește și ca model al formatului |
+| `semester/calendar.test.ts` | Calendarul toamnei 2026; anii în care 1 septembrie cade în weekend |
+| `semester/import.test.ts` | Etapa 1 pe facultatea mică: conversia, fiecare tip de eroare cu foaia și rândul, scrierea sigură |
+| `fixtures/semester/mini.xlsx` | Facultatea mică inventată (4 grupe), ca fișier Excel, pentru testele etapei 1 |
 | `support/mini.ts` | Citirea exemplului mic pentru teste |
 | `db/support.ts` | Baza de date de test (creată și ștearsă la fiecare test), o lume mică, inserări SQL directe |
 | `db/constraints.dbtest.ts` | Baza de date refuză singură suprapunerile (SQL direct, fără motor) și testele de mutație ale constrângerilor (`npm run test:db`) |
@@ -175,6 +192,7 @@ Actualizat: 10.12.2026.
 | `build-demo.ts` | `npm run demo` | `out/demo.html`: demo-ul într-o singură pagină |
 | `data-synthetic.ts` | `npm run data:synthetic` | Setul sintetic în `room-allocation-data/synthetic/canonical/` (în afara repository-ului) |
 | `data-check.ts` | `npm run data:check -- synthetic` (sau `real`) | Raportul de validare în `room-allocation-data/<secțiune>/reports/` |
+| `semester-import.ts` | `npm run semester:import` (sau `-- <cale.xlsx>`) | Excelul facultății → `room-allocation-data/synthetic/semester/` și raportul `reports/semester.html` |
 | `week.ts` | `npm run week -- synthetic` (sau `real`) | Măsurătorile de bază și comparația strategiilor, în `room-allocation-data/<secțiune>/reports/` |
 | `interval.ts` | `npm run interval -- synthetic` (sau `real`) | Lotul 4c: ora fixă vs. interval fără / cu criteriul ferestrelor, în `room-allocation-data/<secțiune>/reports/` |
 | `db-migrate.ts` | `npm run db:migrate` | Aplică migrațiile pe baza de date |

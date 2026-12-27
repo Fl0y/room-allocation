@@ -23,6 +23,19 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-27 — Etapa 1: de la Excel la datele semestrului (D59)
+
+- Context / autorizare: autorul a aprobat specificația etapei 1, formatul separat și biblioteca; a cerut o discuție despre partea vizuală după etapa 4.
+- Decizii: D59.
+- Implementat: `src/semester/` (citirea, calendarul, verificările, conversia, scrierea), `scripts/semester-import.ts` (`npm run semester:import`), testele și facultatea mică `tests/fixtures/semester/mini.xlsx`; dependența de dezvoltare `read-excel-file` 9.3.32. Motorul, baza de date și interfața sunt neschimbate.
+- Verificat (Mac, Claude Code): pe facultatea fictivă, 0 erori și exact cifrele din criteriile de acceptare; cele 224 de combinații grupă–disciplină–activitate, recalculate separat din fișierele scrise, coincid cu planurile; două rulări dau fișiere identice; un Excel greșit lasă neschimbat rezultatul anterior. `npm test` 225 (51 noi), `typecheck` fără erori, `test:db` 49, `test:e2e` 5.
+- Limite: doar toamna; sâmbăta ca zi obișnuită nu este folosită; Excelul trebuie salvat dintr-un program care calculează formulele. Datele semestrului nu sunt încă citite de nimic: planificatorul nu există.
+- Probleme din afara sarcinii: #18 (`vite`).
+- Commit: pe ramura `etapa/1-date-semestru`.
+- Pasul următor: specificația etapei 2.
+
+---
+
 ## 2026-12-27 — Valorile facultății confirmate (D58) și specificația etapei 1
 
 - Context / autorizare: autorul a confirmat valorile propuse, a exclus disciplinele pentru alolingvi și a cerut specificația primei etape.
