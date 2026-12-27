@@ -30,6 +30,7 @@ Pentru agenții AI și pentru autor: în ce ordine se citesc documentele ca să 
 | Pornești o sesiune tematică | `topic-discussions.md` |
 | Rulezi comenzi sau cauți în cod | `README.md` (rădăcină): comenzile; `project-map.md`: rolul fiecărui fișier și ordinea de citire a codului |
 | Întâlnești un termen neclar sau introduci unul nou | `glossary.md` |
+| Lucrezi la o etapă spre orarul semestrului | specificația ei din `info_pack/specs/` (statutul e în antet: propusă sau aprobată) |
 | Lucrezi cu datele (formatul intern, setul sintetic, importul datelor reale) | `data-format.md` |
 
 ### Cum se citește

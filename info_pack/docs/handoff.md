@@ -14,9 +14,9 @@ Generarea orarului pentru întregul semestru din datele facultății, apoi adapt
 
 ## Pasul următor
 
-1. Autorul face merge PR-ului `docs/facultate-sali-profesori` (D57) și discută noul obiectiv (D54) cu coordonatorul.
-2. Facultatea fictivă (O23): toate foile din `room-allocation-data/synthetic/input/facultate-fictiva.xlsx` sunt completate pentru **toamna 2026**; autorul confirmă valorile propuse (galben). Repartizările de primăvară, după ce primul orar funcționează.
-3. Etapele spre orarul semestrului (O24), cu cursurile comune (P18) și recuperările (P19), și specificația primei etape, pentru aprobare. Implementarea nu este autorizată.
+1. Autorul face merge PR-ului `docs/specificatie-etapa-1` (D58, specificația etapei 1) și discută noul obiectiv (D54) cu coordonatorul.
+2. Facultatea fictivă (O23): toate foile din `room-allocation-data/synthetic/input/facultate-fictiva.xlsx` sunt completate și confirmate pentru **toamna 2026** (D58). Repartizările de primăvară, după ce primul orar funcționează.
+3. **Autorul aprobă sau corectează specificația etapei 1**, `info_pack/specs/01-date-semestru.md` (de la Excel la datele semestrului). Până atunci implementarea nu este autorizată. Etapele următoare: O24, P18, P19.
 4. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
 
 ## De știut înainte de lucru

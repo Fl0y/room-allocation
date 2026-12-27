@@ -1,6 +1,6 @@
 # Planul proiectului — RoomAllocation
 
-**Versiune:** 2.2 (26.12.2026; obiectivul principal schimbat prin D54). **Statut:** V0 încheiat; V1 cu ordinea aprobată; partea 3A și Lotul 4 încheiate (18.11.2026); Loturile 5 și 6 (6a–6c) încheiate (21.11.2026): V1 încheiat, cu excepția părții 3B (datele reale). Bazat pe deciziile D01–D57 și P01–P19 din `decisions.md`. Singura copie activă a planului.
+**Versiune:** 2.2 (26.12.2026; obiectivul principal schimbat prin D54). **Statut:** V0 încheiat; V1 cu ordinea aprobată; partea 3A și Lotul 4 încheiate (18.11.2026); Loturile 5 și 6 (6a–6c) încheiate (21.11.2026): V1 încheiat, cu excepția părții 3B (datele reale). Bazat pe deciziile D01–D58 și P01–P19 din `decisions.md`. Singura copie activă a planului.
 Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor se poate ajusta pe parcurs (P10).
 
 ---
@@ -92,7 +92,7 @@ Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor
 - [x] 6b. *(verificată în mediul lui Claude și pe Mac de autor, 21.11.2026)* Dashboard-ul profesorului, panoul studenților (orar pe flux/grupă/subgrupă), pagina de administrare (grila săli × perechi, închideri); roluri fără autentificare, fără aprobare (D37); detaliile în D42; teste Playwright (D40; inițial doar în mediul lui Claude, D43; acum și pe Mac, D45)
 - [x] 6c. *(verificată în mediul lui Claude, pe Mac și prin importul în Google Calendar de autor, 21.11.2026)* Export .ics pe grupă / subgrupă / profesor (D39); importul rămâne `npm run db:load`
 
-**După V1 — spre obiectivul principal (D54):** facultatea fictivă și fișierul ei de intrare în Excel (D55–D57; restul conținutului: O23); cursurile comune (P18) și recuperarea perechilor pierdute (P19); recurența și calendarul semestrului (D16); planificarea semestrului — varianta (b) din D29 — cu un solver existent (CP-SAT; tehnologia de integrare se alege atunci), comparată cu varianta online (Î3). Împărțirea în etape și criteriile de acceptare sunt deschise (O24); fiecare etapă se autorizează separat.
+**După V1 — spre obiectivul principal (D54):** facultatea fictivă și fișierul ei de intrare în Excel (D55–D58; specificația etapei 1, propusă: `info_pack/specs/01-date-semestru.md`); cursurile comune (P18) și recuperarea perechilor pierdute (P19); recurența și calendarul semestrului (D16); planificarea semestrului — varianta (b) din D29 — cu un solver existent (CP-SAT; tehnologia de integrare se alege atunci), comparată cu varianta online (Î3). Împărțirea în etape și criteriile de acceptare sunt deschise (O24); fiecare etapă se autorizează separat.
 
 **Tot după V1:** reoptimizarea periodică vs. mutările la fiecare cerere; validarea pe ITC 2019 (D24); experimentele finale (seed-uri separate pentru calibrare, intervale de încredere); aprofundarea literaturii (`literature.md` §9).
 

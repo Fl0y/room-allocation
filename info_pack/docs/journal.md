@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-27 — Valorile facultății confirmate (D58) și specificația etapei 1
+
+- Context / autorizare: autorul a confirmat valorile propuse, a exclus disciplinele pentru alolingvi și a cerut specificația primei etape.
+- Decizii: D58; O23 restrâns la primăvară; O24 are o propunere pentru etapa 1.
+- Implementat (doar documentație): `info_pack/specs/01-date-semestru.md`; `decisions.md`, `plan.md`, `docs-guide.md`, `handoff.md`; în Excel, valorile propuse sunt marcate drept confirmate.
+- Verificat: cifrele din criteriile de acceptare sunt calculate din fișierul Excel și din planuri. Proiectul (Mac, Claude Code): `npm test` 174, `typecheck` fără erori, `test:db` 49, `test:e2e` 5.
+- Limite: specificația nu este aprobată; biblioteca de citire a Excelului n-a fost încă încercată pe fișier.
+- Commit: pe ramura `docs/specificatie-etapa-1`.
+- Pasul următor: aprobarea specificației.
+
+---
+
 ## 2026-12-27 — Facultatea fictivă: sălile, profesorii și repartizarea de toamnă (D57)
 
 - Context / autorizare: răspunsurile autorului la runda 3 de întrebări.
