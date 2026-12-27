@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-27 — Specificația etapei 3: planificatorul
+
+- Context / autorizare: autorul a făcut merge etapei 2 și a cerut specificația etapei 3.
+- Decizii: niciuna nouă; patru întrebări pentru autor în §9 al specificației.
+- Implementat (doar documentație): `info_pack/specs/03-planificatorul.md`; `decisions.md` (O24), `plan.md`, `handoff.md`.
+- Verificat: cifrele din §3 provin din rulări ale unui prototip temporar, din afara proiectului; orarele lui pe toată facultatea au trecut `npm run semester:check`. Nu sunt rezultate ale proiectului și nu intră în `results.md`. Proiectul (Mac, Claude Code): `npm test` 277, `typecheck` fără erori, `test:db` 49, `test:e2e` 5.
+- Limite: specificația nu este aprobată; prototipul nu a folosit perechi consecutive ale aceleiași activități, permise de D60.
+- Commit: pe ramura `docs/specificatie-etapa-3`.
+- Pasul următor: aprobarea specificației.
+
+---
+
 ## 2026-12-27 — Etapa 2: seriile și verificatorul orarului (D60)
 
 - Context / autorizare: autorul a aprobat specificația etapei 2 și cele trei propuneri din §9.
