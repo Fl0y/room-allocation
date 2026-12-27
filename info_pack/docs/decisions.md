@@ -114,7 +114,7 @@ Analiza: `coordinator-feedback.md` §4 și `literature.md` §6, §8. Precizăril
 | ID | Întrebare |
 |---|---|
 | O23 | **Facultatea fictivă** (D55–D58). Rămân, pentru primăvară: repartizările și numerotarea săptămânilor peste vacanțe. Setul sintetic actual se păstrează (propunere) |
-| O24 | *(etapa 1: aprobată prin D59)* **Etapele spre orarul semestrului** (propunere: datele → semestrul cu săptămâni pare/impare → planificatorul, întâi pe 2–3 fluxuri), criteriile de calitate ale orarului și integrarea solverului |
+| O24 | *(etapa 1: aprobată prin D59; etapa 2: specificație propusă, `info_pack/specs/02-saptamani-pare-impare.md`)* **Etapele spre orarul semestrului** (propunere: datele → semestrul cu săptămâni pare/impare → planificatorul, întâi pe 2–3 fluxuri), criteriile de calitate ale orarului și integrarea solverului |
 
 ## Istoric
 

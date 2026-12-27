@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-27 — Specificația etapei 2: săptămânile pare și impare
+
+- Context / autorizare: autorul a făcut merge etapei 1 și a cerut specificația etapei 2.
+- Decizii: niciuna nouă; trei întrebări pentru autor în §9 al specificației.
+- Implementat (doar documentație): `info_pack/specs/02-saptamani-pare-impare.md`; `decisions.md` (O24), `plan.md`, `handoff.md`.
+- Verificat: cifrele din specificație sunt calculate din datele semestrului produse de etapa 1. Proiectul (Mac, Claude Code): `npm test` 225, `typecheck` fără erori, `test:db` 49, `test:e2e` 5.
+- Limite: specificația nu este aprobată.
+- Commit: pe ramura `docs/specificatie-etapa-2`.
+- Pasul următor: aprobarea specificației.
+
+---
+
 ## 2026-12-27 — Etapa 1: de la Excel la datele semestrului (D59)
 
 - Context / autorizare: autorul a aprobat specificația etapei 1, formatul separat și biblioteca; a cerut o discuție despre partea vizuală după etapa 4.

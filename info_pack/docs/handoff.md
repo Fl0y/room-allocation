@@ -15,8 +15,8 @@ Generarea orarului pentru întregul semestru din datele facultății, apoi adapt
 
 ## Pasul următor
 
-1. Autorul face merge PR-urilor și discută noul obiectiv (D54) cu coordonatorul.
-2. **Specificația etapei 2** (semestrul cu săptămâni pare și impare: cum se împart perechile pe săptămâni), pentru aprobare. Până atunci implementarea ei nu este autorizată. Apoi etapele 3–4 (O24, P18, P19).
+1. Autorul discută noul obiectiv (D54) cu coordonatorul.
+2. **Autorul aprobă sau corectează specificația etapei 2**, `info_pack/specs/02-saptamani-pare-impare.md` (seriile, datele concrete, verificatorul orarului), cu cele trei întrebări din §9. Până atunci implementarea ei nu este autorizată. Apoi etapele 3–4 (O24, P18, P19).
 3. După etapa 4: discuția cu autorul despre partea vizuală (D59).
 4. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
 
