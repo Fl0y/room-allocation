@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run typecheck
+      - run: npm run test:planner
 
   bd-interfata:
     name: bd-interfata

@@ -1,7 +1,7 @@
 # Etapa 3 — Planificatorul: primul orar al semestrului
 
-**Statut:** propusă la 27.12.2026, neaprobată. Implementarea începe doar după aprobarea explicită a autorului (D48, D54).
-**Decizii legate:** D06, D21, D29, D54, D59, D60, P08, P18. Contribuie la O24.
+**Statut:** aprobată de autor și implementată la 27.12.2026 (D61). Cifrele obținute: `results.md` §10.
+**Decizii legate:** D06, D21, D29, D54, D59–D61, P08, P18. Contribuie la O24.
 
 ## 1. Obiectivul
 
@@ -74,6 +74,7 @@ Planificatorul **nu folosește cod comun cu verificatorul**; calculează separat
 
 - Se caută întâi un orar corect, apoi se îmbunătățește criteriu cu criteriu, pornind mereu de la cel mai bun găsit.
 - Sălile cu exact aceleași posibilități se tratează ca un grup, iar sala concretă se alege la final. În probe, asta a făcut diferența dintre un rezultat slab și unul aproape optim.
+- Se pornește de la un model mai strict și mai rapid, cu perechile aceleiași activități numai în zile diferite; modelul complet, care permite și perechile consecutive (D60), continuă de la soluția lui.
 - Timpul implicit este de aproximativ un minut și se poate schimba.
 - **Dacă nu există orar**, comanda spune asta. Dacă doar nu l-a găsit la timp, spune și asta, separat.
 
@@ -96,9 +97,9 @@ Planificatorul **nu folosește cod comun cu verificatorul**; calculează separat
 7. Raportul arată orarul fiecărei grupe, al fiecărui profesor și al fiecărei săli, cu paritatea vizibilă.
 8. Testele planificatorului rulează în `npm run verify` și în CI. Verificările existente trec neschimbate.
 
-## 9. De confirmat de autor
+## 9. Confirmat de autor (D61)
 
-| # | Întrebarea | Propunerea |
+| # | Întrebarea | Răspunsul |
 |---|---|---|
 | 1 | Este bună ordinea criteriilor din §3? | Da: recuperări, ferestrele studenților, zile cu o singură pereche, ferestrele profesorilor, perechi târzii |
 | 2 | Contează ferestrele profesorilor? D29 le ignoră | Da, dar numai la generarea orarului și numai după criteriile studenților; adaptarea online rămâne ca în D29 |

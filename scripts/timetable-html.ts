@@ -10,7 +10,7 @@ const STYLE = `<style>
 .tt{table-layout:fixed}.tt th:first-child,.tt td:first-child{width:2.2rem}.tt td{border:1px solid var(--line);height:2.4rem}
 .tt .cell+.cell{border-top:1px dashed var(--line);margin-top:.3rem;padding-top:.3rem}.tt small{color:var(--muted);display:block}
 .odd,.even{font-size:.75rem;font-weight:600;border-radius:3px;padding:0 .3rem;color:var(--bg)}.odd{background:var(--accent)}.even{background:var(--warn)}
-nav a{margin-right:.5rem;white-space:nowrap}
+nav a{color:var(--accent);margin-right:.5rem;white-space:nowrap}
 </style>`;
 
 export function timetableHtml(d: SemesterData, placements: readonly Placement[]): string {

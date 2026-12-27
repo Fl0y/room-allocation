@@ -1,5 +1,5 @@
-// Verificarea completă (D48, skill-ul `/verifica`): rulează pe rând testele, tipurile, testele pe baza de date
-// și testele de interfață, apoi afișează un tabel compact. Pornește baza de date dacă nu rulează și o oprește
+// Verificarea completă (D48, skill-ul `/verifica`): rulează pe rând testele, tipurile, testele planificatorului,
+// testele pe baza de date și testele de interfață, apoi afișează un tabel compact. Pornește baza de date dacă nu rulează și o oprește
 // la final doar dacă a pornit-o el. La un eșec, afișează finalul ieșirii comenzii respective.
 // Rulare: npm run verify   [-- --no-db] [-- --no-e2e]
 // Codul de ieșire: 0 dacă tot ce s-a rulat a trecut, 1 altfel.
@@ -56,11 +56,15 @@ const skip = (name: string, why: string) => steps.push({ name, status: 'nerulat'
 step('npm test', 'npm', ['test'], summarize);
 step('npm run typecheck', 'npm', ['run', 'typecheck']);
 
+const docker = run('docker', ['info', '--format', '{{.ServerVersion}}']).ok;
+if (docker) step('npm run test:planner', 'npm', ['run', 'test:planner'], summarize);
+else skip('npm run test:planner', 'Docker nu rulează (pornește Docker Desktop)');
+
 let started = false;
 if (!withDb) {
   skip('npm run test:db', '--no-db');
   skip('npm run test:e2e', '--no-db');
-} else if (!run('docker', ['info', '--format', '{{.ServerVersion}}']).ok) {
+} else if (!docker) {
   skip('npm run test:db', 'Docker nu rulează (pornește Docker Desktop)');
   skip('npm run test:e2e', 'Docker nu rulează');
 } else {

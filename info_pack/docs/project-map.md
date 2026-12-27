@@ -24,6 +24,7 @@ Actualizat: 10.12.2026.
 | `package.json`, `package-lock.json` | Dependențele (versiuni fixate) și comenzile `npm` |
 | `tsconfig.json` | Configurația TypeScript (verificarea tipurilor) |
 | `vitest.config.ts` | Configurația testelor (`npm test`, fără bază de date) |
+| `vitest.planner.config.ts` | Configurația testelor planificatorului (`npm run test:planner`, D61) |
 | `vitest.db.config.ts` | Configurația testelor pe baza de date (`npm run test:db`, Lotul 5) |
 | `docker-compose.yml` | Sistemul local (D35): baza de date PostgreSQL 18.7 (127.0.0.1:54320) și aplicația web (127.0.0.1:3000) |
 | `Dockerfile`, `.dockerignore` | Imaginea aplicației web (Node 24.22.1, Next.js); migrațiile se aplică la pornire |
@@ -70,7 +71,14 @@ Actualizat: 10.12.2026.
 | `io.ts` | Folderul datelor din afara repository-ului (`RA_DATA_DIR`, implicit `../room-allocation-data`); citirea și scrierea unui set |
 | `summary.ts` | Rezumatul unui set de date pentru raportul de validare |
 
-### `src/semester/` — datele semestrului și verificarea orarului (etapele 1–2, D59, D60)
+### `planner/` — solverul planificatorului (etapa 3, D61)
+
+| Fișier | Rol |
+|---|---|
+| `planner.py` | **Modelul** OR-Tools CP-SAT: regulile, criteriile pe rând, alegerea sălii concrete; JSON la intrare și la ieșire |
+| `Dockerfile`, `requirements.txt` | Imaginea solverului, cu versiunea fixată |
+
+### `src/semester/` — datele semestrului, planificarea și verificarea orarului (etapele 1–3, D59–D61)
 
 | Fișier | Rol |
 |---|---|
@@ -83,6 +91,8 @@ Actualizat: 10.12.2026.
 | `series.ts` | **Seriile**: împărțirea perechilor pe săptămâni și datele concrete ale unei serii |
 | `format.ts` | Scrierea formatului `room-allocation/semester` și a orarului |
 | `read.ts` | Citirea lor înapoi, cu verificarea trimiterilor și a sumelor |
+| `plan.ts` | Planificatorul, partea fără Docker: fluxurile alese, măsurarea criteriilor, acceptarea rezultatului doar după verificare |
+| `solver.ts` | Construirea imaginii și pornirea solverului din `planner/`, fără rețea |
 | `verify.ts` | **Verificatorul orarului semestrial**, pe date concrete; independent de planificator |
 | `import.ts` | Fluxul complet, fără disc: foi → verificare → date |
 | `io.ts` | Citirea fișierului Excel, citirea semestrului și scrierea lui fără a strica versiunea anterioară |
@@ -168,6 +178,8 @@ Actualizat: 10.12.2026.
 | `data/io.test.ts` | Calea folderului de date, scrierea și recitirea unui set |
 | `fixtures/mini/dataset.json`, `fixtures/mini/rooms.csv`, `fixtures/mini/units.csv`, `fixtures/mini/teachers.csv`, `fixtures/mini/courses.csv`, `fixtures/mini/assignments.csv`, `fixtures/mini/timetable.csv` | **Exemplul mic fictiv** în formatul intern: datele pe care rulează testele fără folderul extern; servește și ca model al formatului |
 | `semester/calendar.test.ts` | Calendarul toamnei 2026; anii în care 1 septembrie cade în weekend |
+| `planner/planner.plantest.ts` | Etapa 3, cu solverul real (`npm run test:planner`): fiecare criteriu, optimul, datele fără soluție, comanda |
+| `planner/exhaustive.ts` | Căutarea exhaustivă a optimului pe date foarte mici, referință independentă |
 | `semester/series.test.ts` | Etapa 2: împărțirea în serii și datele concrete din toamna 2026 |
 | `semester/verify.test.ts` | Etapa 2: citirea formatului și fiecare regulă a verificatorului |
 | `semester/import.test.ts` | Etapa 1 pe facultatea mică: conversia, fiecare tip de eroare cu foaia și rândul, scrierea sigură |
@@ -199,6 +211,8 @@ Actualizat: 10.12.2026.
 | `data-synthetic.ts` | `npm run data:synthetic` | Setul sintetic în `room-allocation-data/synthetic/canonical/` (în afara repository-ului) |
 | `data-check.ts` | `npm run data:check -- synthetic` (sau `real`) | Raportul de validare în `room-allocation-data/<secțiune>/reports/` |
 | `semester-import.ts` | `npm run semester:import` (sau `-- <cale.xlsx>`) | Excelul facultății → `room-allocation-data/synthetic/semester/` și raportul `reports/semester.html` |
+| `semester-plan.ts` | `npm run semester:plan` (sau `-- --fluxes infa-1,cie-1`, `--seconds`, `--seed`) | Orarul semestrului: `timetable.csv`, `timetable.json` și raportul `reports/plan.html` |
+| `timetable-html.ts` | (folosit de `semester-plan.ts`) | Tabelele orarului pe grupe, profesori și săli |
 | `semester-check.ts` | `npm run semester:check` (sau `-- <cale.csv>`) | `timetable.csv` → conflictele, recuperările și ocuparea; raportul `reports/timetable.html` |
 | `week.ts` | `npm run week -- synthetic` (sau `real`) | Măsurătorile de bază și comparația strategiilor, în `room-allocation-data/<secțiune>/reports/` |
 | `interval.ts` | `npm run interval -- synthetic` (sau `real`) | Lotul 4c: ora fixă vs. interval fără / cu criteriul ferestrelor, în `room-allocation-data/<secțiune>/reports/` |
