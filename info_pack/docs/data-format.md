@@ -139,20 +139,22 @@ Lotul 4 (`npm run interval -- <secțiune>`): aceleași cereri, dar fiecare accep
 
 ## 6. Fișierul de intrare al facultății (D55) — neimplementat
 
-Un fișier Excel, `room-allocation-data/synthetic/input/facultate-fictiva.xlsx`, completat treptat (D56), din care un convertor (încă nescris) va produce formatul intern. Foile și regulile calendarului sunt confirmate (D55); **coloanele sunt o propunere**, care se definitivează odată cu datele facultății fictive (O23). Formatul intern de la §2 rămâne cel citit de cod; ce trebuie adăugat în el pentru semestru se stabilește în specificația etapei (O24).
+Un fișier Excel, `room-allocation-data/synthetic/input/facultate-fictiva.xlsx`, completat treptat (D56, D57), din care un convertor (încă nescris) va produce formatul intern. Foile și regulile calendarului sunt confirmate (D55); **coloanele sunt o propunere**, care se definitivează odată cu datele facultății fictive (O23). Formatul intern de la §2 rămâne cel citit de cod; ce trebuie adăugat în el pentru semestru se stabilește în specificația etapei (O24).
 
 | Foaia | Coloanele propuse |
 |---|---|
-| Săli | denumire, tip, locuri, calculatoare, proiector, tablă |
+| Săli | denumire, tip (amfiteatru, seminar, laborator, sală de sport), locuri, calculatoare, proiector, tablă |
 | Specialități | abreviere, denumire, durata, grupe pe an |
 | Grupe | grupa, specialitate, an, anul de început, limba, număr de studenți, subgrupe |
-| Profesori | cod fictiv, catedră, normă, eventual zile indisponibile (indisponibilitate, nu preferință: D12) |
+| Profesori | cod fictiv, catedră, zile indisponibile (indisponibilitate, nu preferință: D12), dacă predă la grupele în limba străină; încărcarea pe săptămână se calculează |
 | Plan de învățământ | specialitate, an, semestru, disciplină, tip, grup opțional, aleasă, ore de curs, de seminar, de laborator și de practică pe semestru, evaluare |
-| Repartizare | disciplină, tipul activității, profesor, grupele |
+| Repartizare | disciplină, tipul activității, profesor, al doilea profesor (doar la educația fizică), grupele, tipul de sală acceptat, orele pe semestru, numărul de săptămâni |
 | Calendar | anul de învățământ, sărbătorile și zilele libere; pe specialitate, an și semestru: numărul de săptămâni de studii, sesiunea, practica, vacanțele. Sărbătorile au foaia lor |
 | Opțiuni | data de început, semestrul, sâmbăta, prima și ultima pereche, limita pe zi, ferestrele, recuperările, cursurile comune |
 
-Foile „Încărcare” și „Cursuri comune” sunt calcule de control, nu date de intrare.
+Foile „Încărcare”, „Cursuri comune” și „Încărcare săli” sunt calcule de control, nu date de intrare.
+
+Ce nu încape încă în formatul intern de la §2 și se stabilește în specificația etapei (O24): al doilea profesor al unei activități, tipul „sală de sport”, zilele indisponibile ale profesorului, numărul de ore pe semestru în locul ședințelor pe săptămână.
 
 Regulile calendarului:
 

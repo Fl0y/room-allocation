@@ -9,13 +9,13 @@ Generarea orarului pentru întregul semestru din datele facultății, apoi adapt
 ## Ce există și ce e verificat
 
 - **V0 și V1 încheiate**, cu excepția părții 3B (datele reale), care așteaptă datele de la decanat (#7). Componentele: motorul (`src/engine/`), formatul intern și setul sintetic, cererea cu interval, PostgreSQL 18.7 în Docker cu serviciul tranzacțional, aplicația Next.js (paginile profesorului, studenților, administratorului), exportul .ics. Detaliile: `README.md`, `project-map.md`; rezultatele: `results.md`.
-- **Verificat pe Mac (26.12.2026, `npm run verify`):** `npm test` 174, `typecheck` fără erori, `test:db` 49, `test:e2e` 5; rulate și de CI pe fiecare PR.
+- **Verificat pe Mac (27.12.2026, aceleași verificări ca `npm run verify`):** `npm test` 174, `typecheck` fără erori, `test:db` 49, `test:e2e` 5; rulate și de CI pe fiecare PR.
 - **Mediul de lucru cu AI, pașii 1–2 (D47–D53):** `AGENTS.md` (regulile comune) + `CLAUDE.md` (doar Claude Code); fluxul Git cu PR-uri, `main` protejat pe GitHub (doar „Rebase and merge”, CI obligatoriu, ramurile șterse automat); hook-urile `guard.ts` (garanții) și `session-context.ts` (starea la pornire); skill-urile `/incepe`, `/issue`, `/verifica`, `/inchide-etapa`, `/sesiune-tematica`, `/rezultate`; issues cu etichete în engleză și două milestone-uri. Regulile pe subfoldere (#2): `AGENTS.md` + `CLAUDE.md` în `src/engine/`, `src/db/`, `app/`.
 
 ## Pasul următor
 
-1. Autorul face merge PR-ului `docs/facultate-fictiva-date` (D56) și discută noul obiectiv (D54) cu coordonatorul.
-2. Facultatea fictivă, runda 3 (O23): sălile, profesorii, repartizările. Completate în `room-allocation-data/synthetic/input/facultate-fictiva.xlsx`: specialitățile, grupele, calendarul, planurile de învățământ.
+1. Autorul face merge PR-ului `docs/facultate-sali-profesori` (D57) și discută noul obiectiv (D54) cu coordonatorul.
+2. Facultatea fictivă (O23): toate foile din `room-allocation-data/synthetic/input/facultate-fictiva.xlsx` sunt completate pentru **toamna 2026**; autorul confirmă valorile propuse (galben). Repartizările de primăvară, după ce primul orar funcționează.
 3. Etapele spre orarul semestrului (O24), cu cursurile comune (P18) și recuperările (P19), și specificația primei etape, pentru aprobare. Implementarea nu este autorizată.
 4. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
 
