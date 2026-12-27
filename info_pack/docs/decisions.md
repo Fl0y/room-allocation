@@ -1,6 +1,6 @@
 # Registrul deciziilor — RoomAllocation
 
-Actualizat: 26 decembrie 2026. Registrul arată statutul afirmațiilor; nu conține rezultate de implementare (vezi `results.md`) și nici istoric (vezi `journal.md`).
+Actualizat: 27 decembrie 2026. Registrul arată statutul afirmațiilor; nu conține rezultate de implementare (vezi `results.md`) și nici istoric (vezi `journal.md`).
 
 ## Confirmate de autor
 
@@ -61,6 +61,7 @@ Actualizat: 26 decembrie 2026. Registrul arată statutul afirmațiilor; nu conț
 | D53 | **Documentele personale (`Claude outputs/personal/`):** Claude le poate citi și poate crea fișiere acolo, doar la cererea autorului (interdicția de citire din `.claude/settings.json` a fost scoasă de autor); folderul rămâne în afara Git, iar conținutul lui nu ajunge în issues, PR-uri, commit-uri sau documentele din Git | 10.12.2026 |
 | D54 | **Obiectivul principal: orarul semestrului și adaptarea lui online.** Sistemul generează orarul pentru întregul semestru din datele facultății (săli, grupe, profesori, plan de învățământ, repartizări), apoi îl adaptează pe parcurs, cu cât mai puține modificări: recuperări, evenimente, săli închise. (1) Orarul complet construit automat **intră în scop** (până acum exclus prin P01), iar planificarea semestrului, varianta (b) din D29, trece din extensie ulterioară în obiectivul principal; (2) motorul online, repararea și regulile lor (D18–D20, D31) **rămân neschimbate** și formează partea de adaptare: ora unei rezervări existente nu se schimbă automat; (3) contribuția științifică (D14) se caută în primul rând în adaptare; pentru generare ajunge un planificator corect și rezonabil, realizat cu un solver existent (P08), fără pretenția unui algoritm nou de orar; (4) recurența (D16) devine necesară. Decizia fixează direcția și **nu autorizează implementarea**; etapele se aprobă separat | 26.12.2026; precizează P01, D16, D29. Alternative analizate: doar rezervări online; doar generarea orarului. Detaliile rămase: O23, O24 |
 | D55 | **Facultatea fictivă și fișierul ei de intrare:** până la datele reale, proiectul folosește o facultate fictivă, descrisă într-un **fișier Excel** cu câte o foaie pentru săli, grupe, profesori, planul de învățământ, repartizări și calendar; proiectul îl convertește în formatul intern. Regulile calendarului: (1) anul de învățământ începe la **1 septembrie**; prima zi de studii se determină din calendarul anului respectiv, sărind peste weekend și sărbători, iar activitățile nu se pun în zile nelucrătoare; (2) fiecare specialitate are un **calendar academic** propriu: câte săptămâni are semestrul, ce discipline se studiază și câte ore primește fiecare activitate; (3) prima săptămână de studii este săptămâna 1, deci **impară**. Conținutul se construiește treptat, din răspunsurile autorului | 26.12.2026; precizează D54, D28, D33 și închide parțial O23. Foile și coloanele: `data-format.md` §6. Nu autorizează implementarea |
+| D56 | **Conținutul facultății fictive (rundele 1–2):** patru specialități — `ade`, `infa`, `cie` (3 ani) și `ti` (4 ani); câte o grupă pe an, iar la `infa` două, a doua în limbă străină: 16 grupe, 9–22 de studenți. Numele grupei: abrevierea + anul începerii studiilor + 1 (română) sau 2 (limbă străină), de exemplu `infa242`. Primul orar: toamna 2026–2027. Regulile: (1) grupa se împarte în subgrupe **doar la laborator** și doar dacă nu încape în sală; (2) săptămâna 1 rămâne săptămâna 1 și când e incompletă; (3) orele pierdute (sărbători, zilele lipsă din săptămâna 1) **se recuperează**; (4) zile libere: sărbătorile legale și 14 octombrie; (5) sâmbăta este o **opțiune** de configurare; (6) la disciplinele opționale se alege **una** din fiecare grup de alternative, cu aceleași ore; (7) grupa în limbă străină are orele separat, dar poate asista la **cursul** comun cu grupa română, dacă sala permite | 27.12.2026; precizează D55, D21. Datele: fișierul Excel din `room-allocation-data/synthetic/input/` (în afara Git, D33). Nu autorizează implementarea |
 
 ## Propuneri confirmate (08.11.2026)
 
@@ -98,11 +99,18 @@ Analiza: `coordinator-feedback.md` §4 și `literature.md` §6, §8. Precizăril
 | P16 | Versiunea următoare folosește **structura reală a universității**: săli (denumire, capacitate, tip, echipamente), grupe și mărimile lor, orarul existent ca rezervări existente; profesorii **pseudonimizați** în repository; datele sintetice rămân pentru experimentele reproductibile, iar ITC 2019 pentru validarea externă | D28 |
 | P17 | **Reducerea ferestrelor din orarul studenților:** când cererea are un interval de perechi acceptabile (P11), motorul alege și perechea, minimizând ferestrele unităților atomice afectate; întâi varianta online (per cerere), planificarea semestrială doar ca extensie sau comparație | D29 |
 
+## Idei ale autorului pentru orarul semestrului (27.12.2026) — direcția confirmată, regulile propuse
+
+| ID | Ideea | Propunere, de confirmat la specificația etapei |
+|---|---|---|
+| P18 | **Cursuri comune:** grupele de la specialități diferite care au aceeași disciplină și același profesor fac cursul împreună, într-o singură sală | Doar cursurile; aceeași disciplină, aceleași ore și aceeași durată a semestrului; toate grupele libere; sala încape toți studenții. Sistemul propune comasările, omul le aprobă; dacă nu există sală potrivită, cursul se desparte |
+| P19 | **Recuperarea perechilor pierdute:** o funcție care arată ce perechi trebuie recuperate și permite alegerea zilei, inclusiv sâmbăta | Lista se calculează din calendar (sărbători, zilele lipsă din săptămâna 1), apoi și din închideri; motorul existent propune zile, perechi și săli libere, omul alege |
+
 ## Deschise — de clarificat
 
 | ID | Întrebare |
 |---|---|
-| O23 | **Facultatea fictivă** (formatul: D55). Rămân: mărimea și conținutul ei; ce se scrie manual și ce se generează; numerotarea când prima săptămână e incompletă și peste vacanțe; ce se întâmplă cu orele pierdute de sărbători; locul fișierului. Setul sintetic actual se păstrează (propunere) |
+| O23 | **Facultatea fictivă** (D55, D56). Rămân: sălile, profesorii, repartizările; limita de perechi pe zi și tratarea ferestrelor (regulă sau preferință); sala pentru educația fizică; numerotarea săptămânilor peste vacanțe. Setul sintetic actual se păstrează (propunere) |
 | O24 | **Etapele spre orarul semestrului** (propunere: datele → semestrul cu săptămâni pare/impare → planificatorul, întâi pe 2–3 fluxuri), criteriile de calitate ale orarului și integrarea solverului |
 
 ## Istoric

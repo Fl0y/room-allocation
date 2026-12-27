@@ -78,6 +78,8 @@ Reguli: cine introduce un termen nou îl adaugă aici în aceeași etapă (`docs
 - **Repartizare** — cine predă ce disciplină, la ce unități, cu ce cerințe de sală și de câte ori pe săptămână. *Unde:* `assignments.csv`.
 - **Calendar academic** — pentru fiecare specialitate: câte săptămâni are semestrul, ce discipline se studiază și câte ore primește fiecare activitate. *Unde:* D55, `data-format.md` §6.
 - **Săptămână impară / pară** — după numărul săptămânii de studii: săptămâna 1 este impară. *Unde:* D55.
+- **Curs comun** — un curs ținut simultan, în aceeași sală, pentru grupe de la specialități diferite. *Unde:* P18. *Nu confunda cu:* flux (grupele aceleiași specialități și aceluiași an).
+- **Recuperare** — ținerea în altă zi a unei perechi pierdute (sărbătoare, săptămână incompletă). *Unde:* D56, P19.
 - **Săptămâna-tip** — o săptămână concretă (luni–vineri) în care se pune orarul; recurența nu este încă modelată. *Unde:* `dataset.json`.
 - **Cerere suplimentară** — o cerere generată peste orar în simulare: recuperare, consultație sau eveniment. *Unde:* `src/sim/week.ts`.
 - **Pseudonim** — identificatorul fictiv al unui profesor (`P-001`); numele reale nu intră în formatul intern (D28). Corespondența stă doar în `room-allocation-data/real/`.

@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-27 — Facultatea fictivă: grupele, calendarul și planurile de învățământ (D56)
+
+- Context / autorizare: răspunsurile autorului la rundele 1 și 2 de întrebări, cu planurile celor patru specialități.
+- Decizii: D56; ideile autorului P18 (cursuri comune) și P19 (recuperarea perechilor pierdute), cu regulile încă propuse.
+- Implementat: fișierul Excel din `room-allocation-data/synthetic/input/` (în afara Git) cu specialitățile, grupele, calendarul, sărbătorile, opțiunile și planurile pentru toate cele 26 de semestre; `decisions.md`, `data-format.md` §6, `plan.md`, `glossary.md`, `handoff.md`.
+- Verificat: orele transcrise, comparate cu totalurile tipărite: 24 din 26 de semestre coincid; diferențele rămase sunt în planuri (`infa` semestrul 5: 4 ore între curs și seminar; `ti` semestrul 2: totalul laboratoarelor include practica). Proiectul (Mac, Claude Code): `npm test` 174, `typecheck` fără erori, `test:db` 49, `test:e2e` 5.
+- Limite: mărimile grupelor și alegerea disciplinelor opționale sunt propuneri; formulele din Excel n-au fost recalculate într-un program de calcul tabelar; convertorul nu există.
+- Commit: pe ramura `docs/facultate-fictiva-date`.
+- Pasul următor: runda 3 (sălile, profesorii, repartizările).
+
+---
+
 ## 2026-12-26 — Facultatea fictivă: fișierul Excel și regulile calendarului (D55)
 
 - Context / autorizare: autorul a acceptat structura propusă pentru fișierul de intrare, a adăugat regulile calendarului și a cerut actualizarea documentației, apoi întrebările pentru crearea datelor.
