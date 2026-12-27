@@ -1,10 +1,14 @@
-// Singurul loc din src/semester/ care atinge discul: citirea fișierului Excel și scrierea semestrului.
+// Singurul loc din src/semester/ care atinge discul: citirea fișierului Excel, scrierea și
+// citirea semestrului.
 
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import readXlsx from 'read-excel-file/node';
+import { SEMESTER_COLUMNS } from './format.ts';
 import type { Cell, Sheets } from './parse.ts';
+import { parseSemester, type SemesterFiles } from './read.ts';
+import type { SemesterData } from './types.ts';
 
 export async function readWorkbook(path: string): Promise<{ sheets: Sheets; source: { file: string; sha256: string } }> {
   const bytes = readFileSync(path);
@@ -26,4 +30,13 @@ export function writeSemester(dir: string, files: readonly (readonly [name: stri
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
+}
+
+export function readSemester(dir: string): SemesterData {
+  const files: SemesterFiles = {};
+  for (const name of ['semester.json', ...Object.keys(SEMESTER_COLUMNS)] as (keyof SemesterFiles)[]) {
+    const path = join(dir, name);
+    if (existsSync(path)) files[name] = readFileSync(path, 'utf8');
+  }
+  return parseSemester(files);
 }

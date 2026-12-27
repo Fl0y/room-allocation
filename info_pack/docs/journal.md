@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2026-12-27 — Etapa 2: seriile și verificatorul orarului (D60)
+
+- Context / autorizare: autorul a aprobat specificația etapei 2 și cele trei propuneri din §9.
+- Decizii: D60.
+- Implementat: `src/semester/series.ts`, `read.ts`, `verify.ts`; formatul semestrului, versiunea 2 (`series.csv`, `timetable.csv`); `scripts/semester-check.ts` (`npm run semester:check`); seriile în raportul importului; testele și `tests/fixtures/semester/mini-timetable.csv`. Motorul, baza de date și interfața sunt neschimbate.
+- Verificat (Mac, Claude Code): pe facultatea fictivă, 261 de serii și 2797 de perechi (173 săptămânale, dintre care 18 mai scurte, și 88 la două săptămâni); 165 pierd o pereche lunea sau miercurea, 96 nu; recalculate separat din fișierele scrise. Un orar complet, făcut cu un solver temporar din afara proiectului, trece verificatorul; pe 1500 de variante ale lui, cele mai multe stricate aleatoriu, un al doilea verificator, scris separat, a dat aceleași probleme, perechi ținute și ferestre. `npm test` 277, `typecheck` fără erori, `test:db` 49, `test:e2e` 5.
+- Limite: orarul nu este încă generat de proiect, deci `semester:check` are nevoie de un fișier până la etapa 3.
+- Commit: pe ramura `etapa/2-saptamani-pare-impare`.
+- Pasul următor: specificația etapei 3 (planificatorul).
+
+---
+
 ## 2026-12-27 — Specificația etapei 2: săptămânile pare și impare
 
 - Context / autorizare: autorul a făcut merge etapei 1 și a cerut specificația etapei 2.

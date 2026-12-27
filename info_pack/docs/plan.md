@@ -95,7 +95,7 @@ Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor
 **După V1 — spre obiectivul principal (D54):** facultatea fictivă și fișierul ei de intrare în Excel (D55–D58); cursurile comune (P18) și recuperarea perechilor pierdute (P19); recurența și calendarul semestrului (D16); planificarea semestrului — varianta (b) din D29 — cu un solver existent (CP-SAT; tehnologia de integrare se alege atunci), comparată cu varianta online (Î3). Fiecare etapă are specificația ei în `info_pack/specs/` și se autorizează separat; etapele 2–4 sunt propuneri (O24).
 
 - [x] **Etapa 1 — de la Excel la datele semestrului** (D59; `info_pack/specs/01-date-semestru.md`): citirea, verificările, calendarul, formatul semestrului, raportul *(verificată pe Mac, 27.12.2026)*
-- [ ] **Etapa 2** — semestrul cu săptămâni pare și impare *(specificație propusă: `info_pack/specs/02-saptamani-pare-impare.md`)*
+- [x] **Etapa 2 — semestrul cu săptămâni pare și impare** (D60; `info_pack/specs/02-saptamani-pare-impare.md`): seriile, datele concrete, formatul orarului și verificatorul lui *(verificată pe Mac, 27.12.2026)*
 - [ ] **Etapa 3** — planificatorul: primul orar, întâi pe 2–3 fluxuri *(propunere)*
 - [ ] **Etapa 4** — recuperările și adaptarea online peste orarul generat *(propunere)*
 - [ ] **După etapa 4: discuția despre partea vizuală** cu autorul (D59): un design mai potrivit, comod și simplu; abia apoi specificația interfeței
