@@ -92,12 +92,15 @@ Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor
 - [x] 6b. *(verificată în mediul lui Claude și pe Mac de autor, 21.11.2026)* Dashboard-ul profesorului, panoul studenților (orar pe flux/grupă/subgrupă), pagina de administrare (grila săli × perechi, închideri); roluri fără autentificare, fără aprobare (D37); detaliile în D42; teste Playwright (D40; inițial doar în mediul lui Claude, D43; acum și pe Mac, D45)
 - [x] 6c. *(verificată în mediul lui Claude, pe Mac și prin importul în Google Calendar de autor, 21.11.2026)* Export .ics pe grupă / subgrupă / profesor (D39); importul rămâne `npm run db:load`
 
-**După V1 — spre obiectivul principal (D54):** facultatea fictivă și fișierul ei de intrare în Excel (D55–D58); cursurile comune (P18) și recuperarea perechilor pierdute (P19); recurența și calendarul semestrului (D16); planificarea semestrului — varianta (b) din D29 — cu un solver existent (CP-SAT; tehnologia de integrare se alege atunci), comparată cu varianta online (Î3). Fiecare etapă are specificația ei în `info_pack/specs/` și se autorizează separat; etapele 2–4 sunt propuneri (O24).
+**După V1 — spre obiectivul principal (D54):** facultatea fictivă și fișierul ei de intrare în Excel (D55–D58); cursurile comune (P18) și recuperarea perechilor pierdute (P19); recurența și calendarul semestrului (D16); planificarea semestrului — varianta (b) din D29 — cu un solver existent (CP-SAT; tehnologia de integrare se alege atunci), comparată cu varianta online (Î3). Fiecare etapă are specificația ei în `info_pack/specs/` și se autorizează separat; toate patru sunt aprobate (D59–D62).
 
 - [x] **Etapa 1 — de la Excel la datele semestrului** (D59; `info_pack/specs/01-date-semestru.md`): citirea, verificările, calendarul, formatul semestrului, raportul *(verificată pe Mac, 27.12.2026)*
 - [x] **Etapa 2 — semestrul cu săptămâni pare și impare** (D60; `info_pack/specs/02-saptamani-pare-impare.md`): seriile, datele concrete, formatul orarului și verificatorul lui *(verificată pe Mac, 27.12.2026)*
 - [x] **Etapa 3 — planificatorul** (D61; `info_pack/specs/03-planificatorul.md`): primul orar al semestrului, întâi pe trei fluxuri, apoi pe toată facultatea *(verificată pe Mac, 27.12.2026)*
-- [ ] **Etapa 4** — recuperările și adaptarea online peste orarul generat *(specificație propusă: `info_pack/specs/04-adaptarea.md`)*
+- [ ] **Etapa 4 — recuperările și adaptarea orarului** (D62; `info_pack/specs/04-adaptarea.md`)
+  - [x] Partea A — recuperările: lista, propunerile, alegerea, anularea, verificatorul schimbărilor *(verificată pe Mac, 02.01.2027)*
+  - [ ] Partea B — săli închise, profesori absenți, evenimente
+  - [ ] Partea C — compararea metodelor cu optimul; literatura despre continuitatea săptămânală
 - [ ] **După etapa 4: discuția despre partea vizuală** cu autorul (D59): un design mai potrivit, comod și simplu; abia apoi specificația interfeței
 
 **Tot după V1:** reoptimizarea periodică vs. mutările la fiecare cerere; validarea pe ITC 2019 (D24); experimentele finale (seed-uri separate pentru calibrare, intervale de încredere); aprofundarea literaturii (`literature.md` §9).

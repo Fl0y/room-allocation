@@ -78,7 +78,7 @@ Actualizat: 10.12.2026.
 | `planner.py` | **Modelul** OR-Tools CP-SAT: regulile, criteriile pe rând, alegerea sălii concrete; JSON la intrare și la ieșire |
 | `Dockerfile`, `requirements.txt` | Imaginea solverului, cu versiunea fixată |
 
-### `src/semester/` — datele semestrului, planificarea și verificarea orarului (etapele 1–3, D59–D61)
+### `src/semester/` — datele semestrului, planificarea și adaptarea orarului (etapele 1–4, D59–D62)
 
 | Fișier | Rol |
 |---|---|
@@ -94,6 +94,9 @@ Actualizat: 10.12.2026.
 | `plan.ts` | Planificatorul, partea fără Docker: fluxurile alese, măsurarea criteriilor, acceptarea rezultatului doar după verificare |
 | `solver.ts` | Construirea imaginii și pornirea solverului din `planner/`, fără rețea |
 | `verify.ts` | **Verificatorul orarului semestrial**, pe date concrete; independent de planificator |
+| `days.ts` | Etapa 4: fiecare pereche pe ziua ei concretă, aplicarea și anularea schimbărilor din `changes.csv` |
+| `recover.ts` | Etapa 4: **propunerile de recuperare**, cu motorul din `src/engine/` și regulile pe care el nu le cunoaște |
+| `verify-changes.ts` | Etapa 4: verificatorul orarului cu schimbările aplicate; nu folosește `days.ts`, `recover.ts` sau motorul |
 | `import.ts` | Fluxul complet, fără disc: foi → verificare → date |
 | `io.ts` | Citirea fișierului Excel, citirea semestrului și scrierea lui fără a strica versiunea anterioară |
 
@@ -182,6 +185,7 @@ Actualizat: 10.12.2026.
 | `planner/exhaustive.ts` | Căutarea exhaustivă a optimului pe date foarte mici, referință independentă |
 | `semester/series.test.ts` | Etapa 2: împărțirea în serii și datele concrete din toamna 2026 |
 | `semester/verify.test.ts` | Etapa 2: citirea formatului și fiecare regulă a verificatorului |
+| `semester/recover.test.ts` | Etapa 4, partea A: propunerile față de încercarea tuturor locurilor, schimbările, anularea, fiecare regulă a verificatorului |
 | `semester/import.test.ts` | Etapa 1 pe facultatea mică: conversia, fiecare tip de eroare cu foaia și rândul, scrierea sigură |
 | `fixtures/semester/mini.xlsx` | Facultatea mică inventată (4 grupe), ca fișier Excel, pentru testele etapei 1 |
 | `fixtures/semester/mini-timetable.csv` | Un orar corect al facultății mici, pentru testele verificatorului |
@@ -214,6 +218,7 @@ Actualizat: 10.12.2026.
 | `semester-plan.ts` | `npm run semester:plan` (sau `-- --fluxes infa-1,cie-1`, `--seconds`, `--seed`) | Orarul semestrului: `timetable.csv`, `timetable.json` și raportul `reports/plan.html` |
 | `timetable-html.ts` | (folosit de `semester-plan.ts`) | Tabelele orarului pe grupe, profesori și săli |
 | `semester-check.ts` | `npm run semester:check` (sau `-- <cale.csv>`) | `timetable.csv` → conflictele, recuperările și ocuparea; raportul `reports/timetable.html` |
+| `semester-recover.ts` | `npm run semester:recover` (sau `-- --accept <perechea>=<data>/<nr>`, `--undo C-001`, `--from <data>`) | Propunerile de recuperare; deciziile în `changes.csv`; raportul `reports/recoveries.html` |
 | `week.ts` | `npm run week -- synthetic` (sau `real`) | Măsurătorile de bază și comparația strategiilor, în `room-allocation-data/<secțiune>/reports/` |
 | `interval.ts` | `npm run interval -- synthetic` (sau `real`) | Lotul 4c: ora fixă vs. interval fără / cu criteriul ferestrelor, în `room-allocation-data/<secțiune>/reports/` |
 | `db-migrate.ts` | `npm run db:migrate` | Aplică migrațiile pe baza de date |

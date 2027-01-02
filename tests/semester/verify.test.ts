@@ -39,7 +39,7 @@ describe('citirea semestrului', () => {
   it('fișierele scrise se citesc înapoi identic', () => expect(parseSemester(files)).toEqual(data));
 
   const cases: [string, keyof SemesterFiles, (t: string) => string, RegExp][] = [
-    ['versiunea veche', 'semester.json', (t) => t.replace('"version": 2', '"version": 1'), /versiunea 1.*semester:import/],
+    ['versiunea veche', 'semester.json', (t) => t.replace('"version": 3', '"version": 1'), /versiunea 1.*semester:import/],
     ['coloane greșite', 'series.csv', (t) => t.replace('pairs', 'perechi'), /series\.csv: coloanele/],
     ['valoare greșită', 'rooms.csv', (t) => t.replace('auditorium', 'atelier'), /rooms\.csv, linia 2.*atelier/],
     ['trimitere greșită', 'assignments.csv', (t) => t.replace('P-001', 'P-099'), /assignments\.csv, linia 2.*P-099/],

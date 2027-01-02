@@ -83,4 +83,19 @@ export interface SemesterData {
   series: Series[];
   programs: ProgramSpan[];
   calendar: CalendarDay[];
+  /** Sâmbetele în care se pot pune recuperări (etapa 4); fără elemente dacă opțiunea „Sâmbăta” este „nu”. */
+  saturdays: { date: string; week: number }[];
 }
+
+/** Locul unei perechi într-o zi concretă. */
+export interface Spot { date: string; period: number; room: string }
+/**
+ * O pereche a semestrului (etapa 4): `id` = seria și data ei din orarul de bază. Una pierdută (zi fără studii)
+ * are `lost` = motivul și nu are loc până când este recuperată.
+ */
+export interface Pair { id: string; series: string; assignment: string; date: string; lost?: string; spot: Spot | null }
+/**
+ * Un rând din changes.csv. `recovery` = o pereche pierdută primește un loc, ales de om; `room` = o pereche
+ * existentă își schimbă doar sala, la aceeași oră. Rândurile aceleiași decizii se aplică și se anulează împreună.
+ */
+export interface Change { line: number; decision: string; kind: 'recovery' | 'room'; pair: string; from: Spot | null; to: Spot; reason: string }

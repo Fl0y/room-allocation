@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2027-01-02 — Etapa 4, partea A: recuperările (D62)
+
+- Context / autorizare: autorul a aprobat specificația etapei 4, cele patru propuneri din §9 și întrebarea de cercetare.
+- Decizii: D62; P19 confirmată.
+- Implementat: `src/semester/days.ts` (perechile pe zile, schimbările, anularea), `recover.ts` (propunerile, cu motorul existent), `verify-changes.ts` (verificatorul separat), `scripts/semester-recover.ts`; formatul semestrului, versiunea 3 (sâmbetele de recuperare, `changes.csv`). În `verify.ts`, regulile unei săli și ale unei zile au devenit funcții folosite de ambele verificatoare. Opțiunea „Sâmbăta” din fișierul Excel este acum „recuperări”; orarul generat nu s-a schimbat. Motorul, planificatorul, baza de date și interfața sunt neschimbate.
+- Verificat (Mac, Claude Code): propunerile coincid cu încercarea tuturor locurilor, pe variante ale facultății mici (test automat) și, o singură dată, pe facultatea fictivă; cele 7 recuperări acceptate pe rând, apoi anulate, pe o copie a datelor. `npm test` 311, `typecheck` fără erori, `test:planner` 21, `test:db` 49, `test:e2e` 5.
+- Limite: propunerile se fac pentru câte o pereche, nu pentru toate împreună; zilele indisponibile ale profesorilor nu cuprind sâmbăta; autorul nu a ales încă nicio recuperare.
+- Commit: pe ramura `etapa/4a-recuperari`.
+- Pasul următor: partea B (săli închise, profesori absenți, evenimente).
+
+---
+
 ## 2027-01-02 — Specificația etapei 4: recuperările și adaptarea
 
 - Context / autorizare: autorul a făcut merge etapei 3 (PR #24) și a cerut continuarea cu etapa 4.

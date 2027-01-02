@@ -20,21 +20,26 @@ export interface VerifyResult {
   held: number;
 }
 
-interface Meeting { p: Placement; s: Series; a: SemesterAssignment; date: string }
+/** O pereche ținută la o dată; `weekday` 6 = sâmbătă, doar la recuperări (etapa 4). */
+export interface Meeting { p: Placement; s: Series; a: SemesterAssignment; date: string; file?: string }
+
+/** Ce nu se potrivește între o activitate și o sală. */
+export function roomProblems(a: SemesterAssignment, r: SemesterData['rooms'][number]): { code: string; message: string }[] {
+  const out: { code: string; message: string }[] = [];
+  if (!a.roomTypes.includes(r.type)) out.push({ code: 'ROOM_TYPE', message: `sala ${r.id} are tipul „${r.type}”, dar se cere ${a.roomTypes.join(' sau ')}` });
+  if (r.capacity < a.students) out.push({ code: 'CAPACITY', message: `sala ${r.id} are ${r.capacity} locuri pentru ${a.students} studenți` });
+  if (a.minComputers === 'students' && r.computers < a.students) out.push({ code: 'COMPUTERS', message: `sala ${r.id} are ${r.computers} calculatoare pentru ${a.students} studenți` });
+  return out;
+}
 
 export function verifyTimetable(d: SemesterData, placements: readonly Placement[]): VerifyResult {
   const issues: Issue[] = [];
   const err = (line: number | undefined, code: string, message: string) => issues.push({ severity: 'error', file: TIMETABLE_FILE, line, code, message });
-  const { firstPeriod, lastPeriod, maxPairsPerDay } = d.options;
+  const { firstPeriod, lastPeriod } = d.options;
   const series = new Map(d.series.map((s) => [s.id, s]));
   const assignments = new Map(d.assignments.map((a) => [a.id, a]));
   const rooms = new Map(d.rooms.map((r) => [r.id, r]));
   const teachers = new Map(d.teachers.map((t) => [t.id, t]));
-  const childrenOf = Map.groupBy(d.units.filter((u) => u.parent !== undefined), (u) => u.parent!);
-  /** Unitățile atomice (D21): subgrupele sau grupa fără subgrupe. */
-  const atomsOf = (unit: string): string[] => childrenOf.get(unit)?.flatMap((c) => atomsOf(c.id)) ?? [unit];
-  const atoms = new Map(d.assignments.map((a) => [a.id, [...new Set(a.units.flatMap(atomsOf))]]));
-  const when = (m: Meeting) => `${m.date}, ${WEEKDAYS[m.p.weekday - 1]}, perechea ${m.p.period}`;
 
   // ── Fiecare serie, luată separat ───────────────────────────────────────
   const placed = new Map<string, Placement>();
@@ -53,11 +58,7 @@ export function verifyTimetable(d: SemesterData, placements: readonly Placement[
     if (p.period < firstPeriod || p.period > lastPeriod) { err(p.line, 'PERIOD', `seria ${s.id}: perechea ${p.period} nu este între ${firstPeriod} și ${lastPeriod}`); usable = false; }
     const r = rooms.get(p.room);
     if (!r) { err(p.line, 'ROOM', `seria ${s.id}: sala „${p.room}” nu există`); usable = false; }
-    else {
-      if (!a.roomTypes.includes(r.type)) err(p.line, 'ROOM_TYPE', `seria ${s.id}: sala ${r.id} are tipul „${r.type}”, dar se cere ${a.roomTypes.join(' sau ')}`);
-      if (r.capacity < a.students) err(p.line, 'CAPACITY', `seria ${s.id}: sala ${r.id} are ${r.capacity} locuri pentru ${a.students} studenți`);
-      if (a.minComputers === 'students' && r.computers < a.students) err(p.line, 'COMPUTERS', `seria ${s.id}: sala ${r.id} are ${r.computers} calculatoare pentru ${a.students} studenți`);
-    }
+    else for (const x of roomProblems(a, r)) err(p.line, x.code, `seria ${s.id}: ${x.message}`);
     if (!usable) continue;
     const { dates, missing } = seriesDates(d.calendar, a.weeks, s.pairs, p.weekday, p.parity);
     if (missing) recoveries.push({ series: s.id, assignment: a.id, weekday: p.weekday, pairs: missing });
@@ -67,7 +68,19 @@ export function verifyTimetable(d: SemesterData, placements: readonly Placement[
   }
   for (const s of d.series) if (!placed.has(s.id)) err(undefined, 'MISSING', `seria ${s.id} nu este pusă în orar`);
 
-  // ── Zi cu zi ───────────────────────────────────────────────────────────
+  const days = checkDays(d, meetings);
+  return { issues: [...issues, ...days.issues], recoveries, windows: days.windows, roomPairs: days.roomPairs, held: meetings.length };
+}
+
+/** Zi cu zi: suprapunerile, limita pe zi, perechile aceleiași activități, ferestrele și ocuparea sălilor. */
+export function checkDays(d: SemesterData, meetings: Meeting[]): Pick<VerifyResult, 'issues' | 'windows' | 'roomPairs'> {
+  const issues: Issue[] = [];
+  const { maxPairsPerDay } = d.options;
+  const childrenOf = Map.groupBy(d.units.filter((u) => u.parent !== undefined), (u) => u.parent!);
+  /** Unitățile atomice (D21): subgrupele sau grupa fără subgrupe. */
+  const atomsOf = (unit: string): string[] => childrenOf.get(unit)?.flatMap((c) => atomsOf(c.id)) ?? [unit];
+  const atoms = new Map(d.assignments.map((a) => [a.id, [...new Set(a.units.flatMap(atomsOf))]]));
+  const when = (m: Meeting) => `${m.date}, ${WEEKDAYS[m.p.weekday - 1] ?? 'sâmbătă'}, perechea ${m.p.period}`;
   meetings.sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : x.p.period - y.p.period || x.p.line - y.p.line));
   /** Aceeași încălcare se repetă săptămâni la rând: se raportează o dată, cu prima dată și numărul de zile. */
   const found = new Map<string, { line: number; code: string; text: string; first: Meeting; days: Set<string> }>();
@@ -113,6 +126,7 @@ export function verifyTimetable(d: SemesterData, placements: readonly Placement[
         if (m.p.room !== prev.p.room) report(pair, 'BLOCK_ROOM', `seriile ${prev.s.id} și ${m.s.id} ale aceleiași activități sunt în aceeași zi, în săli diferite (${prev.p.room}, ${m.p.room})`, m);
       });
   }
-  for (const x of found.values()) err(x.line, x.code, `${x.text}: ${when(x.first)}${x.days.size > 1 ? ` și încă ${x.days.size - 1} ${x.days.size === 2 ? 'zi' : 'zile'}` : ''}`);
-  return { issues, recoveries, windows, roomPairs, held: meetings.length };
+  for (const x of found.values())
+    issues.push({ severity: 'error', file: x.first.file ?? TIMETABLE_FILE, line: x.line, code: x.code, message: `${x.text}: ${when(x.first)}${x.days.size > 1 ? ` și încă ${x.days.size - 1} ${x.days.size === 2 ? 'zi' : 'zile'}` : ''}` });
+  return { issues, windows, roomPairs };
 }
