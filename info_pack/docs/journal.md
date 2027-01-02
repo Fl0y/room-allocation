@@ -23,6 +23,19 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2027-01-02 — P20 implementată: al doilea loc nou (D63)
+
+- Context / autorizare: autorul a făcut merge specificației (PR #29) și a cerut continuarea, după întrebarea despre cele două propuneri (pragul 4, cel mult două locuri).
+- Decizii: D63; P20 confirmată.
+- Implementat: `recover.ts` (perechea de locuri, ordinea propunerilor), `scripts/semester-recover.ts` (ambele variante, `--accept` cu două locuri, `--threshold`), un rând nou în `scripts/semester-compare.ts`, `tests/semester/two-places.test.ts`. Motorul, solverul, verificatorul și formatul fișierelor sunt neschimbate.
+- Rezultate: `results.md` §14.
+- Verificat (Mac, Claude Code): `npm test` 361, `typecheck` fără erori, `test:planner` 50, `test:db` 49, `test:e2e` 5; comparația pe 150 de închideri; comanda, încercată pe o copie a datelor.
+- Limite: pragul a fost ales pe aceleași orare pe care este măsurat; o singură facultate inventată.
+- Commit: pe ramura `etapa/p20-locuri-noi`.
+- Pasul următor: discuția despre partea vizuală (D59).
+
+---
+
 ## 2027-01-02 — Specificația P20, propusă: al doilea loc nou
 
 - Context / autorizare: autorul a făcut merge etapei 4, partea C (PR #28), și a cerut specificația pentru P20.

@@ -41,7 +41,7 @@ npm run semester:plan           # generează orarul semestrului (≈1 min; neces
 npm run semester:check          # verifică orarul semestrului (timetable.csv sau alt fișier: -- <cale.csv>)
 npm run semester:adapt -- --close S-1 --from 2026-09-21 --to 2026-10-16  # sală închisă (sau --absent P-001, --event …; --dry = probă)
 npm run semester:compare        # metodele de reparare după o sală închisă, față de optim (necesită Docker; câteva minute)
-npm run semester:recover        # perechile fără loc și propunerile (-- --accept <perechea>=<data>/<nr>, -- --undo C-001)
+npm run semester:recover        # perechile fără loc și propunerile (-- --accept <perechea>=<data>/<nr>, -- --accept <seria>=joi/2+marți/5, -- --undo C-001)
 npm run week -- synthetic       # orarul + cereri suplimentare, comparația strategiilor (sau: real)
 npm run interval -- synthetic   # Lotul 4: ora fixă vs. interval fără / cu criteriul ferestrelor (sau: real)
 

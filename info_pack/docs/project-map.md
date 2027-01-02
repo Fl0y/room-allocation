@@ -97,7 +97,7 @@ Actualizat: 10.12.2026.
 | `verify.ts` | **Verificatorul orarului semestrial**, pe date concrete; independent de planificator |
 | `days.ts` | Etapa 4: fiecare pereche pe ziua ei concretă, evenimentele, aplicarea și anularea deciziilor |
 | `places.ts` | Etapa 4: **locurile posibile pentru o pereche**: legătura cu motorul din `src/engine/` și regulile pe care el nu le cunoaște |
-| `recover.ts` | Etapa 4: propunerile pentru perechile fără loc; același loc pentru o serie întreagă |
+| `recover.ts` | Etapa 4: propunerile pentru perechile fără loc; același loc pentru o serie întreagă; al doilea loc, când scutește destule ferestre (D63) |
 | `adapt.ts` | Etapa 4: sală închisă, profesor absent, eveniment nou |
 | `optimum.ts` | Etapa 4, partea C: cererea către solverul reparării, aplicarea răspunsului, măsurile comune ale metodelor |
 | `ledger.ts` | Etapa 4: deciziile pe disc; o decizie se scrie doar dacă orarul rezultat trece verificatorul |
@@ -194,6 +194,7 @@ Actualizat: 10.12.2026.
 | `semester/verify.test.ts` | Etapa 2: citirea formatului și fiecare regulă a verificatorului |
 | `semester/recover.test.ts` | Etapa 4, partea A: propunerile față de încercarea tuturor locurilor, schimbările, anularea, fiecare regulă a verificatorului |
 | `semester/adapt.test.ts` | Etapa 4, partea B: închiderea fiecărei săli, absențele, evenimentele, locul comun, orarele stricate intenționat |
+| `semester/two-places.test.ts` | P20 (D63): propunerile cu două locuri față de încercarea tuturor combinațiilor, pragul, acceptarea și anularea |
 | `semester/import.test.ts` | Etapa 1 pe facultatea mică: conversia, fiecare tip de eroare cu foaia și rândul, scrierea sigură |
 | `fixtures/semester/mini.xlsx` | Facultatea mică inventată (4 grupe), ca fișier Excel, pentru testele etapei 1 |
 | `fixtures/semester/mini-timetable.csv` | Un orar corect al facultății mici, pentru testele verificatorului |
@@ -226,7 +227,7 @@ Actualizat: 10.12.2026.
 | `semester-plan.ts` | `npm run semester:plan` (sau `-- --fluxes infa-1,cie-1`, `--seconds`, `--seed`) | Orarul semestrului: `timetable.csv`, `timetable.json` și raportul `reports/plan.html` |
 | `timetable-html.ts` | (folosit de `semester-plan.ts`) | Tabelele orarului pe grupe, profesori și săli |
 | `semester-check.ts` | `npm run semester:check` (sau `-- <cale.csv>`) | `timetable.csv` → conflictele, recuperările și ocuparea; raportul `reports/timetable.html` |
-| `semester-recover.ts` | `npm run semester:recover` (sau `-- --accept <perechea>=<data>/<nr>`, `--undo C-001`, `--from <data>`) | Perechile fără loc și propunerile; acceptarea și anularea deciziilor; raportul `reports/recoveries.html` |
+| `semester-recover.ts` | `npm run semester:recover` (sau `-- --accept <perechea>=<data>/<nr>`, `--accept <seria>=joi/2+marți/5`, `--threshold 6`, `--undo C-001`, `--from <data>`) | Perechile fără loc și propunerile; acceptarea și anularea deciziilor; raportul `reports/recoveries.html` |
 | `semester-adapt.ts` | `npm run semester:adapt -- --close <sala>`, `--absent <profesorul>` (cu `--from`, `--to`) sau `--event <titlul>`; `--dry` = probă | Schimbarea și urmările ei, în `changes.csv`, `disruptions.csv`, `events.csv` |
 | `semester-compare.ts` | `npm run semester:compare` (opțional `--generate 2,3`, `--weeks`, `--rooms`, `--from`) | Comparația metodelor de reparare cu optimul: `reports/compare.html` și `.json`; orarele generate, în `synthetic/semester-variants/` |
 | `week.ts` | `npm run week -- synthetic` (sau `real`) | Măsurătorile de bază și comparația strategiilor, în `room-allocation-data/<secțiune>/reports/` |

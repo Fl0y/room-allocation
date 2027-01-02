@@ -20,17 +20,18 @@ import { readSemester } from '../src/semester/io.ts';
 import { checkOptimum, emptyRoom, measure, REPAIR_CRITERIA, repairChanges, repairRequest, type Measures, type RepairCriterion } from '../src/semester/optimum.ts';
 import { acceptPlan } from '../src/semester/plan.ts';
 import { parseTimetable } from '../src/semester/read.ts';
-import { placeAll } from '../src/semester/recover.ts';
+import { placeAll, SECOND_PLACE_WINDOWS } from '../src/semester/recover.ts';
 import { buildSolver, runRepair, runSolver } from '../src/semester/solver.ts';
 import type { Placement } from '../src/semester/types.ts';
 import { page, table } from './report-html.ts';
 
 const PLACES_FIRST: RepairCriterion[] = ['unplaced', 'places', 'moves', 'windows'];
 const WINDOWS_FIRST: RepairCriterion[] = ['unplaced', 'moves', 'windows', 'places'];
-const METHODS = ['date', 'series', 'places', 'windows'] as const;
+const METHODS = ['date', 'series', 'second', 'places', 'windows'] as const;
 type Method = (typeof METHODS)[number];
 const LABEL: Record<Method, string> = {
-  date: 'Fiecare dată separat', series: 'Întâi seria întreagă',
+  date: 'Fiecare dată separat', series: 'Întâi seria întreagă, un loc',
+  second: `Al doilea loc, de la ${SECOND_PLACE_WINDOWS} ferestre`,
   places: 'Optimul: cât mai puține locuri noi', windows: 'Optimul: cât mai puține ferestre',
 };
 /** Câte locuri noi peste minim se permit, la fiecare închidere, în tabelul compromisului. */
@@ -116,9 +117,9 @@ async function main() {
       name = r.solver;
       return m;
     };
-    const heuristic = (together: boolean) => measure(d, placements, before, placeAll(d, placements, before, { prefer: 'weekdays', together, sameWeek: true }).state);
+    const heuristic = (together: boolean, threshold?: number) => measure(d, placements, before, placeAll(d, placements, before, { prefer: 'weekdays', together, threshold, sameWeek: true }).state);
     const hour = await optimum(addRows(d, placements, EMPTY, emptyRoom(start, room, period)), ['unplaced', 'moves'], { sameHour: true });
-    const methods = { date: heuristic(false), series: heuristic(true), places: await optimum(before, PLACES_FIRST), windows: await optimum(before, WINDOWS_FIRST) };
+    const methods = { date: heuristic(false), series: heuristic(true), second: heuristic(true, SECOND_PLACE_WINDOWS), places: await optimum(before, PLACES_FIRST), windows: await optimum(before, WINDOWS_FIRST) };
     const tradeoff: number[] = [];
     // ca la „windows”, cu o limită pentru locurile noi
     for (const extra of length === TRADEOFF_WEEKS ? EXTRA : []) {
@@ -126,7 +127,7 @@ async function main() {
       tradeoff.push(limit >= methods.windows.places ? methods.windows.windows : (await optimum(before, WINDOWS_FIRST, { maxPlaces: limit })).windows);
     }
     if (proven)
-      for (const m of ['date', 'series'] as const)
+      for (const m of ['date', 'series', 'second'] as const)
         for (const [best, order] of [[methods.places, PLACES_FIRST], [methods.windows, WINDOWS_FIRST]] as const) {
           const c = order.find((x) => methods[m][x] !== best[x]);
           if (c && methods[m][c] < best[c]) throw new Error(`${room}: metoda „${LABEL[m]}” este mai bună decât optimul la ${c}`);

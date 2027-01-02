@@ -366,3 +366,27 @@ Observații, doar pentru aceste date:
 **Corectitudinea (verificat):** în `tests/planner/repair.plantest.ts`, solverul dă exact valorile unei căutări exhaustive scrise separat, pe 24 de cazuri aleatoare foarte mici. În toate rulările, fiecare orar rezultat a trecut verificatorul etapei 4, valorile solverului au coincis cu cele măsurate din orar și nicio metodă nu a fost mai bună decât optimul dovedit.
 
 **Limite:** o singură facultate; o singură sală închisă odată, mereu de la aceeași dată; optimul poate face oricâte mutări, metodele cel mult două la o pereche; metodele nu au fost reglate după aceste rezultate.
+
+## 14. Al doilea loc nou, când scutește multe ferestre (P20, D63)
+
+Sursa: 02.01.2027, Mac, ramura `etapa/p20-locuri-noi`, `npm run semester:compare` (circa 8 minute), pe aceleași 150 de închideri și aceleași orare ca în §13. Regula: al doilea loc nou este propus primul doar dacă scutește cel puțin 4 ferestre sau cuprinde mai multe perechi; se acceptă mereu prima propunere. **Preliminar:** o singură facultate inventată.
+
+| | Fără loc | Locuri noi diferite | Alte perechi mutate | Ferestre în plus |
+|---|---:|---:|---:|---:|
+| **2 săptămâni** — un singur loc | 84 | 768 | 17 | 910 |
+| … cu al doilea loc | 83 | 807 (+5%) | 15 | 793 (−13%) |
+| **4 săptămâni** — un singur loc | 205 | 837 | 48 | 2436 |
+| … cu al doilea loc | 199 | 993 (+19%) | 47 | 1600 (−34%) |
+| **8 săptămâni** — un singur loc | 355 | 876 | 64 | 4306 |
+| … cu al doilea loc | 346 | 1087 (+24%) | 66 | 2474 (−43%) |
+
+Coloanele au înțelesul din §13; rândurile „un singur loc” sunt metoda „întâi seria întreagă” de acolo, cu aceleași cifre.
+
+Observații, doar pentru aceste date:
+- Ferestrele scad în total la fiecare dintre cele cinci orare și la fiecare durată. La închideri separate, nu mereu: din 150, scad la 120, rămân la fel la 24 și cresc la 6, cu cel mult 9. Activitățile primesc locurile pe rând, deci o alegere bună pentru una poate strica locul alteia.
+- Perechile fără loc scad în total, dar la 5 închideri din 150 sunt mai multe decât înainte.
+- La patru săptămâni, regula are 993 de locuri noi și 1600 de ferestre. Optimul cu cel mult 3 locuri peste minim la o închidere (cel mult 936 în total) are 1482, deci rămâne loc de mai bine.
+
+**Corectitudinea (verificat):** în `tests/semester/two-places.test.ts`, pe cazuri mici, propunerile coincid cu încercarea tuturor perechilor de locuri, prin verificatorul separat. În comparație, toate orarele au trecut verificatorul și nicio metodă nu a depășit optimul dovedit (149 de închideri din 150). La închiderea nedovedită (§13, nota 4), solverul s-a oprit de data aceasta la alte valori: totalul ferestrelor pentru „cât mai puține locuri noi”, 8 săptămâni, este 4099, nu 4124.
+
+**Limite:** pragul 4 a fost ales după probe pe aceleași orare, deci câștigul nu este o măsurătoare independentă; pragul este același la orice durată.
