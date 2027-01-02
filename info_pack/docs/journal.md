@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2027-01-02 — Specificația P20, propusă: al doilea loc nou
+
+- Context / autorizare: autorul a făcut merge etapei 4, partea C (PR #28), și a cerut specificația pentru P20.
+- Decizii: niciuna; P20 rămâne propunere până la aprobare.
+- Implementat: nimic în cod. `info_pack/specs/05-locuri-noi.md`, cu cifre dintr-un script temporar, marcate ca probe.
+- Verificat: testele documentelor.
+- Limite: pragul propus se bazează pe o singură facultate inventată.
+- Commit: pe ramura `docs/p20-locuri-noi`.
+- Pasul următor: aprobarea autorului (§7 din specificație), apoi implementarea.
+
+---
+
 ## 2027-01-02 — Etapa 4, partea C: metodele față de optim, literatura (D62)
 
 - Context / autorizare: partea C din specificația aprobată prin D62, după merge-ul părții B (PR #27). Etapa 4 este încheiată.

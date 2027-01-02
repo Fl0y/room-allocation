@@ -21,7 +21,7 @@ Generarea orarului pentru întregul semestru din datele facultății, apoi adapt
 
 1. Autorul discută noul obiectiv (D54) cu coordonatorul.
 2. **Discuția cu autorul despre partea vizuală** (D59): etapa 4 este încheiată; abia apoi specificația interfeței.
-3. De hotărât de autor: P20 (câteva locuri noi în plus, pentru mai puține ferestre).
+3. **P20** (al doilea loc nou, dacă scutește cel puțin 4 ferestre): specificația `info_pack/specs/05-locuri-noi.md` așteaptă aprobarea autorului; se face înaintea discuției vizuale.
 4. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
 
 ## De știut înainte de lucru
