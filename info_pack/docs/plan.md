@@ -97,7 +97,7 @@ Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor
 - [x] **Etapa 1 — de la Excel la datele semestrului** (D59; `info_pack/specs/01-date-semestru.md`): citirea, verificările, calendarul, formatul semestrului, raportul *(verificată pe Mac, 27.12.2026)*
 - [x] **Etapa 2 — semestrul cu săptămâni pare și impare** (D60; `info_pack/specs/02-saptamani-pare-impare.md`): seriile, datele concrete, formatul orarului și verificatorul lui *(verificată pe Mac, 27.12.2026)*
 - [x] **Etapa 3 — planificatorul** (D61; `info_pack/specs/03-planificatorul.md`): primul orar al semestrului, întâi pe trei fluxuri, apoi pe toată facultatea *(verificată pe Mac, 27.12.2026)*
-- [ ] **Etapa 4** — recuperările și adaptarea online peste orarul generat *(propunere)*
+- [ ] **Etapa 4** — recuperările și adaptarea online peste orarul generat *(specificație propusă: `info_pack/specs/04-adaptarea.md`)*
 - [ ] **După etapa 4: discuția despre partea vizuală** cu autorul (D59): un design mai potrivit, comod și simplu; abia apoi specificația interfeței
 
 **Tot după V1:** reoptimizarea periodică vs. mutările la fiecare cerere; validarea pe ITC 2019 (D24); experimentele finale (seed-uri separate pentru calibrare, intervale de încredere); aprofundarea literaturii (`literature.md` §9).
