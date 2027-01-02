@@ -1,7 +1,7 @@
 # P20 — Încă un loc nou, când scutește multe ferestre
 
-**Statut:** propusă la 02.01.2027; **neaprobată** (§7).
-**Decizii legate:** D18, D31, D62 (punctul 4, pe care l-ar preciza), D59. Pornește din `results.md` §13.
+**Statut:** aprobată de autor la 02.01.2027 (D63) și implementată; cifrele finale: `results.md` §14.
+**Decizii legate:** D18, D31, D62 (punctul 4, pe care îl precizează), D59. Pornește din `results.md` §13.
 
 ## 1. Problema
 
@@ -9,7 +9,7 @@ O sală se închide câteva săptămâni, iar o activitate nu își mai poate p�
 
 Regula ține orarul ușor de reținut, dar acceptă și un loc prost: dacă un loc cuprinde toate săptămânile și lasă ferestre, este preferat unuia fără ferestre care cuprinde doar trei din patru.
 
-## 2. Regula propusă
+## 2. Regula
 
 > Activitatea primește **al doilea loc nou** doar dacă astfel studenții scapă de **cel puțin 4 ferestre** pe toată perioada.
 
@@ -28,7 +28,7 @@ Al doilea loc scutește 6 ferestre, deci a doua propunere apare prima. Dacă ar 
 
 ## 3. Ce au arătat probele
 
-Un script temporar, din afara proiectului, a aplicat regula pe aceleași 150 de închideri ca în `results.md` §13 (5 orare, 10 săli). Sunt probe pentru specificație, **nu rezultate ale proiectului**. Scriptul a permis și al treilea loc, folosit rar. Cifrele sunt sume pe 50 de închideri.
+Un script temporar, din afara proiectului, a aplicat regula pe aceleași 150 de închideri ca în `results.md` §13 (5 orare, 10 săli). Sunt probe pentru specificație, **nu rezultate ale proiectului**. Scriptul a permis și al treilea loc, folosit rar, iar când al doilea loc scutea **exact** cât pragul, păstra de obicei un singur loc. De aceea cifrele lui cu pragul 4 au mai puține locuri noi decât regula aprobată („cel puțin 4”); aceasta este mai aproape de coloana „3”. Cifrele sunt sume pe 50 de închideri.
 
 | | Locuri noi | Ferestre în plus | Fără loc în săptămâna lor |
 |---|---:|---:|---:|
@@ -73,9 +73,9 @@ Motorul, solverul, verificatorul, formatul fișierelor și `timetable.csv` nu se
 4. Pe cele 150 de închideri, la fiecare durată: mai puține ferestre decât regula de acum și cel mult la fel de multe perechi fără loc.
 5. Nicio metodă nu depășește optimul dovedit; verificările existente trec neschimbate.
 
-## 7. De hotărât de autor
+## 7. Hotărât de autor (D63)
 
-| # | Întrebarea | Propunerea |
+| # | Întrebarea | Răspunsul |
 |---|---|---|
 | 1 | Câte ferestre trebuie să scutească al doilea loc? | **4** |
 | 2 | Câte locuri noi poate primi o activitate, doar ca să scadă ferestrele? | **Cel mult două** |

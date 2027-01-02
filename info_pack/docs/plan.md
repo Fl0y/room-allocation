@@ -101,6 +101,7 @@ Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor
   - [x] Partea A — recuperările: lista, propunerile, alegerea, anularea, verificatorul schimbărilor *(verificată pe Mac, 02.01.2027)*
   - [x] Partea B — săli închise, profesori absenți, evenimente; un singur loc pentru toată perioada *(verificată pe Mac, 02.01.2027)*
   - [x] Partea C — compararea metodelor cu optimul; literatura despre continuitatea săptămânală *(verificată pe Mac, 02.01.2027)*
+- [x] **P20 — al doilea loc nou, când scutește multe ferestre** (D63; `info_pack/specs/05-locuri-noi.md`) *(verificată pe Mac, 02.01.2027)*
 - [ ] **După etapa 4: discuția despre partea vizuală** cu autorul (D59): un design mai potrivit, comod și simplu; abia apoi specificația interfeței
 
 **Tot după V1:** reoptimizarea periodică vs. mutările la fiecare cerere; validarea pe ITC 2019 (D24); experimentele finale (seed-uri separate pentru calibrare, intervale de încredere); aprofundarea literaturii (`literature.md` §9).

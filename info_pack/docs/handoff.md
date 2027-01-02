@@ -14,15 +14,15 @@ Generarea orarului pentru întregul semestru din datele facultății, apoi adapt
 - **Etapa 3 (D61):** `npm run semester:plan` generează în aproximativ un minut orarul facultății fictive (`timetable.csv`) și raportul `reports/plan.html`, cu tabele pe grupe, profesori și săli. Solverul (OR-Tools CP-SAT) stă în `planner/` și rulează în Docker. Cifrele: `results.md` §10.
 - **Etapa 4, părțile A și B (D62):** `npm run semester:adapt` înregistrează o sală închisă, un profesor absent sau un eveniment; ce se poate se mută la aceeași oră, restul rămâne fără loc. `npm run semester:recover` arată perechile fără loc (acum 7, pierdute din calendar) și propunerile, acceptă (`--accept`) și anulează (`--undo`). Deciziile stau în `changes.csv`, `disruptions.csv`, `events.csv`; `timetable.csv` nu se modifică. Autorul nu a luat încă nicio decizie pe datele facultății fictive. Cifrele: `results.md` §11–§12.
 - **Etapa 4, partea C:** `npm run semester:compare` compară metodele de reparare după o sală închisă cu optimul dovedit de solver (`planner/repair.py`), pe cinci orare. Rezultatele, cu compromisul dintre locuri noi și ferestre: `results.md` §13; lucrările apropiate: `literature.md` §4.1. Noutatea nu se afirmă.
-- **Verificat pe Mac (02.01.2027, aceleași verificări ca `npm run verify`):** `npm test` 354, `typecheck` fără erori, `test:planner` 50, `test:db` 49, `test:e2e` 5; rulate și de CI pe fiecare PR.
+- **P20 (D63):** la o sală închisă, `semester:recover` arată și cea mai bună pereche de locuri; este prima doar dacă scutește cel puțin 4 ferestre (`--threshold`) sau cuprinde mai multe perechi. Se acceptă cu `--accept <seria>=joi/2+marți/5`. Cifrele: `results.md` §14.
+- **Verificat pe Mac (02.01.2027, aceleași verificări ca `npm run verify`):** `npm test` 361, `typecheck` fără erori, `test:planner` 50, `test:db` 49, `test:e2e` 5; rulate și de CI pe fiecare PR.
 - **Mediul de lucru cu AI, pașii 1–2 (D47–D53):** `AGENTS.md` (regulile comune) + `CLAUDE.md` (doar Claude Code); fluxul Git cu PR-uri, `main` protejat pe GitHub (doar „Rebase and merge”, CI obligatoriu, ramurile șterse automat); hook-urile `guard.ts` (garanții) și `session-context.ts` (starea la pornire); skill-urile `/incepe`, `/issue`, `/verifica`, `/inchide-etapa`, `/sesiune-tematica`, `/rezultate`; issues cu etichete în engleză și două milestone-uri. Regulile pe subfoldere (#2): `AGENTS.md` + `CLAUDE.md` în `src/engine/`, `src/db/`, `app/`.
 
 ## Pasul următor
 
 1. Autorul discută noul obiectiv (D54) cu coordonatorul.
-2. **Discuția cu autorul despre partea vizuală** (D59): etapa 4 este încheiată; abia apoi specificația interfeței.
-3. **P20** (al doilea loc nou, dacă scutește cel puțin 4 ferestre): specificația `info_pack/specs/05-locuri-noi.md` așteaptă aprobarea autorului; se face înaintea discuției vizuale.
-4. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
+2. **Discuția cu autorul despre partea vizuală** (D59): etapa 4 și P20 sunt încheiate; abia apoi specificația interfeței.
+3. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
 
 ## De știut înainte de lucru
 
