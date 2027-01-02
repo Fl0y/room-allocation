@@ -18,7 +18,7 @@ Generarea orarului pentru întregul semestru din datele facultății, apoi adapt
 ## Pasul următor
 
 1. Autorul discută noul obiectiv (D54) cu coordonatorul.
-2. **Specificația etapei 4**: recuperarea perechilor pierdute (P19) și adaptarea online peste orarul generat (O24). Implementarea cere aprobarea autorului.
+2. **Autorul aprobă sau corectează specificația etapei 4**, `info_pack/specs/04-adaptarea.md` (recuperările, adaptarea, măsurarea), cu cele patru întrebări din §9. Până atunci implementarea ei nu este autorizată.
 3. După etapa 4: discuția cu autorul despre partea vizuală (D59).
 4. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
 

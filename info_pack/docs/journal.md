@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2027-01-02 — Specificația etapei 4: recuperările și adaptarea
+
+- Context / autorizare: autorul a făcut merge etapei 3 (PR #24) și a cerut continuarea cu etapa 4.
+- Decizii: niciuna nouă; patru întrebări pentru autor în §9 al specificației.
+- Implementat (doar documentație): `info_pack/specs/04-adaptarea.md`; `decisions.md` (O24), `plan.md`, `handoff.md`.
+- Verificat: cifrele din §3 provin din rulări ale unui script temporar, din afara proiectului, cu motorul existent peste orarul salvat. Nu sunt rezultate ale proiectului și nu intră în `results.md`.
+- Limite: specificația nu este aprobată; scriptul a tratat separat perechile consecutive ale aceleiași activități.
+- Commit: pe ramura `docs/specificatie-etapa-4`.
+- Pasul următor: aprobarea specificației.
+
+---
+
 ## 2026-12-27 — Etapa 3: primul orar al semestrului (D61)
 
 - Context / autorizare: autorul a aprobat specificația etapei 3 și cele patru propuneri din §9.
