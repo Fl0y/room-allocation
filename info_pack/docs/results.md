@@ -27,6 +27,7 @@ Reguli:
 | Paginile (Lotul 6b) | **Verificat** (Playwright, Chromium) — §8 |
 | Exportul .ics (Lotul 6c) | **Verificat** în mediul lui Claude, pe Mac și în Google Calendar (de autor) — §9 |
 | Recuperarea perechilor pierdute (etapa 4, partea A) | Corectitudinea **verificată**, cifrele **preliminare**, facultate inventată — §11 |
+| Săli închise și profesori absenți (etapa 4, partea B) | Corectitudinea **verificată**, cifrele **preliminare**, facultate inventată — §12 |
 | Validarea pe date reale (ITC 2019, D24; facultatea, 3B) | Nestudiat (V1) |
 
 ## 2. Verificarea motorului pe cazurile conflictuale (verificat)
@@ -298,3 +299,23 @@ Locurile sunt numărate separat pentru fiecare pereche, doar după data pierdut�
 Nicio altă pereche nu a trebuit mutată în aceste două variante. Ele nu sunt optime: perechile se aleg una câte una.
 
 **Corectitudinea (verificat):** în `tests/semester/recover.test.ts`, pe variante ale facultății mici, locurile fără mutări și ferestrele lor coincid cu încercarea fiecărei zile, perechi și săli. O probă unică pe facultatea fictivă: toate cele 870 de propuneri sunt corecte, iar pe o treime din zile încercarea tuturor locurilor nu a găsit nicio diferență.
+
+## 12. Săli închise și profesori absenți (etapa 4, partea B, D62)
+
+Sursa: 02.01.2027, Mac, pe orarul salvat al facultății fictive (seed 1), ramura `etapa/4b-adaptarea`; fiecare sală obișnuită (10) închisă pe rând, apoi fiecare profesor (26) absent pe rând, din 21.09.2026. O rulare se reproduce cu `npm run semester:adapt -- --dry --close <sala> --from 2026-09-21 --to <data>`; sumele provin dintr-un script temporar. **Preliminar:** un singur orar, al unei singure facultăți inventate. Comparația metodelor urmează în partea C.
+
+| Închiderea unei săli, adunat pe cele 10 | O săptămână | Patru săptămâni |
+|---|---:|---:|
+| Perechi afectate | 223 | 833 |
+| Păstrate la aceeași oră, în altă sală | 108 (48%) | 365 (44%) |
+| Alte perechi mutate ca să facă loc | 14 | 49 |
+| Rămase fără sală la ora lor | 115 | 468 |
+| Serii cu cel puțin două perechi fără sală | — | 135 |
+| … din care încap toate într-un singur loc ¹ | — | 120 (89%) |
+| Fără loc după acceptarea primelor propuneri ² | 0 | 0 |
+
+¹ Fiecare serie luată separat, în săptămâna pierdută a fiecărei perechi. ² Pe rând, întâi locurile comune; unele perechi ajung în altă săptămână. Împreună cu cele 7 recuperări din calendar.
+
+Absența unui profesor o săptămână, adunat pe cei 26: 227 de perechi, toate recuperate după acceptarea primelor propuneri.
+
+**Corectitudinea (verificat):** verificatorul separat nu a găsit nicio problemă în niciunul dintre orarele rezultate, iar anularea unei închideri readuce exact orarul dinainte. În `tests/semester/adapt.test.ts`, locurile comune ale unei serii coincid cu încercarea tuturor locurilor, iar 13 feluri de orare stricate intenționat sunt respinse.

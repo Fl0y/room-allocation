@@ -56,13 +56,15 @@ export interface CalendarDay { date: string; week: number; parity: 'odd' | 'even
 export interface ProgramSpan { unit: string; weeks: number; first: string; last: string; days: number }
 export interface SemesterUnit { id: string; kind: 'flux' | 'group' | 'subgroup'; parent?: string; size?: number; name: string }
 export interface SemesterAssignment {
-  id: string; course: string; activity: SemesterActivity; teachers: string[]; units: string[]; roomTypes: RoomKind[];
+  id: string; course: string; activity: SemesterActivity | 'event'; teachers: string[]; units: string[]; roomTypes: RoomKind[];
   /** Laboratorul cere câte un calculator pentru fiecare student. */
   minComputers: 'students' | null;
   /** Totalul de perechi pe semestru; împărțirea lor pe săptămâni este în `Series`. */
   pairs: number;
   weeks: number;
   students: number;
+  /** Doar la evenimente: nu se mută (D19). */
+  fixed?: boolean;
 }
 
 /** Săptămânile în care se repetă o serie: toate, doar cele impare sau doar cele pare. */
@@ -89,13 +91,24 @@ export interface SemesterData {
 
 /** Locul unei perechi într-o zi concretă. */
 export interface Spot { date: string; period: number; room: string }
+/** De ce nu are loc o pereche: zi fără studii, profesor absent sau sală închisă. */
+export type Cause = 'calendar' | 'absent' | 'closed';
 /**
- * O pereche a semestrului (etapa 4): `id` = seria și data ei din orarul de bază. Una pierdută (zi fără studii)
- * are `lost` = motivul și nu are loc până când este recuperată.
+ * O pereche a semestrului (etapa 4): `id` = seria și data ei din orarul de bază. Fără loc (`spot` = null), are
+ * `lost` = de ce și din ce zi. Perechile evenimentelor au aceeași formă.
  */
-export interface Pair { id: string; series: string; assignment: string; date: string; lost?: string; spot: Spot | null }
+export interface Pair { id: string; series: string; assignment: string; date: string; lost?: { cause: Cause; date: string; reason: string }; spot: Spot | null }
 /**
- * Un rând din changes.csv. `recovery` = o pereche pierdută primește un loc, ales de om; `room` = o pereche
- * existentă își schimbă doar sala, la aceeași oră. Rândurile aceleiași decizii se aplică și se anulează împreună.
+ * Un rând din changes.csv. `place` = o pereche fără loc primește unul, ales de om; `room` = doar altă sală, la
+ * aceeași oră; `absent` și `closed` = perechea rămâne fără loc (profesor absent, sală închisă).
  */
-export interface Change { line: number; decision: string; kind: 'recovery' | 'room'; pair: string; from: Spot | null; to: Spot; reason: string }
+export interface Change { line: number; decision: string; kind: 'place' | 'room' | 'absent' | 'closed'; pair: string; from: Spot | null; to: Spot | null; reason: string }
+/** O sală închisă sau un profesor absent, între două date inclusiv (disruptions.csv). */
+export interface Disruption { line: number; decision: string; kind: 'closure' | 'absence'; target: string; from: string; to: string; reason: string }
+/** Un eveniment adăugat în orar (events.csv); `fixed` = nu se mută, decât dacă i se închide sala (D19). */
+export interface EventRow {
+  line: number; decision: string; title: string; teachers: string[]; units: string[]; roomTypes: RoomKind[]; students: number;
+  date: string; period: number; length: number; room: string; fixed: boolean;
+}
+/** Toate deciziile luate peste orarul de bază. Rândurile aceleiași decizii se aplică și se anulează împreună. */
+export interface Ledger { changes: Change[]; disruptions: Disruption[]; events: EventRow[] }

@@ -3,7 +3,7 @@
 // Specificația pentru oameni: info_pack/docs/data-format.md §7. Pur; scrierea este în io.ts.
 
 import { toCsv } from '../data/csv.ts';
-import type { Change, Placement, SemesterData, Spot } from './types.ts';
+import type { Ledger, Placement, SemesterData, Spot } from './types.ts';
 
 export const SEMESTER_FORMAT = 'room-allocation/semester';
 export const SEMESTER_VERSION = 3;
@@ -21,9 +21,15 @@ export const SEMESTER_COLUMNS = {
 } as const;
 export const TIMETABLE_FILE = 'timetable.csv';
 export const TIMETABLE_COLUMNS = ['series', 'weekday', 'period', 'parity', 'room'] as const;
-/** Schimbările față de orarul de bază (etapa 4); changes.json spune pentru ce orar au fost făcute. */
+/** Deciziile luate peste orarul de bază (etapa 4); changes.json spune pentru ce orar au fost făcute. */
 export const CHANGES_FILE = 'changes.csv';
-export const CHANGES_COLUMNS = ['decision', 'kind', 'pair', 'from_date', 'from_period', 'from_room', 'to_date', 'to_period', 'to_room', 'reason'] as const;
+export const DISRUPTIONS_FILE = 'disruptions.csv';
+export const EVENTS_FILE = 'events.csv';
+export const LEDGER_COLUMNS = {
+  [CHANGES_FILE]: ['decision', 'kind', 'pair', 'from_date', 'from_period', 'from_room', 'to_date', 'to_period', 'to_room', 'reason'],
+  [DISRUPTIONS_FILE]: ['decision', 'kind', 'target', 'from', 'to', 'reason'],
+  [EVENTS_FILE]: ['decision', 'title', 'teachers', 'units', 'room_types', 'students', 'date', 'period', 'length', 'room', 'fixed'],
+} as const;
 
 /** Fișierele, în ordinea scrierii; `semester.json` este ultimul. */
 export function serializeSemester(d: SemesterData, source: { file: string; sha256: string }): [name: string, content: string][] {
@@ -44,7 +50,11 @@ export function serializeSemester(d: SemesterData, source: { file: string; sha25
 export const serializeTimetable = (list: readonly Omit<Placement, 'line'>[]): string =>
   toCsv(TIMETABLE_COLUMNS, list.map((p) => [p.series, p.weekday, p.period, p.parity, p.room]));
 
-export const serializeChanges = (list: readonly Omit<Change, 'line'>[]): string => {
+export function serializeLedger(l: Ledger): [name: string, content: string][] {
   const spot = (s: Spot | null) => [s?.date, s?.period, s?.room];
-  return toCsv(CHANGES_COLUMNS, list.map((c) => [c.decision, c.kind, c.pair, ...spot(c.from), ...spot(c.to), c.reason]));
-};
+  return [
+    [CHANGES_FILE, toCsv(LEDGER_COLUMNS[CHANGES_FILE], l.changes.map((c) => [c.decision, c.kind, c.pair, ...spot(c.from), ...spot(c.to), c.reason]))],
+    [DISRUPTIONS_FILE, toCsv(LEDGER_COLUMNS[DISRUPTIONS_FILE], l.disruptions.map((x) => [x.decision, x.kind, x.target, x.from, x.to, x.reason]))],
+    [EVENTS_FILE, toCsv(LEDGER_COLUMNS[EVENTS_FILE], l.events.map((e) => [e.decision, e.title, e.teachers.join(';'), e.units.join(';'), e.roomTypes.join(';'), e.students, e.date, e.period, e.length, e.room, e.fixed]))],
+  ];
+}

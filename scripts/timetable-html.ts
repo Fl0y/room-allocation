@@ -4,7 +4,7 @@
 import { WEEKDAYS, type Placement, type SemesterData } from '../src/semester/types.ts';
 import { esc } from './report-html.ts';
 
-const ACTIVITY = { lecture: 'curs', seminar: 'seminar', lab: 'laborator', sport: 'sport' } as const;
+const ACTIVITY = { lecture: 'curs', seminar: 'seminar', lab: 'laborator', sport: 'sport', event: 'eveniment' } as const;
 const PARITY = { all: '', odd: 'impar', even: 'par' } as const;
 const STYLE = `<style>
 .tt{table-layout:fixed}.tt th:first-child,.tt td:first-child{width:2.2rem}.tt td{border:1px solid var(--line);height:2.4rem}
