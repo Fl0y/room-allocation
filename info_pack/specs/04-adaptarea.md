@@ -1,6 +1,6 @@
 # Etapa 4 — Recuperările și adaptarea orarului
 
-**Statut:** aprobată de autor la 02.01.2027 (D62). Părțile A și B sunt implementate (cifrele: `results.md` §11–§12); partea C urmează.
+**Statut:** aprobată de autor la 02.01.2027 (D62). Părțile A, B și C sunt implementate (cifrele: `results.md` §11–§13; literatura: `literature.md` §4.1).
 **Decizii legate:** D06, D18–D20, D29, D31, D54, D56, D60–D62, P19. Contribuie la O24.
 
 ## 1. Obiectivul

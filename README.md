@@ -40,6 +40,7 @@ npm run semester:import         # Excelul facultății → datele semestrului (s
 npm run semester:plan           # generează orarul semestrului (≈1 min; necesită Docker) și raportul plan.html
 npm run semester:check          # verifică orarul semestrului (timetable.csv sau alt fișier: -- <cale.csv>)
 npm run semester:adapt -- --close S-1 --from 2026-09-21 --to 2026-10-16  # sală închisă (sau --absent P-001, --event …; --dry = probă)
+npm run semester:compare        # metodele de reparare după o sală închisă, față de optim (necesită Docker; câteva minute)
 npm run semester:recover        # perechile fără loc și propunerile (-- --accept <perechea>=<data>/<nr>, -- --undo C-001)
 npm run week -- synthetic       # orarul + cereri suplimentare, comparația strategiilor (sau: real)
 npm run interval -- synthetic   # Lotul 4: ora fixă vs. interval fără / cu criteriul ferestrelor (sau: real)
@@ -91,8 +92,8 @@ Fără autentificare (D37); răspunsuri JSON; erorile au forma `{ "error": { "co
 src/engine/      motorul de alocare (independent de interfață și BD)
 src/scenarios/   scenariile demonstrative (date sintetice) și rularea lor
 src/data/        formatul intern al datelor: citire, validare, construirea săptămânii (Lotul 3)
-src/semester/    datele semestrului din Excel, seriile, verificatorul orarului (etapele 1–2, D59, D60), pornirea planificatorului (etapa 3, D61), recuperările și adaptarea (etapa 4, D62)
-planner/         solverul planificatorului: Python și OR-Tools CP-SAT, în container
+src/semester/    datele semestrului din Excel, seriile, verificatorul orarului (etapele 1–2, D59, D60), pornirea planificatorului (etapa 3, D61), recuperările, adaptarea și comparația lor cu optimul (etapa 4, D62)
+planner/         solverul planificatorului și al reparării: Python și OR-Tools CP-SAT, în container
 src/db/          baza de date: conexiunea, migrațiile, citirea/scrierea, serviciul și operațiile tranzacționale (Loturile 5–6)
 src/api/         API-ul: validarea și logica rutelor, independentă de Next.js (Lotul 6a)
 app/             aplicația Next.js: paginile (profesor, studenți, administrator) și rutele API (Lotul 6)

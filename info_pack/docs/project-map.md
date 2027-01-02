@@ -76,6 +76,7 @@ Actualizat: 10.12.2026.
 | Fișier | Rol |
 |---|---|
 | `planner.py` | **Modelul** OR-Tools CP-SAT: regulile, criteriile pe rând, alegerea sălii concrete; JSON la intrare și la ieșire |
+| `repair.py` | Etapa 4, partea C: **optimul reparării** după o sală închisă; criteriile pe rând, în ordinea cerută |
 | `Dockerfile`, `requirements.txt` | Imaginea solverului, cu versiunea fixată |
 
 ### `src/semester/` — datele semestrului, planificarea și adaptarea orarului (etapele 1–4, D59–D62)
@@ -98,6 +99,7 @@ Actualizat: 10.12.2026.
 | `places.ts` | Etapa 4: **locurile posibile pentru o pereche**: legătura cu motorul din `src/engine/` și regulile pe care el nu le cunoaște |
 | `recover.ts` | Etapa 4: propunerile pentru perechile fără loc; același loc pentru o serie întreagă |
 | `adapt.ts` | Etapa 4: sală închisă, profesor absent, eveniment nou |
+| `optimum.ts` | Etapa 4, partea C: cererea către solverul reparării, aplicarea răspunsului, măsurile comune ale metodelor |
 | `ledger.ts` | Etapa 4: deciziile pe disc; o decizie se scrie doar dacă orarul rezultat trece verificatorul |
 | `verify-changes.ts` | Etapa 4: verificatorul orarului cu schimbările aplicate; nu folosește restul etapei 4 sau motorul |
 | `import.ts` | Fluxul complet, fără disc: foi → verificare → date |
@@ -185,6 +187,8 @@ Actualizat: 10.12.2026.
 | `fixtures/mini/dataset.json`, `fixtures/mini/rooms.csv`, `fixtures/mini/units.csv`, `fixtures/mini/teachers.csv`, `fixtures/mini/courses.csv`, `fixtures/mini/assignments.csv`, `fixtures/mini/timetable.csv` | **Exemplul mic fictiv** în formatul intern: datele pe care rulează testele fără folderul extern; servește și ca model al formatului |
 | `semester/calendar.test.ts` | Calendarul toamnei 2026; anii în care 1 septembrie cade în weekend |
 | `planner/planner.plantest.ts` | Etapa 3, cu solverul real (`npm run test:planner`): fiecare criteriu, optimul, datele fără soluție, comanda |
+| `planner/repair.plantest.ts` | Etapa 4, partea C: optimul reparării față de căutarea exhaustivă și de euristici, comanda de comparație |
+| `planner/exhaustive-repair.ts` | Căutarea exhaustivă a celei mai bune reparări pe date foarte mici, referință independentă |
 | `planner/exhaustive.ts` | Căutarea exhaustivă a optimului pe date foarte mici, referință independentă |
 | `semester/series.test.ts` | Etapa 2: împărțirea în serii și datele concrete din toamna 2026 |
 | `semester/verify.test.ts` | Etapa 2: citirea formatului și fiecare regulă a verificatorului |
@@ -224,6 +228,7 @@ Actualizat: 10.12.2026.
 | `semester-check.ts` | `npm run semester:check` (sau `-- <cale.csv>`) | `timetable.csv` → conflictele, recuperările și ocuparea; raportul `reports/timetable.html` |
 | `semester-recover.ts` | `npm run semester:recover` (sau `-- --accept <perechea>=<data>/<nr>`, `--undo C-001`, `--from <data>`) | Perechile fără loc și propunerile; acceptarea și anularea deciziilor; raportul `reports/recoveries.html` |
 | `semester-adapt.ts` | `npm run semester:adapt -- --close <sala>`, `--absent <profesorul>` (cu `--from`, `--to`) sau `--event <titlul>`; `--dry` = probă | Schimbarea și urmările ei, în `changes.csv`, `disruptions.csv`, `events.csv` |
+| `semester-compare.ts` | `npm run semester:compare` (opțional `--generate 2,3`, `--weeks`, `--rooms`, `--from`) | Comparația metodelor de reparare cu optimul: `reports/compare.html` și `.json`; orarele generate, în `synthetic/semester-variants/` |
 | `week.ts` | `npm run week -- synthetic` (sau `real`) | Măsurătorile de bază și comparația strategiilor, în `room-allocation-data/<secțiune>/reports/` |
 | `interval.ts` | `npm run interval -- synthetic` (sau `real`) | Lotul 4c: ora fixă vs. interval fără / cu criteriul ferestrelor, în `room-allocation-data/<secțiune>/reports/` |
 | `db-migrate.ts` | `npm run db:migrate` | Aplică migrațiile pe baza de date |

@@ -4,6 +4,7 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import type { PlanOptions, PlanResponse } from './plan.ts';
+import type { RepairRequest, RepairResponse } from './optimum.ts';
 import type { SemesterData } from './types.ts';
 
 const IMAGE = 'room-allocation-planner';
@@ -28,4 +29,9 @@ export const buildSolver = (): Promise<string> => docker(['build', '-q', '-t', I
 
 export async function runSolver(data: SemesterData, options: PlanOptions): Promise<PlanResponse> {
   return JSON.parse(await docker(['run', '--rm', '-i', '--network', 'none', IMAGE], JSON.stringify({ data, ...options }))) as PlanResponse;
+}
+
+/** Optimul reparării după o închidere (planner/repair.py). */
+export async function runRepair(request: RepairRequest & Omit<PlanOptions, 'workers'>): Promise<RepairResponse> {
+  return JSON.parse(await docker(['run', '--rm', '-i', '--network', 'none', IMAGE, 'python', 'repair.py'], JSON.stringify(request))) as RepairResponse;
 }
