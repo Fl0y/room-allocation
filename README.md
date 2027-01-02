@@ -39,6 +39,7 @@ npm run data:check -- synthetic # raportul de validare (sau: real)
 npm run semester:import         # Excelul facultății → datele semestrului (synthetic/semester/) și raportul
 npm run semester:plan           # generează orarul semestrului (≈1 min; necesită Docker) și raportul plan.html
 npm run semester:check          # verifică orarul semestrului (timetable.csv sau alt fișier: -- <cale.csv>)
+npm run semester:recover        # perechile pierdute și propunerile de recuperare (-- --accept <perechea>=<data>/<nr>, -- --undo C-001)
 npm run week -- synthetic       # orarul + cereri suplimentare, comparația strategiilor (sau: real)
 npm run interval -- synthetic   # Lotul 4: ora fixă vs. interval fără / cu criteriul ferestrelor (sau: real)
 
@@ -89,7 +90,7 @@ Fără autentificare (D37); răspunsuri JSON; erorile au forma `{ "error": { "co
 src/engine/      motorul de alocare (independent de interfață și BD)
 src/scenarios/   scenariile demonstrative (date sintetice) și rularea lor
 src/data/        formatul intern al datelor: citire, validare, construirea săptămânii (Lotul 3)
-src/semester/    datele semestrului din Excel, seriile, verificatorul orarului (etapele 1–2, D59, D60), pornirea planificatorului (etapa 3, D61)
+src/semester/    datele semestrului din Excel, seriile, verificatorul orarului (etapele 1–2, D59, D60), pornirea planificatorului (etapa 3, D61), recuperările (etapa 4, D62)
 planner/         solverul planificatorului: Python și OR-Tools CP-SAT, în container
 src/db/          baza de date: conexiunea, migrațiile, citirea/scrierea, serviciul și operațiile tranzacționale (Loturile 5–6)
 src/api/         API-ul: validarea și logica rutelor, independentă de Next.js (Lotul 6a)
@@ -103,7 +104,7 @@ tests/oracle/    oracolul exhaustiv (independent de căutarea motorului)
 tests/support/   generatorul de instanțe mici aleatoare, cu seed
 tests/sim/       generatoarele, simulatorul, săptămâna
 tests/data/      formatul intern
-tests/semester/  datele semestrului: calendarul, verificările, conversia, seriile, verificatorul
+tests/semester/  datele semestrului: calendarul, verificările, conversia, seriile, verificatorul, recuperările
 tests/fixtures/  exemplul mic fictiv în formatul intern (testele nu depind de folderul extern)
 tests/db/        testele pe baza de date reală (npm run test:db)
 tests/demo/      logica demo-ului

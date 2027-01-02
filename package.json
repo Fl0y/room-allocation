@@ -19,6 +19,7 @@
     "semester:import": "node scripts/semester-import.ts",
     "semester:plan": "node scripts/semester-plan.ts",
     "semester:check": "node scripts/semester-check.ts",
+    "semester:recover": "node scripts/semester-recover.ts",
     "week": "node scripts/week.ts",
     "interval": "node scripts/interval.ts",
     "db:up": "docker compose up -d --wait db",

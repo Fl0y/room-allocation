@@ -168,11 +168,11 @@ Anul de învățământ este o valoare din fișier, nu data calculatorului, iar 
 
 ## 7. Formatul semestrului (`npm run semester:import`, D59, D60)
 
-`room-allocation/semester`, versiunea 2 (2 = seriile și orarul), în `room-allocation-data/synthetic/semester/`. Codul: `src/semester/`; specificațiile: `info_pack/specs/01-date-semestru.md` și `02-saptamani-pare-impare.md`. Fișierele se generează din Excel și nu se modifică de mână. Listele se separă cu `;`.
+`room-allocation/semester`, versiunea 3 (2 = seriile și orarul; 3 = sâmbetele de recuperare), în `room-allocation-data/synthetic/semester/`. Codul: `src/semester/`; specificațiile: `info_pack/specs/01-date-semestru.md` și `02-saptamani-pare-impare.md`. Fișierele se generează din Excel și nu se modifică de mână. Listele se separă cu `;`.
 
 | Fișier | Coloane |
 |---|---|
-| `semester.json` | `format`, `version`, `academicYear`, `semester`, `options`, `source` (numele și SHA-256 ale fișierului Excel) |
+| `semester.json` | `format`, `version`, `academicYear`, `semester`, `options`, `saturdays` (sâmbetele permise pentru recuperări, goală dacă opțiunea „Sâmbăta” este „nu”), `source` (numele și SHA-256 ale fișierului Excel) |
 | `rooms.csv` | `id`, `type` (`auditorium`, `seminar`, `lab`, `sport`), `capacity`, `computers`, `projector`, `board` |
 | `units.csv` | `id`, `kind` (`flux`, `group`, `subgroup`), `parent`, `size` (doar pe unitatea cea mai mică, D21), `name` |
 | `teachers.csv` | `id`, `unavailable_days` (1 = luni … 5 = vineri) |
@@ -183,6 +183,8 @@ Anul de învățământ este o valoare din fișier, nu data calculatorului, iar 
 | `calendar.csv` | `date`, `week`, `parity` (`odd`, `even`), `weekday`, `study`, `reason` (motivul, dacă nu e zi de studii) |
 
 **Orarul**, `timetable.csv`, stă în același folder, dar nu se scrie la import: îl produce planificatorul (`npm run semester:plan`, D61), împreună cu `timetable.json`, urma rulării (datele folosite, solverul, timpul, seed-ul, valorile criteriilor). Coloanele: `series`, `weekday` (1–5), `period`, `parity` (`all`, `odd`, `even`), `room`; fiecare serie apare o singură dată. O serie primește primele zile de studii potrivite din calendar; ce nu mai încape este de recuperat.
+
+**Schimbările**, `changes.csv`, sunt scrise de `npm run semester:recover` (D62), împreună cu `changes.json` (SHA-256 al orarului pentru care au fost făcute; pentru alt orar nu se aplică). Coloanele: `decision` (`C-001`; rândurile aceleiași decizii se anulează împreună), `kind` (`recovery` = pereche pierdută care primește un loc; `room` = altă sală, la aceeași oră), `pair` (`<seria>@<data din orarul de bază>`), `from_date`, `from_period`, `from_room` (goale la `recovery`), `to_date`, `to_period`, `to_room`, `reason`. Rândurile se aplică în ordine.
 
 `npm run semester:check` verifică orarul (sau alt fișier, dat ca argument) față de datele semestrului și scrie `reports/timetable.html` și `.json`. Codurile problemelor: `MISSING`, `DUPLICATE`, `SERIES`, `PARITY`, `WEEKDAY`, `PERIOD`, `ROOM`, `ROOM_TYPE`, `CAPACITY`, `COMPUTERS`, `UNAVAILABLE`, `ROOM_CLASH`, `TEACHER_CLASH`, `UNIT_CLASH`, `DAY_LIMIT`, `BLOCK_SPLIT`, `BLOCK_ROOM`, plus `COLUMNS` și `VALUE` la citire.
 

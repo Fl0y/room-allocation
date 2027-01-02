@@ -17,6 +17,12 @@ export function firstStudyDay(start: string, holidays: ReadonlyMap<string, strin
   return d;
 }
 
+/** Sâmbetele semestrului care nu sunt sărbători și nu cad înaintea începutului studiilor. */
+export function buildSaturdays(start: string, weeks: number, holidays: ReadonlyMap<string, string>): { date: string; week: number }[] {
+  const first = firstStudyDay(start, holidays);
+  return Array.from({ length: weeks }, (_, i) => ({ date: addDays(mondayOf(first), 7 * i + 5), week: i + 1 })).filter((d) => d.date > first && !holidays.has(d.date));
+}
+
 /** Zilele de luni până vineri ale primelor `weeks` săptămâni; săptămâna 1 este impară, chiar incompletă. */
 export function buildCalendar(start: string, weeks: number, holidays: ReadonlyMap<string, string>): CalendarDay[] {
   const first = firstStudyDay(start, holidays);

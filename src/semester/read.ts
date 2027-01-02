@@ -4,8 +4,8 @@
 
 import { parseCsv, type CsvRow } from '../data/csv.ts';
 import type { Issue } from '../data/format.ts';
-import { SEMESTER_COLUMNS, SEMESTER_FORMAT, SEMESTER_VERSION, TIMETABLE_COLUMNS, TIMETABLE_FILE } from './format.ts';
-import type { Options, Parity, Placement, RoomKind, SemesterActivity, SemesterData, SemesterUnit, Weekday } from './types.ts';
+import { CHANGES_COLUMNS, CHANGES_FILE, SEMESTER_COLUMNS, SEMESTER_FORMAT, SEMESTER_VERSION, TIMETABLE_COLUMNS, TIMETABLE_FILE } from './format.ts';
+import type { Change, Options, Parity, Placement, RoomKind, SemesterActivity, SemesterData, SemesterUnit, Weekday } from './types.ts';
 
 type CsvName = keyof typeof SEMESTER_COLUMNS;
 export type SemesterFiles = Partial<Record<CsvName | 'semester.json', string>>;
@@ -23,7 +23,7 @@ export function parseSemester(files: SemesterFiles): SemesterData {
     if (t === undefined) throw new Error(`lipsește ${name}; ${again}`);
     return t;
   };
-  const manifest = JSON.parse(text('semester.json')) as { format?: string; version?: number; academicYear: string; options: Options };
+  const manifest = JSON.parse(text('semester.json')) as { format?: string; version?: number; academicYear: string; options: Options; saturdays: SemesterData['saturdays'] };
   if (manifest.format !== SEMESTER_FORMAT || manifest.version !== SEMESTER_VERSION)
     throw new Error(`semester.json: formatul „${manifest.format}”, versiunea ${manifest.version}, nu „${SEMESTER_FORMAT}”, versiunea ${SEMESTER_VERSION}; ${again}`);
 
@@ -92,7 +92,7 @@ export function parseSemester(files: SemesterFiles): SemesterData {
     if (sum !== a.pairs) throw new Error(`series.csv: ${a.id} are ${sum} perechi în serii, nu ${a.pairs}; ${again}`);
   }
   return {
-    academicYear: manifest.academicYear, options: manifest.options, rooms, units, teachers, courses, assignments, series,
+    academicYear: manifest.academicYear, options: manifest.options, saturdays: manifest.saturdays, rooms, units, teachers, courses, assignments, series,
     programs: rows('programs.csv', (r) => ({ unit: r.ref('unit', unitIds)[0]!, weeks: r.int('weeks'), first: r.str('first_day'), last: r.str('last_day'), days: r.int('study_days') })),
     calendar: rows('calendar.csv', (r) => ({
       date: r.str('date'), week: r.int('week'), parity: r.pick('parity', ['odd', 'even'] as const), weekday: Number(r.pick('weekday', ['1', '2', '3', '4', '5'] as const)) as Weekday,
@@ -124,4 +124,21 @@ export function parseTimetable(text: string): { placements: Placement[]; issues:
     return [{ line, series: v.series!, weekday: Number(v.weekday), period: Number(v.period), parity: v.parity as Parity, room: v.room! }];
   });
   return { placements, issues };
+}
+
+/** Citește schimbările. Sunt scrise de program, deci o greșeală oprește citirea, cu linia ei. */
+export function parseChanges(text: string): Change[] {
+  const t = parseCsv(text);
+  if (t.header.join() !== CHANGES_COLUMNS.join()) throw new Error(`${CHANGES_FILE}: coloanele trebuie să fie ${CHANGES_COLUMNS.join(', ')}`);
+  return t.rows.map(({ line, values: v }) => {
+    const fail = (col: string): never => { throw new Error(`${CHANGES_FILE}, linia ${line}: valoare greșită la „${col}”: „${v[col]}”`); };
+    const spot = (at: 'from' | 'to') => ({
+      date: /^\d{4}-\d{2}-\d{2}$/.test(v[`${at}_date`]!) ? v[`${at}_date`]! : fail(`${at}_date`),
+      period: isInt(v[`${at}_period`]!) ? Number(v[`${at}_period`]) : fail(`${at}_period`),
+      room: v[`${at}_room`] || fail(`${at}_room`),
+    });
+    const kind = oneOf(['recovery', 'room'] as const, v.kind!) ? v.kind as Change['kind'] : fail('kind');
+    const empty = !v.from_date && !v.from_period && !v.from_room;
+    return { line, decision: v.decision || fail('decision'), kind, pair: v.pair || fail('pair'), from: empty ? null : spot('from'), to: spot('to'), reason: v.reason! };
+  });
 }

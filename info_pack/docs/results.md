@@ -26,6 +26,7 @@ Reguli:
 | API-ul și operațiile tranzacționale (Lotul 6a) | **Verificat** (teste pe PostgreSQL real, verificare HTTP) — §7 |
 | Paginile (Lotul 6b) | **Verificat** (Playwright, Chromium) — §8 |
 | Exportul .ics (Lotul 6c) | **Verificat** în mediul lui Claude, pe Mac și în Google Calendar (de autor) — §9 |
+| Recuperarea perechilor pierdute (etapa 4, partea A) | Corectitudinea **verificată**, cifrele **preliminare**, facultate inventată — §11 |
 | Validarea pe date reale (ITC 2019, D24; facultatea, 3B) | Nestudiat (V1) |
 
 ## 2. Verificarea motorului pe cazurile conflictuale (verificat)
@@ -272,3 +273,28 @@ Sursa: 27.12.2026, Mac (Apple Silicon, 10 nuclee, solverul în Docker cu 8 fire)
 - Pe trei fluxuri de anul I (`infa-1`, `cie-1`, `ti-1`; 66 de serii): 4 recuperări și 0 la toate celelalte criterii, **optim dovedit** în 8,6 secunde.
 
 **Corectitudinea optimului (verificat):** `npm run test:planner` compară planificatorul cu o căutare exhaustivă scrisă separat, pe 8 cazuri foarte mici (toate cele cinci criterii) și pe facultatea mică (primele două). În plus, o probă unică pe 81 de cazuri aleatoare: 74 cu exact aceleași valori la toate criteriile, 7 fără soluție după ambele, nicio diferență.
+
+## 11. Recuperarea perechilor pierdute (etapa 4, partea A, D62)
+
+Sursa: 02.01.2027, Mac, `npm run semester:recover`, pe orarul salvat al facultății fictive (`npm run semester:plan`, seed 1). Ramura `etapa/4a-recuperari`. **Preliminar:** un singur orar, al unei singure facultăți inventate. Comanda este deterministă pentru același orar.
+
+| Perechea pierdută | Locuri posibile, zile lucrătoare | Locuri posibile, sâmbăta | Ferestre la cel mai bun loc din timpul săptămânii |
+|---|---:|---:|---:|
+| Algebra liniară, curs comun | 28 | 63 | +4 |
+| Programarea calculatoarelor, curs comun | 28 | 63 | +4 |
+| Psihologie socială, curs comun | 34 | 63 | 0 |
+| Sisteme de operare, curs comun | 66 | 105 | 0 |
+| Informatica economică, curs comun | 73 | 105 | 0 |
+| Algoritmica grafurilor, laborator | 56 | 63 | 0 |
+| Management și guvernanță, curs | 60 | 63 | 0 |
+
+Locurile sunt numărate separat pentru fiecare pereche, doar după data pierdută. Dacă se acceptă mereu prima propunere:
+
+| Se aleg întâi | Perechi recuperate | Zile folosite | Ferestrele studenților pe semestru (înainte: 16) |
+|---|---:|---:|---:|
+| Zilele lucrătoare | 7 din 7 | 5 | 22 |
+| Sâmbetele | 7 din 7 | 2 | 16 |
+
+Nicio altă pereche nu a trebuit mutată în aceste două variante. Ele nu sunt optime: perechile se aleg una câte una.
+
+**Corectitudinea (verificat):** în `tests/semester/recover.test.ts`, pe variante ale facultății mici, locurile fără mutări și ferestrele lor coincid cu încercarea fiecărei zile, perechi și săli. O probă unică pe facultatea fictivă: toate cele 870 de propuneri sunt corecte, iar pe o treime din zile încercarea tuturor locurilor nu a găsit nicio diferență.

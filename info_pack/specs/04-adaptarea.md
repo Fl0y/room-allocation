@@ -1,7 +1,7 @@
 # Etapa 4 — Recuperările și adaptarea orarului
 
-**Statut:** propusă; implementarea cere aprobarea autorului. Întrebările sunt în §9.
-**Decizii legate:** D06, D18–D20, D29, D31, D54, D56, D60, D61, P19. Contribuie la O24.
+**Statut:** aprobată de autor la 02.01.2027 (D62). Partea A este implementată (cifrele: `results.md` §11); părțile B și C urmează.
+**Decizii legate:** D06, D18–D20, D29, D31, D54, D56, D60–D62, P19. Contribuie la O24.
 
 ## 1. Obiectivul
 
@@ -134,9 +134,9 @@ Perechile consecutive ale aceleiași activități se transmit motorului ca un bl
 
 **Pentru toate:** aceleași date de intrare dau același rezultat (în afara solverului), iar verificările existente trec neschimbate.
 
-## 9. Întrebări pentru autor
+## 9. Confirmat de autor (D62)
 
-| # | Întrebarea | Propunerea |
+| # | Întrebarea | Răspunsul |
 |---|---|---|
 | 1 | Ce se propune întâi la recuperări: o zi lucrătoare, chiar dacă apare o fereastră, sau sâmbăta? | Întâi zilele lucrătoare, cu cele mai puține ferestre. Sâmbetele se arată mereu alături, iar omul alege. În fișierul Excel, opțiunea „Sâmbăta” trece din „nu” în „recuperări” |
 | 2 | Până când se poate recupera o pereche? | După data pierdută și până la sfârșitul semestrului acelor grupe |

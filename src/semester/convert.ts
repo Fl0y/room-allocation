@@ -1,6 +1,6 @@
 // Conversia în formatul semestrului (specificația etapei 1, §4). Presupune date verificate (check.ts).
 
-import { buildCalendar, firstStudyDay } from './calendar.ts';
+import { buildCalendar, buildSaturdays, firstStudyDay } from './calendar.ts';
 import { unitSizes } from './load.ts';
 import { buildSeries } from './series.ts';
 import type { FacultyInput, ProgramSpan, SemesterAssignment, SemesterData, SemesterUnit } from './types.ts';
@@ -12,7 +12,8 @@ export function convertFaculty(f: FacultyInput): SemesterData {
   const sizes = unitSizes(f.groups);
   const units: SemesterUnit[] = [];
   const programs: ProgramSpan[] = [];
-  const calendar = buildCalendar(f.options.start, Math.max(...f.calendar.map((c) => c.weeks)), holidays);
+  const weeksMax = Math.max(...f.calendar.map((c) => c.weeks));
+  const calendar = buildCalendar(f.options.start, weeksMax, holidays);
   const first = firstStudyDay(f.options.start, holidays);
   for (const p of f.programs)
     for (let y = 1; y <= p.years; y++) {
@@ -46,5 +47,6 @@ export function convertFaculty(f: FacultyInput): SemesterData {
     series: buildSeries(assignments),
     programs,
     calendar,
+    saturdays: f.options.saturday === 'nu' ? [] : buildSaturdays(f.options.start, weeksMax, holidays),
   };
 }
