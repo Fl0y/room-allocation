@@ -28,6 +28,7 @@ Reguli:
 | Exportul .ics (Lotul 6c) | **Verificat** în mediul lui Claude, pe Mac și în Google Calendar (de autor) — §9 |
 | Recuperarea perechilor pierdute (etapa 4, partea A) | Corectitudinea **verificată**, cifrele **preliminare**, facultate inventată — §11 |
 | Săli închise și profesori absenți (etapa 4, partea B) | Corectitudinea **verificată**, cifrele **preliminare**, facultate inventată — §12 |
+| Metodele de reparare față de optim; continuitatea săptămânală (etapa 4, partea C) | Optimul **verificat** (căutare exhaustivă pe cazuri mici), cifrele **preliminare**, facultate inventată — §13 |
 | Validarea pe date reale (ITC 2019, D24; facultatea, 3B) | Nestudiat (V1) |
 
 ## 2. Verificarea motorului pe cazurile conflictuale (verificat)
@@ -319,3 +320,49 @@ Sursa: 02.01.2027, Mac, pe orarul salvat al facultății fictive (seed 1), ramur
 Absența unui profesor o săptămână, adunat pe cei 26: 227 de perechi, toate recuperate după acceptarea primelor propuneri.
 
 **Corectitudinea (verificat):** verificatorul separat nu a găsit nicio problemă în niciunul dintre orarele rezultate, iar anularea unei închideri readuce exact orarul dinainte. În `tests/semester/adapt.test.ts`, locurile comune ale unei serii coincid cu încercarea tuturor locurilor, iar 13 feluri de orare stricate intenționat sunt respinse.
+
+## 13. Metodele de reparare față de optim (etapa 4, partea C, D62)
+
+Sursa: 02.01.2027, Mac, ramura `etapa/4c-masurare`, OR-Tools CP-SAT 9.15.6755. Cinci orare ale facultății fictive: cel salvat (seed 1) și patru generate cu `npm run semester:compare -- --generate 2,3,4,5`; apoi `npm run semester:compare` (circa 9 minute). Fiecare dintre cele 10 săli obișnuite, închisă pe rând din 21.09.2026, 2, 4 și 8 săptămâni: 150 de închideri. Toate cifrele sunt sume. **Preliminar:** cinci orare, dar ale aceleiași facultăți inventate. Orarele generate depind de calculator; SHA-256 al fiecăruia este în `reports/compare.json`, iar fișierele, în `synthetic/semester-variants/`.
+
+**La aceeași oră, motorul este optim.** În toate cele 150 de închideri, motorul (cel mult două mutări pentru o pereche) a păstrat exact câte perechi se pot păstra în total, cu același număr de mutări ca optimul. Limita de două mutări nu a costat nimic aici.
+
+**Locul nou al celorlalte perechi**, în săptămâna lor, luni–vineri. Toate metodele pornesc din aceeași situație.
+
+| | Fără loc ¹ | Locuri noi diferite ² | Alte perechi mutate | Ferestre în plus ³ |
+|---|---:|---:|---:|---:|
+| ***2 săptămâni*** (2147 afectate, 1280 fără sală la ora lor) | | | | |
+| Fiecare dată separat | 78 | 1159 | 15 | 652 |
+| Întâi seria întreagă (metoda actuală) | 84 | 768 | 17 | 910 |
+| Optimul, cu cât mai puține locuri noi | 77 | 761 | 26 | 845 |
+| Optimul, cu cât mai puține ferestre | 77 | 942 | 11 | 437 |
+| ***4 săptămâni*** (4186 afectate, 2526 fără sală la ora lor) | | | | |
+| Fiecare dată separat | 182 | 1584 | 53 | 1505 |
+| Întâi seria întreagă (metoda actuală) | 205 | 837 | 48 | 2436 |
+| Optimul, cu cât mai puține locuri noi | 177 | 786 | 129 | 2278 |
+| Optimul, cu cât mai puține ferestre | 177 | 1140 | 48 | 1092 |
+| ***8 săptămâni*** ⁴ (8032 afectate, 4456 fără sală la ora lor) | | | | |
+| Fiecare dată separat | 307 | 2218 | 69 | 2188 |
+| Întâi seria întreagă (metoda actuală) | 355 | 876 | 64 | 4306 |
+| Optimul, cu cât mai puține locuri noi | 300 | 802 | 833 | 4124 |
+| Optimul, cu cât mai puține ferestre | 300 | 1316 | 60 | 1557 |
+
+¹ În săptămâna lor; în aplicație, aceste perechi se pot pune și mai târziu sau sâmbăta. ² Zi, pereche și sală, adunate pe cele 796 de serii afectate. ³ Adunate pe toate grupele și subgrupele. ⁴ La o închidere din 50 (seed 2, sala L-2), optimul „cu cât mai puține locuri noi” nu este dovedit: din cele 833 de mutări ale rândului, 624 vin de la ea și nu sunt minime.
+
+Ordinea criteriilor: „locuri noi” = fără loc → locuri → mutări → ferestre; „ferestre” = fără loc → mutări → ferestre → locuri.
+
+**Compromisul** (4 săptămâni): cele mai puține ferestre, dacă la fiecare închidere se permit câteva locuri noi peste minim.
+
+| Locuri noi peste minim, la o închidere | 0 | 1 | 2 | 3 | 5 | fără limită |
+|---|---:|---:|---:|---:|---:|---:|
+| Ferestre în plus, în total | 2278 | 1945 | 1679 | 1482 | 1249 | 1092 |
+
+Observații, doar pentru aceste date:
+- Metoda „întâi seria întreagă” înjumătățește locurile noi față de „fiecare dată separat” (4 săptămâni: 837 față de 1584) și are cu 6% mai multe decât minimul (837 față de 786). Prețul: cu 62% mai multe ferestre și cu 28 de perechi fără loc mai mult decât minimul posibil.
+- Ferestrele vin mai ales din continuitatea cerută strict: chiar optimul cu cele mai puține locuri noi are 2278.
+- **Cea mai mare parte a prețului dispare cu puține locuri în plus:** cu cel mult 3 locuri noi peste minim la o închidere (cel mult 936 în total), optimul are 1482 de ferestre, sub „fiecare dată separat”, care folosește 1584 de locuri.
+- Tendința este aceeași în toate cele cinci orare (tabelele pe orare: `reports/compare.html`).
+
+**Corectitudinea (verificat):** în `tests/planner/repair.plantest.ts`, solverul dă exact valorile unei căutări exhaustive scrise separat, pe 24 de cazuri aleatoare foarte mici. În toate rulările, fiecare orar rezultat a trecut verificatorul etapei 4, valorile solverului au coincis cu cele măsurate din orar și nicio metodă nu a fost mai bună decât optimul dovedit.
+
+**Limite:** o singură facultate; o singură sală închisă odată, mereu de la aceeași dată; optimul poate face oricâte mutări, metodele cel mult două la o pereche; metodele nu au fost reglate după aceste rezultate.

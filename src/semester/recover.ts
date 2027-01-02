@@ -32,14 +32,17 @@ export interface Group { series: string; pairs: Pair[]; options: CommonOption[] 
 export class Recoveries {
   private readonly places: Places;
   private readonly from: string;
+  private readonly sameWeek: boolean;
 
-  constructor(state: State, from = '') {
+  /** `sameWeek` = doar perechile rămase fără sală și doar luni–vineri, în săptămâna lor (comparația din partea C). */
+  constructor(state: State, from = '', sameWeek = false) {
     this.places = new Places(state);
     this.from = from;
+    this.sameWeek = sameWeek;
   }
 
   pending(): Pair[] {
-    return this.places.pairs.filter((p) => !p.spot);
+    return this.places.pairs.filter((p) => !p.spot && (!this.sameWeek || p.lost!.cause === 'closed'));
   }
   list(): Recovery[] {
     return this.pending().map((p) => this.options(p));
@@ -53,7 +56,7 @@ export class Recoveries {
     const a = this.places.assignment(pair.assignment);
     const { cause, date: lost } = pair.lost!;
     const first = cause === 'closed' ? mondayOf(lost) : addDays(lost, 1);
-    const usable = (x: { date: string; week: number }) => x.week <= a.weeks && x.date >= first && x.date >= this.from;
+    const usable = (x: { date: string; week: number }) => x.week <= a.weeks && x.date >= first && x.date >= this.from && (!this.sameWeek || mondayOf(x.date) === first);
     const all = (dates: string[]) =>
       dates.flatMap((date) => this.places.periods().flatMap((period) => {
         const o = this.places.at(a, pair.id, date, period);
@@ -61,7 +64,7 @@ export class Recoveries {
         return { ...o, key: [Number(cause === 'closed' && mondayOf(date) !== mondayOf(lost)), ...o.key] };
       })).sort((x, y) => compareKeys(x.key, y.key));
     const { calendar, saturdays } = this.places.d;
-    return { pair, weekdays: all(calendar.filter((c) => c.study && usable(c)).map((c) => c.date)), saturdays: all(saturdays.filter(usable).map((c) => c.date)) };
+    return { pair, weekdays: all(calendar.filter((c) => c.study && usable(c)).map((c) => c.date)), saturdays: this.sameWeek ? [] : all(saturdays.filter(usable).map((c) => c.date)) };
   }
 
   /** Seriile cu cel puțin două perechi rămase fără sală: întâi se caută un singur loc pentru toate (D62). */
@@ -118,7 +121,7 @@ export interface PlacedAll { state: State; chosen: { pair: Pair; to: Spot; moves
  * Previzualizare: toate perechile fără loc, acceptând mereu prima propunere. Cu `together`, seriile primesc întâi un
  * loc comun. Ordinea: de la cele cu cele mai puține locuri, recalculate după fiecare alegere.
  */
-export function placeAll(d: SemesterData, placements: readonly Placement[], start: State, options: { prefer: 'weekdays' | 'saturdays'; together: boolean; from?: string }): PlacedAll {
+export function placeAll(d: SemesterData, placements: readonly Placement[], start: State, options: { prefer: 'weekdays' | 'saturdays'; together: boolean; from?: string; sameWeek?: boolean }): PlacedAll {
   const chosen: PlacedAll['chosen'] = [];
   let state = start;
   const add = (changes: Change[]) => {
@@ -128,13 +131,13 @@ export function placeAll(d: SemesterData, placements: readonly Placement[], star
   };
   if (options.together)
     for (;;) {
-      const next = new Recoveries(state, options.from).groups().filter((g) => g.options.length)
+      const next = new Recoveries(state, options.from, options.sameWeek).groups().filter((g) => g.options.length)
         .sort((x, y) => x.options.length - y.options.length || y.pairs.length - x.pairs.length || (x.series < y.series ? -1 : 1))[0];
       if (!next) break;
       add(acceptCommon(state.ledger, next.options[0]!));
     }
   for (;;) {
-    const open = new Recoveries(state, options.from).list();
+    const open = new Recoveries(state, options.from, options.sameWeek).list();
     const count = (r: Recovery) => r.weekdays.length + r.saturdays.length;
     const next = open.filter(count).sort((x, y) => count(x) - count(y) || (x.pair.id < y.pair.id ? -1 : 1))[0];
     if (!next) return { state, chosen, stuck: open.map((r) => r.pair) };

@@ -23,6 +23,19 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2027-01-02 — Etapa 4, partea C: metodele față de optim, literatura (D62)
+
+- Context / autorizare: partea C din specificația aprobată prin D62, după merge-ul părții B (PR #27). Etapa 4 este încheiată.
+- Decizii: niciuna nouă; propunerea P20, din rezultate.
+- Implementat: `planner/repair.py` (optimul reparării), `src/semester/optimum.ts` (cererea, aplicarea, măsurile), `scripts/semester-compare.ts`; în `recover.ts`, opțiunea `sameWeek`, folosită doar la comparație. Motorul, planificatorul orarului de bază, baza de date și interfața sunt neschimbate.
+- Rezultate: `results.md` §13. Literatura: `literature.md` §4.1.
+- Verificat (Mac, Claude Code): optimul față de o căutare exhaustivă pe 24 de cazuri; 150 de închideri, 149 cu optimul dovedit, niciun orar respins. `npm test` 354, `typecheck` fără erori, `test:planner` 50, `test:db` 49, `test:e2e` 5.
+- Limite: o singură facultate inventată; o singură sală închisă odată; trei lucrări apropiate nu sunt citite integral.
+- Commit: pe ramura `etapa/4c-masurare`.
+- Pasul următor: discuția despre partea vizuală (D59).
+
+---
+
 ## 2027-01-02 — Etapa 4, partea B: săli închise, absențe, evenimente (D62)
 
 - Context / autorizare: partea B din specificația aprobată prin D62, după merge-ul părții A (PR #26).
