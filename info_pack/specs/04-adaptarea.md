@@ -1,6 +1,6 @@
 # Etapa 4 — Recuperările și adaptarea orarului
 
-**Statut:** aprobată de autor la 02.01.2027 (D62). Partea A este implementată (cifrele: `results.md` §11); părțile B și C urmează.
+**Statut:** aprobată de autor la 02.01.2027 (D62). Părțile A și B sunt implementate (cifrele: `results.md` §11–§12); partea C urmează.
 **Decizii legate:** D06, D18–D20, D29, D31, D54, D56, D60–D62, P19. Contribuie la O24.
 
 ## 1. Obiectivul
@@ -87,7 +87,7 @@ Fiecare parte are PR-ul ei.
 
 ## 5. Cum se păstrează schimbările
 
-`timetable.csv` **nu se modifică**. Schimbările se scriu separat, în `synthetic/semester/changes.csv`, câte un rând pentru fiecare pereche: unde era, unde a ajuns, de ce. Orarul real al unei zile este orarul de bază plus schimbările. Astfel se vede oricând ce s-a schimbat și orice schimbare se poate anula.
+`timetable.csv` **nu se modifică**. Schimbările se scriu separat, în `synthetic/semester/changes.csv` (sălile închise și absențele în `disruptions.csv`, evenimentele în `events.csv`), câte un rând pentru fiecare pereche: unde era, unde a ajuns, de ce. Orarul real al unei zile este orarul de bază plus schimbările. Astfel se vede oricând ce s-a schimbat și orice schimbare se poate anula.
 
 Dacă orarul de bază se generează din nou, schimbările vechi nu i se mai potrivesc: sistemul observă asta și se oprește, fără să le aplice.
 

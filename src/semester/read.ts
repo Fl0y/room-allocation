@@ -4,8 +4,8 @@
 
 import { parseCsv, type CsvRow } from '../data/csv.ts';
 import type { Issue } from '../data/format.ts';
-import { CHANGES_COLUMNS, CHANGES_FILE, SEMESTER_COLUMNS, SEMESTER_FORMAT, SEMESTER_VERSION, TIMETABLE_COLUMNS, TIMETABLE_FILE } from './format.ts';
-import type { Change, Options, Parity, Placement, RoomKind, SemesterActivity, SemesterData, SemesterUnit, Weekday } from './types.ts';
+import { CHANGES_FILE, DISRUPTIONS_FILE, EVENTS_FILE, LEDGER_COLUMNS, SEMESTER_COLUMNS, SEMESTER_FORMAT, SEMESTER_VERSION, TIMETABLE_COLUMNS, TIMETABLE_FILE } from './format.ts';
+import type { Change, Disruption, Ledger, Options, Parity, Placement, RoomKind, SemesterActivity, SemesterData, SemesterUnit, Weekday } from './types.ts';
 
 type CsvName = keyof typeof SEMESTER_COLUMNS;
 export type SemesterFiles = Partial<Record<CsvName | 'semester.json', string>>;
@@ -126,19 +126,37 @@ export function parseTimetable(text: string): { placements: Placement[]; issues:
   return { placements, issues };
 }
 
-/** Citește schimbările. Sunt scrise de program, deci o greșeală oprește citirea, cu linia ei. */
-export function parseChanges(text: string): Change[] {
-  const t = parseCsv(text);
-  if (t.header.join() !== CHANGES_COLUMNS.join()) throw new Error(`${CHANGES_FILE}: coloanele trebuie să fie ${CHANGES_COLUMNS.join(', ')}`);
-  return t.rows.map(({ line, values: v }) => {
-    const fail = (col: string): never => { throw new Error(`${CHANGES_FILE}, linia ${line}: valoare greșită la „${col}”: „${v[col]}”`); };
-    const spot = (at: 'from' | 'to') => ({
-      date: /^\d{4}-\d{2}-\d{2}$/.test(v[`${at}_date`]!) ? v[`${at}_date`]! : fail(`${at}_date`),
-      period: isInt(v[`${at}_period`]!) ? Number(v[`${at}_period`]) : fail(`${at}_period`),
-      room: v[`${at}_room`] || fail(`${at}_room`),
+type LedgerFile = keyof typeof LEDGER_COLUMNS;
+/** Citește deciziile. Sunt scrise de program, deci o greșeală oprește citirea, cu fișierul și linia ei. */
+export function parseLedger(files: Partial<Record<LedgerFile, string>>): Ledger {
+  const rows = <T>(name: LedgerFile, make: (r: { line: number; v: Record<string, string>; fail: (col: string) => never; str: (c: string) => string; date: (c: string) => string; int: (c: string) => number; list: (c: string) => string[] }) => T): T[] => {
+    if (files[name] === undefined) return [];
+    const t = parseCsv(files[name]);
+    if (t.header.join() !== LEDGER_COLUMNS[name].join()) throw new Error(`${name}: coloanele trebuie să fie ${LEDGER_COLUMNS[name].join(', ')}`);
+    return t.rows.map(({ line, values: v }) => {
+      const fail = (col: string): never => { throw new Error(`${name}, linia ${line}: valoare greșită la „${col}”: „${v[col]}”`); };
+      return make({
+        line, v, fail, str: (c) => v[c] || fail(c), date: (c) => (/^\d{4}-\d{2}-\d{2}$/.test(v[c]!) ? v[c]! : fail(c)),
+        int: (c) => (isInt(v[c]!) ? Number(v[c]) : fail(c)), list: (c) => v[c]!.split(';').filter(Boolean),
+      });
     });
-    const kind = oneOf(['recovery', 'room'] as const, v.kind!) ? v.kind as Change['kind'] : fail('kind');
-    const empty = !v.from_date && !v.from_period && !v.from_room;
-    return { line, decision: v.decision || fail('decision'), kind, pair: v.pair || fail('pair'), from: empty ? null : spot('from'), to: spot('to'), reason: v.reason! };
-  });
+  };
+  return {
+    changes: rows(CHANGES_FILE, ({ line, v, fail, str, date, int }) => {
+      const spot = (at: 'from' | 'to') => (!v[`${at}_date`] && !v[`${at}_period`] && !v[`${at}_room`] ? null : { date: date(`${at}_date`), period: int(`${at}_period`), room: str(`${at}_room`) });
+      const kind = oneOf(['place', 'room', 'absent', 'closed'] as const, v.kind!) ? v.kind as Change['kind'] : fail('kind');
+      return { line, decision: str('decision'), kind, pair: str('pair'), from: spot('from'), to: spot('to'), reason: v.reason! };
+    }),
+    disruptions: rows(DISRUPTIONS_FILE, ({ line, v, fail, str, date }) => ({
+      line, decision: str('decision'), kind: oneOf(['closure', 'absence'] as const, v.kind!) ? v.kind as Disruption['kind'] : fail('kind'), target: str('target'), from: date('from'), to: date('to'), reason: v.reason!,
+    })),
+    events: rows(EVENTS_FILE, ({ line, v, fail, str, date, int, list }) => {
+      const types = list('room_types');
+      if (!types.length || !types.every((x) => oneOf(KINDS, x))) fail('room_types');
+      return {
+        line, decision: str('decision'), title: str('title'), teachers: list('teachers'), units: list('units'), roomTypes: types as RoomKind[], students: int('students'),
+        date: date('date'), period: int('period'), length: int('length'), room: str('room'), fixed: v.fixed === '1' ? true : v.fixed === '0' ? false : fail('fixed'),
+      };
+    }),
+  };
 }

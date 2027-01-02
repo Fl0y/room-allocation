@@ -99,7 +99,7 @@ Se bifează doar sarcinile efectiv finalizate și verificate. Structura feliilor
 - [x] **Etapa 3 — planificatorul** (D61; `info_pack/specs/03-planificatorul.md`): primul orar al semestrului, întâi pe trei fluxuri, apoi pe toată facultatea *(verificată pe Mac, 27.12.2026)*
 - [ ] **Etapa 4 — recuperările și adaptarea orarului** (D62; `info_pack/specs/04-adaptarea.md`)
   - [x] Partea A — recuperările: lista, propunerile, alegerea, anularea, verificatorul schimbărilor *(verificată pe Mac, 02.01.2027)*
-  - [ ] Partea B — săli închise, profesori absenți, evenimente
+  - [x] Partea B — săli închise, profesori absenți, evenimente; un singur loc pentru toată perioada *(verificată pe Mac, 02.01.2027)*
   - [ ] Partea C — compararea metodelor cu optimul; literatura despre continuitatea săptămânală
 - [ ] **După etapa 4: discuția despre partea vizuală** cu autorul (D59): un design mai potrivit, comod și simplu; abia apoi specificația interfeței
 

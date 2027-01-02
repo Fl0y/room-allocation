@@ -81,7 +81,8 @@ Reguli: cine introduce un termen nou îl adaugă aici în aceeași etapă (`docs
 - **Curs comun** — un curs ținut simultan, în aceeași sală, pentru grupe de la specialități diferite. *Unde:* P18. *Nu confunda cu:* flux (grupele aceleiași specialități și aceluiași an).
 - **Recuperare** — ținerea în altă zi a unei perechi pierdute (sărbătoare, săptămână incompletă). *Unde:* D56, D62, `npm run semester:recover`.
 - **Serie** — o pereche a unei activități care se repetă în același loc din orar (zi, pereche, sală): în fiecare săptămână, doar în cele impare sau doar în cele pare. *Unde:* D60, `series.csv`. *Nu confunda cu:* bloc (perechi consecutive în aceeași zi).
-- **Schimbare** — o abatere a unei perechi de la orarul de bază (recuperată în altă zi sau mutată în altă sală), cu motivul ei; orarul de bază rămâne neschimbat. *Unde:* D62, `changes.csv`. *Nu confunda cu:* mutare (doar sala, decisă de motor).
+- **Schimbare** — o abatere a unei perechi de la orarul de bază (pusă în altă zi, mutată în altă sală sau rămasă fără loc), cu motivul ei; orarul de bază rămâne neschimbat. *Unde:* D62, `changes.csv`. *Nu confunda cu:* mutare (doar sala, decisă de motor).
+- **Loc comun** — aceeași zi a săptămânii, pereche și sală pentru toate perechile unei serii rămase fără sală la o închidere. *Unde:* D62, `recover.ts`.
 - **Datele semestrului** — rezultatul verificat al citirii Excelului: activitățile de planificat, unitățile, sălile și calendarul; nu conține orarul. *Unde:* `src/semester/`, `data-format.md` §7. *Nu confunda cu:* formatul intern (săptămâna-tip).
 - **Săptămâna-tip** — o săptămână concretă (luni–vineri) în care se pune orarul; recurența nu este încă modelată. *Unde:* `dataset.json`.
 - **Cerere suplimentară** — o cerere generată peste orar în simulare: recuperare, consultație sau eveniment. *Unde:* `src/sim/week.ts`.

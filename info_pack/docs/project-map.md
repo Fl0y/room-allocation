@@ -94,9 +94,12 @@ Actualizat: 10.12.2026.
 | `plan.ts` | Planificatorul, partea fără Docker: fluxurile alese, măsurarea criteriilor, acceptarea rezultatului doar după verificare |
 | `solver.ts` | Construirea imaginii și pornirea solverului din `planner/`, fără rețea |
 | `verify.ts` | **Verificatorul orarului semestrial**, pe date concrete; independent de planificator |
-| `days.ts` | Etapa 4: fiecare pereche pe ziua ei concretă, aplicarea și anularea schimbărilor din `changes.csv` |
-| `recover.ts` | Etapa 4: **propunerile de recuperare**, cu motorul din `src/engine/` și regulile pe care el nu le cunoaște |
-| `verify-changes.ts` | Etapa 4: verificatorul orarului cu schimbările aplicate; nu folosește `days.ts`, `recover.ts` sau motorul |
+| `days.ts` | Etapa 4: fiecare pereche pe ziua ei concretă, evenimentele, aplicarea și anularea deciziilor |
+| `places.ts` | Etapa 4: **locurile posibile pentru o pereche**: legătura cu motorul din `src/engine/` și regulile pe care el nu le cunoaște |
+| `recover.ts` | Etapa 4: propunerile pentru perechile fără loc; același loc pentru o serie întreagă |
+| `adapt.ts` | Etapa 4: sală închisă, profesor absent, eveniment nou |
+| `ledger.ts` | Etapa 4: deciziile pe disc; o decizie se scrie doar dacă orarul rezultat trece verificatorul |
+| `verify-changes.ts` | Etapa 4: verificatorul orarului cu schimbările aplicate; nu folosește restul etapei 4 sau motorul |
 | `import.ts` | Fluxul complet, fără disc: foi → verificare → date |
 | `io.ts` | Citirea fișierului Excel, citirea semestrului și scrierea lui fără a strica versiunea anterioară |
 
@@ -186,6 +189,7 @@ Actualizat: 10.12.2026.
 | `semester/series.test.ts` | Etapa 2: împărțirea în serii și datele concrete din toamna 2026 |
 | `semester/verify.test.ts` | Etapa 2: citirea formatului și fiecare regulă a verificatorului |
 | `semester/recover.test.ts` | Etapa 4, partea A: propunerile față de încercarea tuturor locurilor, schimbările, anularea, fiecare regulă a verificatorului |
+| `semester/adapt.test.ts` | Etapa 4, partea B: închiderea fiecărei săli, absențele, evenimentele, locul comun, orarele stricate intenționat |
 | `semester/import.test.ts` | Etapa 1 pe facultatea mică: conversia, fiecare tip de eroare cu foaia și rândul, scrierea sigură |
 | `fixtures/semester/mini.xlsx` | Facultatea mică inventată (4 grupe), ca fișier Excel, pentru testele etapei 1 |
 | `fixtures/semester/mini-timetable.csv` | Un orar corect al facultății mici, pentru testele verificatorului |
@@ -218,7 +222,8 @@ Actualizat: 10.12.2026.
 | `semester-plan.ts` | `npm run semester:plan` (sau `-- --fluxes infa-1,cie-1`, `--seconds`, `--seed`) | Orarul semestrului: `timetable.csv`, `timetable.json` și raportul `reports/plan.html` |
 | `timetable-html.ts` | (folosit de `semester-plan.ts`) | Tabelele orarului pe grupe, profesori și săli |
 | `semester-check.ts` | `npm run semester:check` (sau `-- <cale.csv>`) | `timetable.csv` → conflictele, recuperările și ocuparea; raportul `reports/timetable.html` |
-| `semester-recover.ts` | `npm run semester:recover` (sau `-- --accept <perechea>=<data>/<nr>`, `--undo C-001`, `--from <data>`) | Propunerile de recuperare; deciziile în `changes.csv`; raportul `reports/recoveries.html` |
+| `semester-recover.ts` | `npm run semester:recover` (sau `-- --accept <perechea>=<data>/<nr>`, `--undo C-001`, `--from <data>`) | Perechile fără loc și propunerile; acceptarea și anularea deciziilor; raportul `reports/recoveries.html` |
+| `semester-adapt.ts` | `npm run semester:adapt -- --close <sala>`, `--absent <profesorul>` (cu `--from`, `--to`) sau `--event <titlul>`; `--dry` = probă | Schimbarea și urmările ei, în `changes.csv`, `disruptions.csv`, `events.csv` |
 | `week.ts` | `npm run week -- synthetic` (sau `real`) | Măsurătorile de bază și comparația strategiilor, în `room-allocation-data/<secțiune>/reports/` |
 | `interval.ts` | `npm run interval -- synthetic` (sau `real`) | Lotul 4c: ora fixă vs. interval fără / cu criteriul ferestrelor, în `room-allocation-data/<secțiune>/reports/` |
 | `db-migrate.ts` | `npm run db:migrate` | Aplică migrațiile pe baza de date |

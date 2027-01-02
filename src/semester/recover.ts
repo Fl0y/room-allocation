@@ -1,29 +1,12 @@
-// Recuperarea perechilor pierdute (specificația etapei 4, partea A; P19, D62). Propune zile, perechi și săli;
-// omul alege. Sala și eventualele mutări le decide motorul (src/engine/, neschimbat); aici se adaugă regulile
-// pe care motorul nu le cunoaște: zilele permise, limita pe zi, zilele indisponibile, activitățile cu doi profesori.
+// Un loc nou pentru perechile fără loc (specificația etapei 4; P19, D62): pierdute din cauza calendarului, a unui
+// profesor absent sau a unei săli închise. Aici se fac propunerile; omul alege.
 
-import { tryPlace } from '../engine/allocate.ts';
 import { compareKeys } from '../engine/score.ts';
-import type { ActivityType, Booking, Instance, Request, RoomType } from '../engine/types.ts';
-import { weekdayOf } from './calendar.ts';
-import { applyChanges, nextDecision } from './days.ts';
+import { addDays, mondayOf, weekdayOf } from './calendar.ts';
+import { addRows, nextDecision, type State } from './days.ts';
+import { Places, type Option } from './places.ts';
 import { LATE_PERIOD } from './plan.ts';
-import type { Change, Pair, SemesterAssignment, SemesterData, Spot } from './types.ts';
-
-/** Câte mutări ale altor perechi sunt permise (P04). */
-const MAX_MOVES = 2;
-
-export interface Option {
-  spot: Spot;
-  saturday: boolean;
-  /** Perechile care își schimbă sala, la aceeași oră, ca să facă loc. */
-  moves: { pair: string; from: Spot; to: Spot }[];
-  /** Câte ferestre se adaugă (negativ: dispar), adunate pe grupe și subgrupe. */
-  windows: number;
-  /** Grupele și subgrupele care vin în acea zi doar pentru această pereche. */
-  alone: string[];
-  key: (number | string)[];
-}
+import type { Change, Ledger, Pair, Placement, SemesterData, Spot } from './types.ts';
 
 export interface Recovery {
   pair: Pair;
@@ -32,144 +15,130 @@ export interface Recovery {
   saturdays: Option[];
 }
 
+/** Același loc din săptămână pentru mai multe perechi ale unei serii, rămase fără sală la aceeași închidere. */
+export interface CommonOption {
+  weekday: number;
+  period: number;
+  room: string;
+  /** Perechile care încap acolo și locul fiecăreia, în săptămâna ei. */
+  spots: { pair: Pair; to: Spot }[];
+  windows: number;
+  alone: number;
+  key: (number | string)[];
+}
+export interface Group { series: string; pairs: Pair[]; options: CommonOption[] }
+
+/** Propunerile pentru starea de acum. `from` = prima zi în care se mai poate pune ceva. */
 export class Recoveries {
-  readonly d: SemesterData;
-  readonly pairs: Pair[];
+  private readonly places: Places;
   private readonly from: string;
-  private readonly assignments: Map<string, SemesterAssignment>;
-  private readonly atoms: Map<string, string[]>;
-  private readonly unavailable: Map<string, readonly number[]>;
-  private readonly instance: Instance;
-  private readonly byDate: Map<string, Pair[]>;
 
-  /** `from` = prima zi în care se mai poate pune ceva; zilele dinaintea ei nu se modifică. */
-  constructor(d: SemesterData, pairs: Pair[], from = '') {
-    this.d = d;
-    this.pairs = pairs;
+  constructor(state: State, from = '') {
+    this.places = new Places(state);
     this.from = from;
-    this.assignments = new Map(d.assignments.map((a) => [a.id, a]));
-    this.unavailable = new Map(d.teachers.map((t) => [t.id, t.unavailable]));
-    const children = Map.groupBy(d.units.filter((u) => u.parent !== undefined), (u) => u.parent!);
-    const atomsOf = (u: string): string[] => children.get(u)?.flatMap((c) => atomsOf(c.id)) ?? [u];
-    this.atoms = new Map(d.assignments.map((a) => [a.id, [...new Set(a.units.flatMap(atomsOf))]]));
-    this.byDate = Map.groupBy(pairs.filter((p) => p.spot), (p) => p.spot!.date);
-    this.instance = {
-      grid: { periods: Array.from({ length: d.options.lastPeriod }, (_, i) => ({ index: i + 1, start: '', end: '' })) },
-      // motorul compară tipurile doar între ele, deci „sport” îi poate fi dat ca orice alt tip
-      rooms: d.rooms.map((r) => ({ ...r, type: r.type as RoomType })),
-      units: d.units.map(({ id, parent, size }) => ({ id, parent, size })),
-      dates: [],
-    };
   }
 
-  /** Perechile pierdute care nu au încă un loc, cu propunerile lor. */
+  pending(): Pair[] {
+    return this.places.pairs.filter((p) => !p.spot);
+  }
   list(): Recovery[] {
-    return this.pairs.filter((p) => !p.spot).map((p) => this.options(p));
+    return this.pending().map((p) => this.options(p));
   }
 
-  /** Locurile permise: după data pierdută, până la sfârșitul semestrului grupelor, doar în zile de studii sau sâmbete. */
+  /**
+   * Zilele permise: de studii sau sâmbete, până la sfârșitul semestrului grupelor. O pereche pierdută se pune după
+   * data ei; una rămasă fără sală, în orice zi a săptămânii ei (preferată) sau mai târziu.
+   */
   options(pair: Pair): Recovery {
-    const weeks = this.assignments.get(pair.assignment)!.weeks;
-    const usable = (x: { date: string; week: number }) => x.week <= weeks && x.date > pair.date && x.date >= this.from;
-    const periods = Array.from({ length: this.d.options.lastPeriod - this.d.options.firstPeriod + 1 }, (_, i) => this.d.options.firstPeriod + i);
-    const all = (dates: string[], saturday: boolean) =>
-      dates.flatMap((date) => periods.flatMap((period) => this.at(pair, date, period, saturday) ?? [])).sort((a, b) => compareKeys(a.key, b.key));
-    return {
-      pair,
-      weekdays: all(this.d.calendar.filter((c) => c.study && usable(c)).map((c) => c.date), false),
-      saturdays: all(this.d.saturdays.filter(usable).map((c) => c.date), true),
-    };
+    const a = this.places.assignment(pair.assignment);
+    const { cause, date: lost } = pair.lost!;
+    const first = cause === 'closed' ? mondayOf(lost) : addDays(lost, 1);
+    const usable = (x: { date: string; week: number }) => x.week <= a.weeks && x.date >= first && x.date >= this.from;
+    const all = (dates: string[]) =>
+      dates.flatMap((date) => this.places.periods().flatMap((period) => {
+        const o = this.places.at(a, pair.id, date, period);
+        if (typeof o === 'string' || Array.isArray(o)) return [];
+        return { ...o, key: [Number(cause === 'closed' && mondayOf(date) !== mondayOf(lost)), ...o.key] };
+      })).sort((x, y) => compareKeys(x.key, y.key));
+    const { calendar, saturdays } = this.places.d;
+    return { pair, weekdays: all(calendar.filter((c) => c.study && usable(c)).map((c) => c.date)), saturdays: all(saturdays.filter(usable).map((c) => c.date)) };
   }
 
-  private at(pair: Pair, date: string, period: number, saturday: boolean): Option | null {
-    const a = this.assignments.get(pair.assignment)!;
-    const mine = this.atoms.get(a.id)!;
-    const day = this.byDate.get(date) ?? [];
-    if (a.teachers.some((t) => this.unavailable.get(t)!.includes(weekdayOf(date)))) return null;
-    const load = new Map(mine.map((x) => [x, 0]));
-    for (const p of day) {
-      const b = this.assignments.get(p.assignment)!;
-      const shared = this.atoms.get(b.id)!.filter((x) => load.has(x));
-      if (p.spot!.period === period && (shared.length || b.teachers.some((t) => a.teachers.includes(t)))) return null;
-      for (const x of shared) load.set(x, load.get(x)! + 1);
-    }
-    if (Math.max(...load.values()) >= this.d.options.maxPairsPerDay) return null;
-
-    // aceeași activitate în aceeași zi: doar lipită de perechile ei și în aceeași sală (D60), fără mutări
-    const same = day.filter((p) => p.assignment === a.id);
-    const around = same.map((p) => p.spot!.period);
-    if (same.length && period !== Math.min(...around) - 1 && period !== Math.max(...around) + 1) return null;
-    const instance = same.length ? { ...this.instance, rooms: this.instance.rooms.filter((r) => r.id === same[0]!.spot!.room) } : this.instance;
-
-    const request: Request = { ...this.request(a), id: pair.id, date, start: period, length: 1, declaredStudents: a.students };
-    const placed = tryPlace(instance, { bookings: this.bookings(day), closures: [] }, request, 'score', same.length ? 0 : MAX_MOVES, false);
-    if (!placed.ok) return null;
-    const { evaluation: e, moves } = placed.plan;
-    const moved = moves.flatMap((m) => m.bookingId.split('+').map((id) => {
-      const from = day.find((p) => p.id === id)!.spot!;
-      return { pair: id, from, to: { ...from, room: m.to } };
-    }));
-    const alone = mine.filter((x) => load.get(x) === 0);
-    return {
-      spot: { date, period, room: placed.booking.roomId }, saturday, moves: moved, windows: e.windows, alone,
-      // D31 (mutări → săli rare → ferestre), apoi ca în D61: zile cu o singură pereche, perechi târzii; apoi cât mai curând
-      key: [moves.length, e.rarity, e.windows, alone.length, Number(period >= LATE_PERIOD), date, period],
-    };
+  /** Seriile cu cel puțin două perechi rămase fără sală: întâi se caută un singur loc pentru toate (D62). */
+  groups(): Group[] {
+    return [...Map.groupBy(this.pending().filter((p) => p.lost!.cause === 'closed'), (p) => p.series)]
+      .filter(([, pairs]) => pairs.length > 1)
+      .map(([series, pairs]) => ({ series, pairs, options: this.common(pairs) }));
   }
 
-  private request(a: SemesterAssignment) {
-    return {
-      teacher: a.teachers.join('+'), units: a.units, activity: (a.activity === 'sport' ? 'other' : a.activity) as ActivityType,
-      needs: { roomTypes: a.roomTypes as RoomType[], ...(a.minComputers ? { minComputers: a.students } : {}) },
-    };
-  }
-
-  /** Ziua, ca rezervări pentru motor; perechile consecutive ale aceleiași activități formează un bloc (D06). */
-  private bookings(day: readonly Pair[]): Booking[] {
-    const out: Booking[] = [];
-    for (const [id, list] of Map.groupBy(day, (p) => p.assignment)) {
-      const a = this.assignments.get(id)!;
-      let last: Booking | undefined;
-      for (const p of list.toSorted((x, y) => x.spot!.period - y.spot!.period)) {
-        const { period, room } = p.spot!;
-        if (last && last.start + last.length === period && last.roomId === room) {
-          last.id += `+${p.id}`;
-          last.length++;
-        } else out.push((last = { ...this.request(a), id: p.id, date: p.spot!.date, start: period, length: 1, students: a.students, roomId: room, status: 'movable' }));
+  /** Locurile comune care cuprind cel puțin două perechi, fără mutări; întâi cele care cuprind mai multe. */
+  common(pairs: readonly Pair[]): CommonOption[] {
+    const a = this.places.assignment(pairs[0]!.assignment);
+    const study = new Set(this.places.d.calendar.filter((c) => c.study && c.week <= a.weeks && c.date >= this.from).map((c) => c.date));
+    const out: CommonOption[] = [];
+    for (let weekday = 1; weekday <= 5; weekday++)
+      for (const period of this.places.periods()) {
+        const byRoom = new Map<string, { spots: CommonOption['spots']; windows: number; alone: number; rank: number }>();
+        for (const pair of pairs) {
+          const date = addDays(mondayOf(pair.lost!.date), weekday - 1);
+          const fit = study.has(date) ? this.places.fit(a, date, period) : '';
+          if (typeof fit === 'string') continue;
+          this.places.freeRooms(a, date, period).forEach((r, rank) => {
+            if (fit.room && fit.room !== r.id) return;
+            const x = byRoom.get(r.id) ?? { spots: [], windows: 0, alone: 0, rank: 0 };
+            x.spots.push({ pair, to: { date, period, room: r.id } });
+            x.windows += fit.windows;
+            x.alone += fit.alone.length;
+            x.rank += rank;
+            byRoom.set(r.id, x);
+          });
+        }
+        for (const [room, { rank, ...x }] of byRoom)
+          if (x.spots.length > 1) out.push({ weekday, period, room, ...x, key: [-x.spots.length, x.windows, x.alone, Number(period >= LATE_PERIOD), rank / x.spots.length, weekday, period, room] });
       }
-    }
-    return out;
+    return out.sort((x, y) => compareKeys(x.key, y.key));
   }
 }
 
-/** Schimbările unei recuperări acceptate: perechea recuperată, apoi perechile mutate ca să-i facă loc. */
-export function acceptOption(changes: readonly Change[], pair: Pair, o: Option): Change[] {
-  const decision = nextDecision(changes);
-  const line = changes.length + 2;
+/** Rândurile unui loc acceptat: perechea, apoi perechile mutate ca să-i facă loc. */
+export function acceptOption(ledger: Ledger, pair: Pair, o: Option): Change[] {
+  const decision = nextDecision(ledger);
   return [
-    { line, decision, kind: 'recovery', pair: pair.id, from: null, to: o.spot, reason: `recuperare: ${pair.lost}` },
-    ...o.moves.map((m, i): Change => ({ line: line + 1 + i, decision, kind: 'room', pair: m.pair, from: m.from, to: m.to, reason: `face loc pentru ${pair.id}` })),
+    { line: 0, decision, kind: 'place', pair: pair.id, from: null, to: o.spot, reason: `loc nou: ${pair.lost!.reason}` },
+    ...o.moves.map((m): Change => ({ line: 0, decision, kind: 'room', pair: m.pair, from: m.from, to: m.to, reason: `face loc pentru ${pair.id}` })),
   ];
 }
+export function acceptCommon(ledger: Ledger, o: CommonOption): Change[] {
+  const decision = nextDecision(ledger);
+  return o.spots.map(({ pair, to }) => ({ line: 0, decision, kind: 'place', pair: pair.id, from: null, to, reason: `loc nou: ${pair.lost!.reason}` }));
+}
 
+export interface PlacedAll { state: State; chosen: { pair: Pair; to: Spot; moves: number }[]; stuck: Pair[] }
 /**
- * Previzualizare: toate recuperările, acceptând mereu prima propunere. Începe cu perechea care are cele mai puține
- * locuri și recalculează după fiecare alegere.
+ * Previzualizare: toate perechile fără loc, acceptând mereu prima propunere. Cu `together`, seriile primesc întâi un
+ * loc comun. Ordinea: de la cele cu cele mai puține locuri, recalculate după fiecare alegere.
  */
-export function recoverAll(d: SemesterData, pairs: Pair[], changes: readonly Change[], prefer: 'weekdays' | 'saturdays', from = ''): { added: Change[]; chosen: { pair: Pair; option: Option }[]; stuck: Pair[] } {
-  const added: Change[] = [];
-  const chosen: { pair: Pair; option: Option }[] = [];
-  let now = pairs;
+export function placeAll(d: SemesterData, placements: readonly Placement[], start: State, options: { prefer: 'weekdays' | 'saturdays'; together: boolean; from?: string }): PlacedAll {
+  const chosen: PlacedAll['chosen'] = [];
+  let state = start;
+  const add = (changes: Change[]) => {
+    state = addRows(d, placements, state.ledger, { changes });
+    const moves = changes.filter((c) => c.kind === 'room').length;
+    for (const c of changes) if (c.kind === 'place') chosen.push({ pair: start.pairs.find((p) => p.id === c.pair)!, to: c.to!, moves });
+  };
+  if (options.together)
+    for (;;) {
+      const next = new Recoveries(state, options.from).groups().filter((g) => g.options.length)
+        .sort((x, y) => x.options.length - y.options.length || y.pairs.length - x.pairs.length || (x.series < y.series ? -1 : 1))[0];
+      if (!next) break;
+      add(acceptCommon(state.ledger, next.options[0]!));
+    }
   for (;;) {
-    const open = new Recoveries(d, now, from).list();
-    const next = open.filter((r) => r.weekdays.length + r.saturdays.length)
-      .sort((a, b) => a.weekdays.length + a.saturdays.length - b.weekdays.length - b.saturdays.length || (a.pair.id < b.pair.id ? -1 : 1))[0];
-    if (!next) return { added, chosen, stuck: open.map((r) => r.pair) };
-    const option = next[prefer][0] ?? next[prefer === 'weekdays' ? 'saturdays' : 'weekdays'][0]!;
-    const rows = acceptOption([...changes, ...added], next.pair, option);
-    added.push(...rows);
-    chosen.push({ pair: next.pair, option });
-    now = applyChanges(now, rows);
+    const open = new Recoveries(state, options.from).list();
+    const count = (r: Recovery) => r.weekdays.length + r.saturdays.length;
+    const next = open.filter(count).sort((x, y) => count(x) - count(y) || (x.pair.id < y.pair.id ? -1 : 1))[0];
+    if (!next) return { state, chosen, stuck: open.map((r) => r.pair) };
+    add(acceptOption(state.ledger, next.pair, next[options.prefer][0] ?? next[options.prefer === 'weekdays' ? 'saturdays' : 'weekdays'][0]!));
   }
 }
 
@@ -177,4 +146,9 @@ export function recoverAll(d: SemesterData, pairs: Pair[], changes: readonly Cha
 export function bestPerDay(list: readonly Option[], count: number): Option[] {
   const days = new Set<string>();
   return list.filter((o) => !days.has(o.spot.date) && days.add(o.spot.date)).slice(0, count);
+}
+
+/** Câte locuri diferite din săptămână primește fiecare serie (1 = mereu același). */
+export function placesPerSeries(list: readonly { pair: Pair; to: Spot }[]): Map<string, number> {
+  return new Map([...Map.groupBy(list, (x) => x.pair.series)].map(([s, l]) => [s, new Set(l.map(({ to }) => `${weekdayOf(to.date)}/${to.period}/${to.room}`)).size]));
 }

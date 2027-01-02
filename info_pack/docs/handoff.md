@@ -4,7 +4,7 @@ Fișierul descrie doar starea de acum; se rescrie la fiecare etapă încheiată 
 
 ## Obiectivul principal (D54, 26.12.2026)
 
-Generarea orarului pentru întregul semestru din datele facultății, apoi adaptarea lui online cu cât mai puține modificări. **Adaptarea există** (motorul V0/V1); din generare există **etapele 1–3**: datele semestrului, împărțirea pe săptămâni, verificatorul și **planificatorul**. Motorul lucrează acum și peste orarul generat, la recuperări (etapa 4, partea A); aplicația folosește încă orarul setului sintetic (D62).
+Generarea orarului pentru întregul semestru din datele facultății, apoi adaptarea lui online cu cât mai puține modificări. **Adaptarea există** (motorul V0/V1); din generare există **etapele 1–3**: datele semestrului, împărțirea pe săptămâni, verificatorul și **planificatorul**. Motorul lucrează acum și peste orarul generat, la recuperări, săli închise, absențe și evenimente (etapa 4); aplicația folosește încă orarul setului sintetic (D62).
 
 ## Ce există și ce e verificat
 
@@ -12,14 +12,14 @@ Generarea orarului pentru întregul semestru din datele facultății, apoi adapt
 - **Etapa 1 spre orarul semestrului (D59):** `npm run semester:import` citește `room-allocation-data/synthetic/input/facultate-fictiva.xlsx` (toamna 2026, valori confirmate prin D58) și scrie `synthetic/semester/`: 16 grupe, 187 de activități, 2797 de perechi; 0 erori. Codul: `src/semester/`; formatul: `data-format.md` §7.
 - **Etapa 2 (D60):** activitățile sunt împărțite în 261 de serii (`series.csv`), iar `npm run semester:check` verifică un orar semestrial (`timetable.csv`) pe date concrete. 
 - **Etapa 3 (D61):** `npm run semester:plan` generează în aproximativ un minut orarul facultății fictive (`timetable.csv`) și raportul `reports/plan.html`, cu tabele pe grupe, profesori și săli. Solverul (OR-Tools CP-SAT) stă în `planner/` și rulează în Docker. Cifrele: `results.md` §10.
-- **Etapa 4, partea A (D62):** `npm run semester:recover` arată cele 7 perechi pierdute și propune zile, perechi și săli; `--accept` și `--undo` scriu deciziile în `changes.csv`, iar `timetable.csv` nu se modifică. Nicio recuperare nu este încă aleasă de autor. Cifrele: `results.md` §11.
-- **Verificat pe Mac (02.01.2027, aceleași verificări ca `npm run verify`):** `npm test` 311, `typecheck` fără erori, `test:planner` 21, `test:db` 49, `test:e2e` 5; rulate și de CI pe fiecare PR.
+- **Etapa 4, părțile A și B (D62):** `npm run semester:adapt` înregistrează o sală închisă, un profesor absent sau un eveniment; ce se poate se mută la aceeași oră, restul rămâne fără loc. `npm run semester:recover` arată perechile fără loc (acum 7, pierdute din calendar) și propunerile, acceptă (`--accept`) și anulează (`--undo`). Deciziile stau în `changes.csv`, `disruptions.csv`, `events.csv`; `timetable.csv` nu se modifică. Autorul nu a luat încă nicio decizie pe datele facultății fictive. Cifrele: `results.md` §11–§12.
+- **Verificat pe Mac (02.01.2027, aceleași verificări ca `npm run verify`):** `npm test` 354, `typecheck` fără erori, `test:planner` 21, `test:db` 49, `test:e2e` 5; rulate și de CI pe fiecare PR.
 - **Mediul de lucru cu AI, pașii 1–2 (D47–D53):** `AGENTS.md` (regulile comune) + `CLAUDE.md` (doar Claude Code); fluxul Git cu PR-uri, `main` protejat pe GitHub (doar „Rebase and merge”, CI obligatoriu, ramurile șterse automat); hook-urile `guard.ts` (garanții) și `session-context.ts` (starea la pornire); skill-urile `/incepe`, `/issue`, `/verifica`, `/inchide-etapa`, `/sesiune-tematica`, `/rezultate`; issues cu etichete în engleză și două milestone-uri. Regulile pe subfoldere (#2): `AGENTS.md` + `CLAUDE.md` în `src/engine/`, `src/db/`, `app/`.
 
 ## Pasul următor
 
 1. Autorul discută noul obiectiv (D54) cu coordonatorul.
-2. **Etapa 4, partea B** (aprobată, D62): săli închise, profesori absenți, evenimente, după merge-ul părții A. Apoi partea C: compararea metodelor și literatura. De folosit: `days.ts` (orarul pe zile și schimbările), `verify-changes.ts`.
+2. **Etapa 4, partea C** (aprobată, D62), după merge-ul părții B: compararea a trei metode pe aceleași închideri (dată cu dată, întâi seria întreagă, optimul solverului) și literatura despre continuitatea săptămânală. De folosit: `placeAll` (`together: true/false`) și `placesPerSeries` din `recover.ts`.
 3. După etapa 4: discuția cu autorul despre partea vizuală (D59).
 4. În paralel sau după: mediul AI (#3–#6; #4, `recenzent-motor`, util înaintea schimbărilor din motor) și 3B, când vin datele reale (#7).
 

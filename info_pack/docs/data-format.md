@@ -184,7 +184,13 @@ Anul de învățământ este o valoare din fișier, nu data calculatorului, iar 
 
 **Orarul**, `timetable.csv`, stă în același folder, dar nu se scrie la import: îl produce planificatorul (`npm run semester:plan`, D61), împreună cu `timetable.json`, urma rulării (datele folosite, solverul, timpul, seed-ul, valorile criteriilor). Coloanele: `series`, `weekday` (1–5), `period`, `parity` (`all`, `odd`, `even`), `room`; fiecare serie apare o singură dată. O serie primește primele zile de studii potrivite din calendar; ce nu mai încape este de recuperat.
 
-**Schimbările**, `changes.csv`, sunt scrise de `npm run semester:recover` (D62), împreună cu `changes.json` (SHA-256 al orarului pentru care au fost făcute; pentru alt orar nu se aplică). Coloanele: `decision` (`C-001`; rândurile aceleiași decizii se anulează împreună), `kind` (`recovery` = pereche pierdută care primește un loc; `room` = altă sală, la aceeași oră), `pair` (`<seria>@<data din orarul de bază>`), `from_date`, `from_period`, `from_room` (goale la `recovery`), `to_date`, `to_period`, `to_room`, `reason`. Rândurile se aplică în ordine.
+**Deciziile** luate peste orarul de bază (etapa 4, D62) sunt scrise de `npm run semester:adapt` și `npm run semester:recover`, împreună cu `changes.json` (SHA-256 al orarului pentru care au fost luate; pentru alt orar nu se aplică). Rândurile cu același `decision` (`C-001`) se aplică și se anulează împreună.
+
+| Fișier | Coloane |
+|---|---|
+| `changes.csv` | `decision`, `kind` (`place` = o pereche fără loc primește unul; `room` = altă sală, la aceeași oră; `absent`, `closed` = perechea rămâne fără loc), `pair` (`<seria>@<data din orarul de bază>`), `from_date`, `from_period`, `from_room` (goale la `place`), `to_date`, `to_period`, `to_room` (goale la `absent` și `closed`), `reason`. Se aplică în ordine |
+| `disruptions.csv` | `decision`, `kind` (`closure`, `absence`), `target` (sala sau profesorul), `from`, `to` (inclusiv), `reason` |
+| `events.csv` | `decision`, `title`, `teachers`, `units`, `room_types`, `students`, `date`, `period`, `length`, `room`, `fixed` (1 = nu se mută, decât dacă i se închide sala, D19). Evenimentul deciziei `C-005` are codul `E-005` |
 
 `npm run semester:check` verifică orarul (sau alt fișier, dat ca argument) față de datele semestrului și scrie `reports/timetable.html` și `.json`. Codurile problemelor: `MISSING`, `DUPLICATE`, `SERIES`, `PARITY`, `WEEKDAY`, `PERIOD`, `ROOM`, `ROOM_TYPE`, `CAPACITY`, `COMPUTERS`, `UNAVAILABLE`, `ROOM_CLASH`, `TEACHER_CLASH`, `UNIT_CLASH`, `DAY_LIMIT`, `BLOCK_SPLIT`, `BLOCK_ROOM`, plus `COLUMNS` și `VALUE` la citire.
 

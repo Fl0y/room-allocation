@@ -23,6 +23,18 @@ Reguli (detalii în `docs-guide.md`):
 
 ---
 
+## 2027-01-02 — Etapa 4, partea B: săli închise, absențe, evenimente (D62)
+
+- Context / autorizare: partea B din specificația aprobată prin D62, după merge-ul părții A (PR #26).
+- Decizii: niciuna nouă.
+- Implementat: `src/semester/adapt.ts` (închiderea, absența, evenimentul), `places.ts` (locurile posibile și legătura cu motorul, scoase din `recover.ts`), locul comun al unei serii în `recover.ts`, `ledger.ts` (deciziile pe disc), `scripts/semester-adapt.ts`; verificatorul schimbărilor, extins. `changes.csv` are alte feluri de rânduri decât în partea A (`place`, `room`, `absent`, `closed`); nu existau decizii salvate. Motorul, planificatorul, baza de date și interfața sunt neschimbate.
+- Verificat (Mac, Claude Code): închiderea fiecărei săli și absența fiecărui profesor, pe facultatea mică (test automat) și o dată pe facultatea fictivă: nicio încălcare; locurile comune coincid cu încercarea tuturor locurilor. `npm test` 354, `typecheck` fără erori, `test:planner` 21, `test:db` 49, `test:e2e` 5.
+- Limite: locul comun se caută fără a muta alte perechi; seriile primesc locurile pe rând, deci rezultatul nu este optim; un eveniment se pune doar în zile de studii și într-o singură sală.
+- Commit: pe ramura `etapa/4b-adaptarea`.
+- Pasul următor: partea C (compararea metodelor, literatura).
+
+---
+
 ## 2027-01-02 — Etapa 4, partea A: recuperările (D62)
 
 - Context / autorizare: autorul a aprobat specificația etapei 4, cele patru propuneri din §9 și întrebarea de cercetare.
